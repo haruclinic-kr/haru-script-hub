@@ -189,6 +189,7 @@
             return o;
           })
         };
+        if (v.contentNote) o.noteKo = v.contentNote.map(function () { return ''; });
         if (!v.hasDialogue) { o.summaryKo = ''; o.prepKo = ''; }
         return o;
       })
@@ -196,7 +197,7 @@
     var src = videos.map(function (v) {
       return { id: v.id, 제목: v.titleKo, 유형: v.typeLabel, 답변필요: v.hasDialogue && !v.freeAnswer, 답변언어: v.answerLang, 촬영방향: v.directionsKo, 참고: v.notesKo || undefined,
         hook: v.hook.map(function (l) { return l.en; }), intro: v.intro.map(function (l) { return l.en; }), closing: v.closing.map(function (l) { return l.en; }),
-        badge선택지: v.badgeOptions || undefined,
+        badge선택지: v.badgeOptions || undefined, note: v.contentNote,
         sections: v.sections.map(function (s) { return { title: s.sectionTitle, items: s.items.map(function (it) { return { qNo: it.qNo, question: it.question.en }; }) }; }) };
     });
     return [
@@ -212,7 +213,7 @@
       '- 호흡 표시(/), 대문자 강조, 이모지를 쓰지 않는다.',
       '',
       '[번역 규칙]',
-      '- 존댓말, 자연스러운 대사체. 영어 한 문장에 한국어 한 문장. hookKo·introKo·closingKo·sectionKo는 원본 배열과 순서·개수가 같아야 한다.',
+      '- 존댓말, 자연스러운 대사체. 영어 한 문장에 한국어 한 문장. hookKo·introKo·closingKo·sectionKo·noteKo는 원본 배열과 순서·개수가 같아야 한다.',
       '- 용어: thread lift 실리프팅 / threads 실 / filler 필러 / Botox 보톡스 / facelift 안면거상술 / collagen injections 콜라겐 주사 / smile lines 팔자주름 / downtime 회복 기간 / sagging 처짐 / volume loss 볼륨 감소 / Full Face Rejuvenation 풀페이스 리쥬버네이션 / Dr. Jeong 정 원장님(본인 소개는 "정 원장입니다") / Haru Clinic 하루클리닉',
       '- 영어 원문은 바꾸지 않는다. 고칠 점이 있어도 결과에 원문을 다시 쓰지 않는다.',
       '',
@@ -259,6 +260,7 @@
         if (ko.length !== v[k[0]].length) report.warnings.push(v.id + ' ' + k[0] + ': 번역 ' + ko.length + '개, 원문 ' + v[k[0]].length + '개로 개수가 다릅니다.');
         v[k[0]].forEach(function (l, i) { if (str(ko[i])) l.ko = str(ko[i]); });
       });
+      if (v.contentNote && Array.isArray(a.noteKo)) v.contentNoteKo = v.contentNote.map(function (_, i) { return str(a.noteKo[i]); });
       if (!v.hasDialogue) ['summaryKo', 'prepKo'].forEach(function (k) { if (str(a[k])) v[k] = str(a[k]); });
       v.sections.forEach(function (s, i) { var t = str((a.sectionKo || [])[i]); if (t) s.sectionTitleKo = t; });
       var items = v.sections.reduce(function (x, s) { return x.concat(s.items); }, []);

@@ -22,12 +22,12 @@
       "hook": [
         {
           "en": "Lip filler or a non-surgical lip lift?",
-          "ko": "",
+          "ko": "입술 필러일까요, 비수술 입술 리프팅일까요?",
           "speak": true
         },
         {
           "en": "Pick your answer before I do.",
-          "ko": "",
+          "ko": "제가 답하기 전에 먼저 골라 보세요.",
           "speak": true
         }
       ],
@@ -35,98 +35,548 @@
       "sections": [
         {
           "sectionTitle": "Rounds (read aloud + on-screen text)",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "라운드 (소리 내어 읽기 + 화면 자막)",
           "items": [
             {
               "qNo": 1,
               "question": {
                 "en": "\"My upper lip looks thin, but the space under my nose is a normal length.\"",
-                "ko": ""
+                "ko": "\"윗입술은 얇아 보이는데, 코 밑 길이는 보통이에요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP FILLER",
+                "ko": "입술 필러"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "I'd go with filler here.",
+                      "ko": "이런 경우라면 저는 필러를 고르겠습니다."
+                    },
+                    {
+                      "en": "The length is fine, so what's missing is a little volume.",
+                      "ko": "길이는 괜찮으니, 부족한 건 약간의 볼륨이에요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Lip filler is usually a good place to start.",
+                      "ko": "보통은 입술 필러부터 시작하는 게 좋아요."
+                    },
+                    {
+                      "en": "It can add soft volume without changing the space under your nose.",
+                      "ko": "코 밑 길이는 그대로 두고 부드럽게 볼륨을 더할 수 있어요."
+                    },
+                    {
+                      "en": "We go little by little, so it still looks like you.",
+                      "ko": "조금씩 채워 가기 때문에 본래의 인상을 살릴 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Filler, but not too much.",
+                      "ko": "필러예요, 다만 너무 많이는 아니고요."
+                    },
+                    {
+                      "en": "Too much volume can make a thin lip look heavy.",
+                      "ko": "볼륨이 지나치면 얇은 입술이 무거워 보일 수 있어요."
+                    },
+                    {
+                      "en": "I always check the balance with the whole face first.",
+                      "ko": "저는 항상 얼굴 전체의 균형부터 확인합니다."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "길이는 정상이고 볼륨만 부족하다는 이유가 한 번에 전달됩니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "I'd go with filler here.",
+                  "ko": "이런 경우라면 저는 필러를 고르겠습니다."
+                },
+                {
+                  "en": "The length is fine, so what's missing is a little volume.",
+                  "ko": "길이는 괜찮으니, 부족한 건 약간의 볼륨이에요."
+                }
+              ]
             },
             {
               "qNo": 2,
               "question": {
                 "en": "\"The space between my nose and upper lip looks long, and it makes me look older.\"",
-                "ko": ""
+                "ko": "\"코와 윗입술 사이가 길어 보여서 나이 들어 보여요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP LIFT",
+                "ko": "입술 리프팅"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "This one is a lip lift.",
+                      "ko": "이건 입술 리프팅이에요."
+                    },
+                    {
+                      "en": "The issue is the length, not the volume.",
+                      "ko": "문제는 볼륨이 아니라 길이거든요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "I'd choose the lip lift for you.",
+                      "ko": "저라면 입술 리프팅을 권해 드리겠어요."
+                    },
+                    {
+                      "en": "Lifting that area can make the space look shorter.",
+                      "ko": "그 부위를 올려 주면 길이가 짧아 보일 수 있어요."
+                    },
+                    {
+                      "en": "It's a small change, but it can soften the whole face.",
+                      "ko": "작은 변화지만 얼굴 전체 인상이 부드러워질 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Lip lift, not filler.",
+                      "ko": "필러가 아니라 입술 리프팅이에요."
+                    },
+                    {
+                      "en": "Adding filler to a long upper lip can make it look even heavier.",
+                      "ko": "인중이 긴데 필러를 넣으면 오히려 더 무거워 보일 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "앞 질문과 대비되어 \"볼륨 대 길이\"라는 기준이 분명해집니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "This one is a lip lift.",
+                  "ko": "이건 입술 리프팅이에요."
+                },
+                {
+                  "en": "The issue is the length, not the volume.",
+                  "ko": "문제는 볼륨이 아니라 길이거든요."
+                }
+              ]
             },
             {
               "qNo": 3,
               "question": {
                 "en": "\"I want my upper teeth to show a little when I smile.\"",
-                "ko": ""
+                "ko": "\"웃을 때 윗니가 살짝 보였으면 좋겠어요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP LIFT",
+                "ko": "입술 리프팅"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Lip lift.",
+                      "ko": "입술 리프팅이요."
+                    },
+                    {
+                      "en": "When the upper lip sits a little higher, your teeth can show more naturally.",
+                      "ko": "윗입술이 조금 올라가면 치아가 더 자연스럽게 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "I'd point to the lip lift.",
+                      "ko": "저는 입술 리프팅을 가리키겠습니다."
+                    },
+                    {
+                      "en": "A gentle lift can let a little more of your smile come through.",
+                      "ko": "살짝 올려 주면 미소가 조금 더 드러날 수 있어요."
+                    },
+                    {
+                      "en": "How much depends on your lip and your bite, so we check that first.",
+                      "ko": "정도는 입술과 치아 교합에 따라 달라서 먼저 확인해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Usually a lip lift, but I look at how you smile first.",
+                      "ko": "보통은 입술 리프팅이지만, 웃는 모습부터 봅니다."
+                    },
+                    {
+                      "en": "Sometimes it's the muscle or the teeth, not the lip itself.",
+                      "ko": "입술이 아니라 근육이나 치아 때문일 때도 있거든요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "짧고 이유가 분명합니다. 원장님 확인 필요: 비수술 입술 리프팅으로 치아 노출이 늘어난다고 설명해도 되는지."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Lip lift.",
+                  "ko": "입술 리프팅이요."
+                },
+                {
+                  "en": "When the upper lip sits a little higher, your teeth can show more naturally.",
+                  "ko": "윗입술이 조금 올라가면 치아가 더 자연스럽게 보일 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 4,
               "question": {
                 "en": "\"One side of my upper lip is fuller than the other.\"",
-                "ko": ""
+                "ko": "\"윗입술 한쪽이 다른 쪽보다 더 도톰해요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP FILLER",
+                "ko": "입술 필러"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Filler for this one.",
+                      "ko": "이건 필러예요."
+                    },
+                    {
+                      "en": "We can add a small amount to the thinner side.",
+                      "ko": "얇은 쪽에 소량을 더해 줄 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "I'd go with filler, and just a touch.",
+                      "ko": "필러로 하되, 아주 조금만요."
+                    },
+                    {
+                      "en": "A small amount on one side can bring the lips closer to balance.",
+                      "ko": "한쪽에 조금만 더해도 균형에 가까워질 수 있어요."
+                    },
+                    {
+                      "en": "Almost everyone has a slight difference, so don't worry too much.",
+                      "ko": "누구나 조금씩은 다르니 너무 걱정하지 마세요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Filler, but we find the reason first.",
+                      "ko": "필러예요, 하지만 이유부터 찾습니다."
+                    },
+                    {
+                      "en": "If the muscle is pulling one side, filler alone may not fix it.",
+                      "ko": "근육이 한쪽을 당기는 거라면 필러만으로는 부족할 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "비대칭으로 걱정하는 분을 안심시키면서 소량이라는 점을 알려 줍니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "I'd go with filler, and just a touch.",
+                  "ko": "필러로 하되, 아주 조금만요."
+                },
+                {
+                  "en": "A small amount on one side can bring the lips closer to balance.",
+                  "ko": "한쪽에 조금만 더해도 균형에 가까워질 수 있어요."
+                },
+                {
+                  "en": "Almost everyone has a slight difference, so don't worry too much.",
+                  "ko": "누구나 조금씩은 다르니 너무 걱정하지 마세요."
+                }
+              ]
             },
             {
               "qNo": 5,
               "question": {
                 "en": "\"I'm thinking about a surgical lip lift, but I want to see what it would look like first.\"",
-                "ko": ""
+                "ko": "\"수술로 하는 입술 리프팅을 고민 중인데, 어떤 모습일지 먼저 보고 싶어요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP LIFT",
+                "ko": "입술 리프팅"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Try the non-surgical lip lift first.",
+                      "ko": "비수술 입술 리프팅을 먼저 해 보세요."
+                    },
+                    {
+                      "en": "It can give you an idea of the direction before you decide on surgery.",
+                      "ko": "수술을 결정하기 전에 어떤 방향일지 가늠해 볼 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "That's a smart way to think about it.",
+                      "ko": "좋은 생각이에요."
+                    },
+                    {
+                      "en": "A non-surgical lip lift can help you see if you like a shorter look.",
+                      "ko": "비수술 입술 리프팅으로 짧아진 인상이 마음에 드는지 볼 수 있어요."
+                    },
+                    {
+                      "en": "Then you can take your time with the bigger decision.",
+                      "ko": "그다음에 큰 결정은 천천히 하시면 돼요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Non-surgical first, but keep one thing in mind.",
+                      "ko": "비수술을 먼저 권하지만, 한 가지는 기억해 주세요."
+                    },
+                    {
+                      "en": "It won't look exactly the same as surgery.",
+                      "ko": "수술 결과와 똑같지는 않아요."
+                    },
+                    {
+                      "en": "Think of it as a preview, not a copy.",
+                      "ko": "똑같은 결과가 아니라 미리 보는 정도로 생각해 주세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "수술 결과와 같다고 오해하지 않게 해 주는 안전한 답변입니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Non-surgical first, but keep one thing in mind.",
+                  "ko": "비수술을 먼저 권하지만, 한 가지는 기억해 주세요."
+                },
+                {
+                  "en": "It won't look exactly the same as surgery.",
+                  "ko": "수술 결과와 똑같지는 않아요."
+                },
+                {
+                  "en": "Think of it as a preview, not a copy.",
+                  "ko": "똑같은 결과가 아니라 미리 보는 정도로 생각해 주세요."
+                }
+              ]
             },
             {
               "qNo": 6,
               "question": {
                 "en": "\"The corners of my mouth droop and I look tired.\"",
-                "ko": ""
+                "ko": "\"입꼬리가 처져서 피곤해 보여요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP LIFT",
+                "ko": "입술 리프팅"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "I'd lean toward the lift.",
+                      "ko": "저는 리프팅 쪽이에요."
+                    },
+                    {
+                      "en": "Droopy corners usually need support, not just volume.",
+                      "ko": "처진 입꼬리에는 보통 볼륨보다 받쳐 주는 힘이 필요해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "I'd point to the lift side.",
+                      "ko": "저는 리프팅 쪽을 가리키겠습니다."
+                    },
+                    {
+                      "en": "Lifting the corners a little can make you look less tired.",
+                      "ko": "입꼬리를 조금만 올려도 덜 피곤해 보일 수 있어요."
+                    },
+                    {
+                      "en": "We match the plan to how your mouth moves.",
+                      "ko": "입이 움직이는 모습에 맞춰 계획을 세워요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Lift, but the cause matters.",
+                      "ko": "리프팅이에요, 하지만 원인이 중요합니다."
+                    },
+                    {
+                      "en": "Sometimes a muscle is pulling the corners down, and Botox can help with that.",
+                      "ko": "근육이 입꼬리를 끌어내릴 때도 있는데, 그럴 땐 보톡스가 도움이 될 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "입꼬리 처짐은 원인이 여러 가지라 단정하지 않는 답이 안전합니다. 원장님 확인 필요: 이 경우 LIP LIFT를 고르는 것이 맞는지."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Lift, but the cause matters.",
+                  "ko": "리프팅이에요, 하지만 원인이 중요합니다."
+                },
+                {
+                  "en": "Sometimes a muscle is pulling the corners down, and Botox can help with that.",
+                  "ko": "근육이 입꼬리를 끌어내릴 때도 있는데, 그럴 땐 보톡스가 도움이 될 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 7,
               "question": {
                 "en": "\"I only have a 3-day trip to Seoul and want something subtle.\"",
-                "ko": ""
+                "ko": "\"서울에 3일만 있는데, 티 안 나게 하고 싶어요.\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "LIP FILLER",
+                "ko": "입술 필러"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Filler.",
+                      "ko": "필러요."
+                    },
+                    {
+                      "en": "It's usually the easier fit for a short trip.",
+                      "ko": "짧은 일정에는 보통 필러가 더 잘 맞아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "For a short, subtle change, I'd go with filler.",
+                      "ko": "짧은 일정에 은은한 변화라면 저는 필러를 고르겠어요."
+                    },
+                    {
+                      "en": "A small amount can be enough to freshen up the lips.",
+                      "ko": "적은 양으로도 입술에 생기를 더할 수 있어요."
+                    },
+                    {
+                      "en": "Come in on your first day, so we have time to check on you.",
+                      "ko": "첫날 오시면 경과를 확인할 시간이 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Filler, but plan for a little swelling.",
+                      "ko": "필러예요, 다만 약간의 붓기는 감안하세요."
+                    },
+                    {
+                      "en": "Lips swell easily, so don't leave it for your last day.",
+                      "ko": "입술은 쉽게 붓기 때문에 마지막 날로 미루지 마세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "짧은 여행객에게 가장 필요한 주의점(붓기)을 함께 알려 줍니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Filler, but plan for a little swelling.",
+                  "ko": "필러예요, 다만 약간의 붓기는 감안하세요."
+                },
+                {
+                  "en": "Lips swell easily, so don't leave it for your last day.",
+                  "ko": "입술은 쉽게 붓기 때문에 마지막 날로 미루지 마세요."
+                }
+              ]
             }
           ]
         }
@@ -134,7 +584,7 @@
       "closing": [
         {
           "en": "Dr. Jeong waves and smiles to the camera.",
-          "ko": "",
+          "ko": "정 원장님이 카메라를 향해 손을 흔들며 미소 짓습니다.",
           "speak": false,
           "kind": "action"
         }
@@ -171,25 +621,25 @@
       "hook": [
         {
           "en": "Left = worth copying.",
-          "ko": "",
+          "ko": "왼쪽 = 따라 할 만한 습관.",
           "speak": false,
           "kind": "caption"
         },
         {
           "en": "Right = skip it.",
-          "ko": "",
+          "ko": "오른쪽 = 피해야 할 습관.",
           "speak": false,
           "kind": "caption"
         },
         {
           "en": "Which Korean beauty habits would a Seoul doctor follow?",
-          "ko": "",
+          "ko": "서울의 의사는 한국의 어떤 뷰티 습관을 따를까요?",
           "speak": false,
           "kind": "caption"
         },
         {
           "en": "Guess before he moves.",
-          "ko": "",
+          "ko": "원장님이 움직이기 전에 맞혀 보세요.",
           "speak": false,
           "kind": "caption"
         }
@@ -198,15 +648,18 @@
       "sections": [
         {
           "sectionTitle": "On-screen text rounds",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "화면 자막 라운드",
           "items": [
             {
               "qNo": 1,
               "question": {
                 "en": "Sunscreen every day, even in winter",
-                "ko": ""
+                "ko": "겨울에도 매일 자외선 차단제 바르기"
               },
-              "badge": null,
+              "badge": {
+                "en": "WORTH COPYING",
+                "ko": "따라 할 만한 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -217,9 +670,12 @@
               "qNo": 2,
               "question": {
                 "en": "Double cleansing every night",
-                "ko": ""
+                "ko": "매일 밤 이중 세안하기"
               },
-              "badge": null,
+              "badge": {
+                "en": "WORTH COPYING",
+                "ko": "따라 할 만한 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -230,9 +686,12 @@
               "qNo": 3,
               "question": {
                 "en": "A 10-step skincare routine",
-                "ko": ""
+                "ko": "10단계 스킨케어"
               },
-              "badge": null,
+              "badge": {
+                "en": "SKIP IT",
+                "ko": "피해야 할 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -243,9 +702,12 @@
               "qNo": 4,
               "question": {
                 "en": "A sheet mask every day",
-                "ko": ""
+                "ko": "매일 마스크팩 하기"
               },
-              "badge": null,
+              "badge": {
+                "en": "SKIP IT",
+                "ko": "피해야 할 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -256,9 +718,12 @@
               "qNo": 5,
               "question": {
                 "en": "Small treatments every few months instead of one big change",
-                "ko": ""
+                "ko": "한 번에 크게 바꾸기보다 몇 달에 한 번씩 작은 시술 받기"
               },
-              "badge": null,
+              "badge": {
+                "en": "WORTH COPYING",
+                "ko": "따라 할 만한 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -269,9 +734,12 @@
               "qNo": 6,
               "question": {
                 "en": "Visiting a skin clinic as casually as a hair salon",
-                "ko": ""
+                "ko": "미용실 가듯 가볍게 피부과 가기"
               },
-              "badge": null,
+              "badge": {
+                "en": "SKIP IT",
+                "ko": "피해야 할 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -282,9 +750,12 @@
               "qNo": 7,
               "question": {
                 "en": "Botox to slim a square jaw",
-                "ko": ""
+                "ko": "사각턱을 갸름하게 하는 보톡스"
               },
-              "badge": null,
+              "badge": {
+                "en": "WORTH COPYING",
+                "ko": "따라 할 만한 습관"
+              },
               "candidates": [],
               "recommended": null,
               "selectedCandidateId": null,
@@ -297,7 +768,7 @@
       "closing": [
         {
           "en": "Dr. Jeong waves goodbye to the camera.",
-          "ko": "",
+          "ko": "정 원장님이 카메라를 향해 손을 흔들며 인사합니다.",
           "speak": false,
           "kind": "action"
         }
@@ -336,12 +807,12 @@
       "hook": [
         {
           "en": "Can Botox fix this?",
-          "ko": "",
+          "ko": "보톡스로 이걸 개선할 수 있을까요?",
           "speak": true
         },
         {
           "en": "Say O or X in your head before I answer.",
-          "ko": "",
+          "ko": "제가 답하기 전에 속으로 O인지 X인지 골라 보세요.",
           "speak": true
         }
       ],
@@ -349,124 +820,686 @@
       "sections": [
         {
           "sectionTitle": "Rounds (read aloud + on-screen text)",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "라운드 (소리 내어 읽기 + 화면 자막)",
           "items": [
             {
               "qNo": 1,
               "question": {
                 "en": "\"A square jaw from strong chewing muscles\"",
-                "ko": ""
+                "ko": "\"씹는 근육이 발달해서 생긴 사각턱\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, this is a classic one.",
+                      "ko": "네, 대표적인 경우예요."
+                    },
+                    {
+                      "en": "Botox can relax the chewing muscle, so the jaw can look slimmer over time.",
+                      "ko": "보톡스가 씹는 근육을 이완시켜 턱이 점차 갸름해 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, if it's coming from the muscle.",
+                      "ko": "네, 근육 때문이라면요."
+                    },
+                    {
+                      "en": "As the muscle rests, it can slowly get smaller.",
+                      "ko": "근육이 쉬면서 서서히 작아질 수 있어요."
+                    },
+                    {
+                      "en": "The change is gradual, so it tends to look natural.",
+                      "ko": "서서히 변하기 때문에 자연스러워 보이는 편이에요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, but only when it's muscle.",
+                      "ko": "네, 하지만 근육일 때만요."
+                    },
+                    {
+                      "en": "If the width comes from the bone, Botox won't change it.",
+                      "ko": "뼈 때문에 넓은 거라면 보톡스로는 달라지지 않아요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "근육과 뼈를 구분해 주어 기대치를 정확히 잡아 줍니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, but only when it's muscle.",
+                  "ko": "네, 하지만 근육일 때만요."
+                },
+                {
+                  "en": "If the width comes from the bone, Botox won't change it.",
+                  "ko": "뼈 때문에 넓은 거라면 보톡스로는 달라지지 않아요."
+                }
+              ]
             },
             {
               "qNo": 2,
               "question": {
                 "en": "\"Deep lines between the eyebrows\"",
-                "ko": ""
+                "ko": "\"미간의 깊은 주름\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes.",
+                      "ko": "네."
+                    },
+                    {
+                      "en": "Those lines come from frowning, and Botox can relax that muscle.",
+                      "ko": "찡그릴 때 생기는 주름이라, 보톡스가 그 근육을 이완시킬 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, this is one of the most common reasons people come in.",
+                      "ko": "네, 많은 분들이 이 고민으로 오세요."
+                    },
+                    {
+                      "en": "It can soften the lines and make you look more relaxed.",
+                      "ko": "주름이 부드러워지고 인상이 편안해 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, but deep lines may not go away completely.",
+                      "ko": "네, 하지만 깊은 주름은 다 없어지지 않을 수 있어요."
+                    },
+                    {
+                      "en": "If you can see the line without frowning, you may need something more.",
+                      "ko": "찡그리지 않아도 보이는 주름이라면 다른 시술이 더 필요할 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "질문이 '깊은' 주름이라 한계를 함께 말하는 편이 정확합니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, but deep lines may not go away completely.",
+                  "ko": "네, 하지만 깊은 주름은 다 없어지지 않을 수 있어요."
+                },
+                {
+                  "en": "If you can see the line without frowning, you may need something more.",
+                  "ko": "찡그리지 않아도 보이는 주름이라면 다른 시술이 더 필요할 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 3,
               "question": {
                 "en": "\"Sagging jowls\"",
-                "ko": ""
+                "ko": "\"처진 턱살\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "X",
+                "ko": "X"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "No.",
+                      "ko": "아니요."
+                    },
+                    {
+                      "en": "Botox relaxes muscle, but it can't lift sagging skin.",
+                      "ko": "보톡스는 근육을 이완시킬 뿐, 처진 피부를 끌어올리지는 못해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Not this one.",
+                      "ko": "이건 아니에요."
+                    },
+                    {
+                      "en": "Sagging usually needs support, and that's where a thread lift can help.",
+                      "ko": "처짐에는 보통 받쳐 주는 힘이 필요해서, 실리프팅이 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "We look at the whole lower face before we decide.",
+                      "ko": "얼굴 아래쪽 전체를 보고 나서 결정해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "X for this one.",
+                      "ko": "이건 X예요."
+                    },
+                    {
+                      "en": "In some faces, relaxing the jaw muscle can even make sagging look more obvious.",
+                      "ko": "어떤 얼굴은 턱 근육을 이완시키면 처짐이 오히려 더 도드라져 보일 수 있어요."
+                    },
+                    {
+                      "en": "So we check the skin first.",
+                      "ko": "그래서 피부 상태부터 확인합니다."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "안 된다는 답에서 끝나지 않고 맞는 방향을 알려 줍니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Not this one.",
+                  "ko": "이건 아니에요."
+                },
+                {
+                  "en": "Sagging usually needs support, and that's where a thread lift can help.",
+                  "ko": "처짐에는 보통 받쳐 주는 힘이 필요해서, 실리프팅이 도움이 될 수 있어요."
+                },
+                {
+                  "en": "We look at the whole lower face before we decide.",
+                  "ko": "얼굴 아래쪽 전체를 보고 나서 결정해요."
+                }
+              ]
             },
             {
               "qNo": 4,
               "question": {
                 "en": "\"Bulky shoulders that make the neck look short\"",
-                "ko": ""
+                "ko": "\"목이 짧아 보이게 하는 두꺼운 어깨\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes.",
+                      "ko": "네."
+                    },
+                    {
+                      "en": "Botox can relax the muscle on top of the shoulders, so the neck line can look longer.",
+                      "ko": "보톡스가 어깨 위쪽 근육을 이완시켜 목선이 길어 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, and many people are surprised by this one.",
+                      "ko": "네, 의외라고 하시는 분들이 많아요."
+                    },
+                    {
+                      "en": "When that muscle softens, the neck and shoulders can look smoother.",
+                      "ko": "그 근육이 부드러워지면 목과 어깨선이 매끄러워 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, if it's muscle.",
+                      "ko": "네, 근육 때문이라면요."
+                    },
+                    {
+                      "en": "If it's more about fat or posture, Botox won't do much.",
+                      "ko": "지방이나 자세 때문이라면 보톡스 효과는 크지 않아요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "의외성이 있어 숏폼에서 흥미를 끌기 좋습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, and many people are surprised by this one.",
+                  "ko": "네, 의외라고 하시는 분들이 많아요."
+                },
+                {
+                  "en": "When that muscle softens, the neck and shoulders can look smoother.",
+                  "ko": "그 근육이 부드러워지면 목과 어깨선이 매끄러워 보일 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 5,
               "question": {
                 "en": "\"Sweaty palms\"",
-                "ko": ""
+                "ko": "\"땀이 많이 나는 손바닥\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes.",
+                      "ko": "네."
+                    },
+                    {
+                      "en": "Botox can calm the signal that tells your sweat glands to work.",
+                      "ko": "보톡스는 땀샘에 가는 신호를 줄여 줄 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, it can really help with daily life.",
+                      "ko": "네, 일상생활에 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "Things like shaking hands or holding a pen can feel easier.",
+                      "ko": "악수하거나 펜을 잡는 일이 편해질 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, but palms are sensitive.",
+                      "ko": "네, 하지만 손바닥은 예민한 부위예요."
+                    },
+                    {
+                      "en": "The injections can hurt more there, and your grip may feel weaker for a while.",
+                      "ko": "주사가 더 아플 수 있고, 한동안 쥐는 힘이 약하게 느껴질 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "손바닥은 통증과 일시적인 힘 빠짐을 미리 알려 주는 것이 좋습니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, but palms are sensitive.",
+                  "ko": "네, 하지만 손바닥은 예민한 부위예요."
+                },
+                {
+                  "en": "The injections can hurt more there, and your grip may feel weaker for a while.",
+                  "ko": "주사가 더 아플 수 있고, 한동안 쥐는 힘이 약하게 느껴질 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 6,
               "question": {
                 "en": "\"Large pores and oily skin\"",
-                "ko": ""
+                "ko": "\"넓은 모공과 번들거리는 피부\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, with skin Botox.",
+                      "ko": "네, 스킨 보톡스로요."
+                    },
+                    {
+                      "en": "It's placed very shallow, and it can help with oil and the look of pores.",
+                      "ko": "아주 얕게 주사해서 피지와 모공이 보이는 정도에 도움이 될 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, this is where skin Botox comes in.",
+                      "ko": "네, 이럴 때 스킨 보톡스를 써요."
+                    },
+                    {
+                      "en": "Skin can look smoother and less shiny.",
+                      "ko": "피부가 매끈하고 덜 번들거려 보일 수 있어요."
+                    },
+                    {
+                      "en": "Results depend on your skin type.",
+                      "ko": "결과는 피부 타입에 따라 달라요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It can help, but it won't erase your pores.",
+                      "ko": "도움은 되지만 모공이 없어지지는 않아요."
+                    },
+                    {
+                      "en": "Pores can look smaller, and good skincare still matters.",
+                      "ko": "모공이 작아 보일 수는 있고, 평소 관리도 여전히 중요해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "모공이 사라진다는 오해를 막아 줍니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It can help, but it won't erase your pores.",
+                  "ko": "도움은 되지만 모공이 없어지지는 않아요."
+                },
+                {
+                  "en": "Pores can look smaller, and good skincare still matters.",
+                  "ko": "모공이 작아 보일 수는 있고, 평소 관리도 여전히 중요해요."
+                }
+              ]
             },
             {
               "qNo": 7,
               "question": {
                 "en": "\"Hollow under-eyes\"",
-                "ko": ""
+                "ko": "\"꺼진 눈 밑\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "X",
+                "ko": "X"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "No.",
+                      "ko": "아니요."
+                    },
+                    {
+                      "en": "Hollows are about volume, and Botox doesn't add volume.",
+                      "ko": "꺼짐은 볼륨 문제인데, 보톡스는 볼륨을 채우지 않아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Not Botox for this one.",
+                      "ko": "이건 보톡스가 아니에요."
+                    },
+                    {
+                      "en": "Hollow under-eyes usually need volume support, like filler or collagen injections.",
+                      "ko": "꺼진 눈 밑에는 보통 필러나 콜라겐 주사처럼 볼륨을 받쳐 주는 시술이 필요해요."
+                    },
+                    {
+                      "en": "We choose based on your skin and your face as a whole.",
+                      "ko": "피부와 얼굴 전체를 보고 정해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "X.",
+                      "ko": "X예요."
+                    },
+                    {
+                      "en": "The under-eye area is delicate, so the wrong treatment can make it look worse.",
+                      "ko": "눈 밑은 섬세한 부위라, 맞지 않는 시술을 하면 더 안 좋아 보일 수 있어요."
+                    },
+                    {
+                      "en": "Find out why it looks hollow first.",
+                      "ko": "왜 꺼져 보이는지부터 확인하세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "보톡스와 볼륨 시술의 차이를 자연스럽게 설명합니다. 원장님 확인 필요: 눈 밑에 필러·콜라겐 주사를 예로 들어도 되는지."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Not Botox for this one.",
+                  "ko": "이건 보톡스가 아니에요."
+                },
+                {
+                  "en": "Hollow under-eyes usually need volume support, like filler or collagen injections.",
+                  "ko": "꺼진 눈 밑에는 보통 필러나 콜라겐 주사처럼 볼륨을 받쳐 주는 시술이 필요해요."
+                },
+                {
+                  "en": "We choose based on your skin and your face as a whole.",
+                  "ko": "피부와 얼굴 전체를 보고 정해요."
+                }
+              ]
             },
             {
               "qNo": 8,
               "question": {
                 "en": "\"Muscular calves\"",
-                "ko": ""
+                "ko": "\"근육이 발달한 종아리\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes.",
+                      "ko": "네."
+                    },
+                    {
+                      "en": "Botox can relax the calf muscle, so the line can look softer.",
+                      "ko": "보톡스가 종아리 근육을 이완시켜 라인이 부드러워 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, if your calves are more muscle than fat.",
+                      "ko": "네, 지방보다 근육이 많은 종아리라면요."
+                    },
+                    {
+                      "en": "The line can look slimmer as the muscle relaxes.",
+                      "ko": "근육이 이완되면서 라인이 더 가늘어 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, but tell me about your lifestyle first.",
+                      "ko": "네, 하지만 평소 생활부터 말씀해 주세요."
+                    },
+                    {
+                      "en": "If you run or dance a lot, your legs may feel weaker for a while.",
+                      "ko": "달리기나 춤을 많이 하신다면 한동안 다리에 힘이 덜 들어갈 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "운동하는 분에게 꼭 필요한 주의점입니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, but tell me about your lifestyle first.",
+                  "ko": "네, 하지만 평소 생활부터 말씀해 주세요."
+                },
+                {
+                  "en": "If you run or dance a lot, your legs may feel weaker for a while.",
+                  "ko": "달리기나 춤을 많이 하신다면 한동안 다리에 힘이 덜 들어갈 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 9,
               "question": {
                 "en": "\"Neck lines\"",
-                "ko": ""
+                "ko": "\"목주름\""
               },
-              "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "badge": {
+                "en": "O",
+                "ko": "O"
+              },
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, for some neck lines.",
+                      "ko": "네, 일부 목주름은요."
+                    },
+                    {
+                      "en": "Botox can soften the vertical bands that show when you tense your neck.",
+                      "ko": "목에 힘을 줄 때 드러나는 세로 띠를 부드럽게 할 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "It can help, depending on the type of line.",
+                      "ko": "주름의 종류에 따라 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "Vertical bands often respond better than the lines that go across.",
+                      "ko": "가로 주름보다는 세로 띠에 반응이 더 좋은 편이에요."
+                    },
+                    {
+                      "en": "So we look at your neck while it moves.",
+                      "ko": "그래서 목을 움직일 때 어떤지 살펴봅니다."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "O, but with a condition.",
+                      "ko": "O예요, 하지만 조건이 있어요."
+                    },
+                    {
+                      "en": "If the lines come from loose skin, Botox alone usually isn't enough.",
+                      "ko": "피부가 늘어져서 생긴 주름이라면 보톡스만으로는 보통 부족해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "목주름은 종류에 따라 답이 달라지므로 구분해 주는 답이 정확합니다. 원장님 확인 필요: O와 X 중 어느 카드를 들지."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It can help, depending on the type of line.",
+                  "ko": "주름의 종류에 따라 도움이 될 수 있어요."
+                },
+                {
+                  "en": "Vertical bands often respond better than the lines that go across.",
+                  "ko": "가로 주름보다는 세로 띠에 반응이 더 좋은 편이에요."
+                },
+                {
+                  "en": "So we look at your neck while it moves.",
+                  "ko": "그래서 목을 움직일 때 어떤지 살펴봅니다."
+                }
+              ]
             }
           ]
         }
@@ -474,7 +1507,7 @@
       "closing": [
         {
           "en": "Dr. Jeong waves and smiles to the camera.",
-          "ko": "",
+          "ko": "정 원장님이 카메라를 향해 손을 흔들며 미소 짓습니다.",
           "speak": false,
           "kind": "action"
         }
@@ -510,12 +1543,12 @@
       "hook": [
         {
           "en": "Botox isn't just for wrinkles.",
-          "ko": "",
+          "ko": "보톡스는 주름에만 쓰는 게 아니에요.",
           "speak": true
         },
         {
           "en": "Rapid questions, let's go.",
-          "ko": "",
+          "ko": "빠른 질문, 시작할게요.",
           "speak": true
         }
       ],
@@ -523,85 +1556,383 @@
       "sections": [
         {
           "sectionTitle": "Rapid questions (Dr. Jeong answers each in 1–2 sentences)",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "빠른 질문 (정 원장님이 질문마다 1~2문장으로 답변)",
           "items": [
             {
               "qNo": 1,
               "question": {
                 "en": "Can Botox slim my jaw?",
-                "ko": ""
+                "ko": "보톡스로 턱이 갸름해질 수 있나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, if your jaw is wide because of muscle.",
+                      "ko": "네, 근육 때문에 넓은 턱이라면요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, it can.",
+                      "ko": "네, 가능해요."
+                    },
+                    {
+                      "en": "It relaxes the chewing muscle, so the change comes slowly and naturally.",
+                      "ko": "씹는 근육을 이완시켜서 서서히 자연스럽게 달라져요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It can, but not if it's bone.",
+                      "ko": "가능하지만, 뼈 때문이라면 아니에요."
+                    },
+                    {
+                      "en": "That's the first thing I check.",
+                      "ko": "저는 그것부터 확인합니다."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "빠른 질문의 속도감에 잘 맞는 한 문장입니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, if your jaw is wide because of muscle.",
+                  "ko": "네, 근육 때문에 넓은 턱이라면요."
+                }
+              ]
             },
             {
               "qNo": 2,
               "question": {
                 "en": "Will my face look saggy after jaw Botox?",
-                "ko": ""
+                "ko": "턱 보톡스를 맞으면 얼굴이 처져 보일까요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It can in some people, so I check your skin first.",
+                      "ko": "그런 분도 있어서 피부부터 확인해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Not usually, when the plan fits your face.",
+                      "ko": "얼굴에 맞게 계획하면 보통은 그렇지 않아요."
+                    },
+                    {
+                      "en": "We look at your skin and choose the amount carefully.",
+                      "ko": "피부 상태를 보고 용량을 신중하게 정해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It can happen, especially if your skin is already loose.",
+                      "ko": "특히 피부가 이미 늘어져 있다면 그럴 수 있어요."
+                    },
+                    {
+                      "en": "In that case, I may suggest a different plan.",
+                      "ko": "그럴 땐 다른 방법을 권해 드리기도 해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "가능성을 숨기지 않아 신뢰를 줍니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It can happen, especially if your skin is already loose.",
+                  "ko": "특히 피부가 이미 늘어져 있다면 그럴 수 있어요."
+                },
+                {
+                  "en": "In that case, I may suggest a different plan.",
+                  "ko": "그럴 땐 다른 방법을 권해 드리기도 해요."
+                }
+              ]
             },
             {
               "qNo": 3,
               "question": {
                 "en": "What does Botox in the temple muscle do?",
-                "ko": ""
+                "ko": "관자 근육 보톡스는 어떤 역할을 하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It relaxes the muscle on the sides of your head, so the upper face can look softer.",
+                      "ko": "머리 옆쪽 근육을 이완시켜 얼굴 윗부분이 부드러워 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "It can soften bulky temples.",
+                      "ko": "도드라진 관자 부위를 부드럽게 할 수 있어요."
+                    },
+                    {
+                      "en": "It's for people whose upper face looks wide when they bite down.",
+                      "ko": "이를 꽉 물 때 얼굴 윗부분이 넓어 보이는 분들을 위한 시술이에요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It relaxes the temple muscle, but it's not for everyone.",
+                      "ko": "관자 근육을 이완시키지만, 모두에게 맞지는 않아요."
+                    },
+                    {
+                      "en": "If your temples are already hollow, it can make them look more hollow.",
+                      "ko": "관자가 이미 꺼져 있다면 더 꺼져 보일 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "어떤 사람에게 맞는지 바로 이해됩니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It can soften bulky temples.",
+                  "ko": "도드라진 관자 부위를 부드럽게 할 수 있어요."
+                },
+                {
+                  "en": "It's for people whose upper face looks wide when they bite down.",
+                  "ko": "이를 꽉 물 때 얼굴 윗부분이 넓어 보이는 분들을 위한 시술이에요."
+                }
+              ]
             },
             {
               "qNo": 4,
               "question": {
                 "en": "Can Botox slim my calves?",
-                "ko": ""
+                "ko": "보톡스로 종아리가 가늘어질 수 있나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, if it's muscle and not fat.",
+                      "ko": "네, 지방이 아니라 근육이라면요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, it can soften a muscular calf.",
+                      "ko": "네, 근육형 종아리를 부드럽게 할 수 있어요."
+                    },
+                    {
+                      "en": "The line can look smoother over time.",
+                      "ko": "시간이 지나면서 라인이 매끄러워 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It can, but if you do a lot of sports, talk to me first.",
+                      "ko": "가능하지만, 운동을 많이 하신다면 먼저 상담해 주세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "짧고 기준이 분명합니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, if it's muscle and not fat.",
+                  "ko": "네, 지방이 아니라 근육이라면요."
+                }
+              ]
             },
             {
               "qNo": 5,
               "question": {
                 "en": "Can I do my jaw and shoulders on the same day?",
-                "ko": ""
+                "ko": "턱과 어깨를 같은 날 받을 수 있나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Usually, yes.",
+                      "ko": "보통은 가능해요."
+                    },
+                    {
+                      "en": "We plan the total amount together.",
+                      "ko": "전체 용량을 함께 고려해 계획해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, in many cases you can do both in one visit.",
+                      "ko": "네, 한 번 방문으로 둘 다 받는 경우가 많아요."
+                    },
+                    {
+                      "en": "It's convenient if you're traveling.",
+                      "ko": "여행 중이라면 편리하죠."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Usually yes, but there's a limit to how much we use in one day.",
+                      "ko": "보통은 가능하지만, 하루에 쓰는 양에는 한도가 있어요."
+                    },
+                    {
+                      "en": "So we set the priority first.",
+                      "ko": "그래서 우선순위부터 정해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "총용량에 한도가 있다는 점은 꼭 알려야 할 정보입니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Usually yes, but there's a limit to how much we use in one day.",
+                  "ko": "보통은 가능하지만, 하루에 쓰는 양에는 한도가 있어요."
+                },
+                {
+                  "en": "So we set the priority first.",
+                  "ko": "그래서 우선순위부터 정해요."
+                }
+              ]
             },
             {
               "qNo": 6,
               "question": {
                 "en": "How often do I need to come back?",
-                "ko": ""
+                "ko": "얼마나 자주 다시 받아야 하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It depends on the area and the person, but it does wear off.",
+                      "ko": "부위와 사람에 따라 다르지만, 효과는 점차 줄어들어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Everyone's different.",
+                      "ko": "사람마다 달라요."
+                    },
+                    {
+                      "en": "Come back when you notice the muscle getting stronger again, and we'll decide together.",
+                      "ko": "근육이 다시 강해지는 게 느껴질 때 오시면 함께 정해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Not too often.",
+                      "ko": "너무 자주는 아니에요."
+                    },
+                    {
+                      "en": "Leaving enough time between treatments matters, so don't rush it.",
+                      "ko": "시술 사이에 충분한 간격을 두는 게 중요하니 서두르지 마세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "잦은 시술을 부추기지 않는 신뢰감 있는 답입니다. 원장님 확인 필요: 부위별 권장 간격을 숫자로 말할지."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Not too often.",
+                  "ko": "너무 자주는 아니에요."
+                },
+                {
+                  "en": "Leaving enough time between treatments matters, so don't rush it.",
+                  "ko": "시술 사이에 충분한 간격을 두는 게 중요하니 서두르지 마세요."
+                }
+              ]
             }
           ]
         }
@@ -609,7 +1940,7 @@
       "closing": [
         {
           "en": "Dr. Jeong waves bye to the camera.",
-          "ko": "",
+          "ko": "정 원장님이 카메라를 향해 손을 흔들며 인사합니다.",
           "speak": false,
           "kind": "action"
         }
@@ -639,7 +1970,7 @@
       "closing": [
         {
           "en": "Ends with two thumbs up / a wave to the camera.",
-          "ko": "",
+          "ko": "양손 엄지를 들어 보이거나 카메라를 향해 손을 흔들며 끝납니다.",
           "speak": false,
           "kind": "action"
         }
@@ -650,7 +1981,10 @@
         "No dialogue — trend audio added in the edit."
       ],
       "summaryKo": "원장님이 카메라에 등을 돌리고 있다가 돌아서서 화면을 넘기면 시술 후 사진이 나타나는, 결과 공개 영상입니다. 사진이 나오면 카메라를 보고 웃으며 양쪽 엄지를 들거나 손을 흔들어 마칩니다.",
-      "prepKo": "전후 사진을 띄울 컴퓨터 또는 아이패드, 사용할 전후 사진, 환자 사진 사용 동의"
+      "prepKo": "전후 사진을 띄울 컴퓨터 또는 아이패드, 사용할 전후 사진, 환자 사진 사용 동의",
+      "contentNoteKo": [
+        "대사 없음. 트렌드 음원은 편집할 때 넣습니다."
+      ]
     },
     {
       "id": "SF06",
@@ -677,7 +2011,7 @@
       "closing": [
         {
           "en": "No spoken ending — video ends on the trend's beat.",
-          "ko": "",
+          "ko": "말하는 마무리 없이, 트렌드 음악의 박자에 맞춰 끝납니다.",
           "speak": false,
           "kind": "action"
         }
@@ -688,7 +2022,10 @@
         "No dialogue — trend audio added in the edit."
       ],
       "summaryKo": "카메라가 환자의 눈이 되어, 원장님이 환자를 챙겨 주는 모습을 1인칭으로 담는 영상입니다. 문 잡아 주기, 자리 안내, 상담, 실 패키지 열기의 네 장면을 각각 5초쯤 찍습니다.",
-      "prepKo": "실 패키지, 문과 상담 자리가 있는 촬영 공간"
+      "prepKo": "실 패키지, 문과 상담 자리가 있는 촬영 공간",
+      "contentNoteKo": [
+        "대사 없음. 트렌드 음원은 편집할 때 넣습니다."
+      ]
     },
     {
       "id": "SF07",
@@ -713,7 +2050,7 @@
       "closing": [
         {
           "en": "No spoken ending — video ends on the trend's beat.",
-          "ko": "",
+          "ko": "말하는 마무리 없이, 트렌드 음악의 박자에 맞춰 끝납니다.",
           "speak": false,
           "kind": "action"
         }
@@ -724,7 +2061,10 @@
         "No dialogue — trend audio added in the edit."
       ],
       "summaryKo": "원장님이 복도를 걸어 시술실로 가고 마스크와 장갑을 착용하며 준비하는 모습을 담는, \"주름에게는 나쁜 소식\" 발렌타인 편입니다. 장면마다 10초쯤 찍고, 화면 자막은 편집할 때 넣습니다.",
-      "prepKo": "마스크, 장갑, 복도와 시술실"
+      "prepKo": "마스크, 장갑, 복도와 시술실",
+      "contentNoteKo": [
+        "대사 없음. 트렌드 음원은 편집할 때 넣습니다."
+      ]
     },
     {
       "id": "LF01",
@@ -745,17 +2085,17 @@
       "hook": [
         {
           "en": "Hello, I'm Dr. Jeong from Haru Clinic.",
-          "ko": "",
+          "ko": "안녕하세요, 하루클리닉 정 원장입니다.",
           "speak": true
         },
         {
           "en": "Almost every face is a little uneven.",
-          "ko": "",
+          "ko": "거의 모든 얼굴은 조금씩 비대칭이에요.",
           "speak": true
         },
         {
           "en": "Today I'll explain which kinds of asymmetry can be improved without surgery, and which can't.",
-          "ko": "",
+          "ko": "오늘은 수술 없이 개선할 수 있는 비대칭과 그렇지 않은 비대칭을 설명해 드릴게요.",
           "speak": true
         }
       ],
@@ -763,220 +2103,1233 @@
       "sections": [
         {
           "sectionTitle": "Section 1: Understanding asymmetry",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 1: 비대칭 이해하기",
           "items": [
             {
               "qNo": 1,
               "question": {
                 "en": "Tell us why no face is perfectly symmetrical.",
-                "ko": ""
+                "ko": "왜 완전히 대칭인 얼굴은 없는지 말씀해 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "No face is the same on both sides.",
+                      "ko": "양쪽이 똑같은 얼굴은 없어요."
+                    },
+                    {
+                      "en": "Our bones, muscles and habits are all a little different from left to right.",
+                      "ko": "뼈, 근육, 습관이 모두 좌우가 조금씩 다르거든요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "It's completely normal to be a little uneven.",
+                      "ko": "조금 비대칭인 건 아주 자연스러운 일이에요."
+                    },
+                    {
+                      "en": "We chew more on one side, sleep on one side, and smile in our own way.",
+                      "ko": "한쪽으로 더 씹고, 한쪽으로 자고, 각자의 방식으로 웃으니까요."
+                    },
+                    {
+                      "en": "Those small differences are part of what makes your face yours.",
+                      "ko": "그런 작은 차이가 나만의 얼굴을 만들어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Every face has some asymmetry, and most of it doesn't need treatment.",
+                      "ko": "모든 얼굴에는 비대칭이 있고, 대부분은 치료가 필요 없어요."
+                    },
+                    {
+                      "en": "But if it changes suddenly, please see a doctor first.",
+                      "ko": "하지만 갑자기 달라졌다면 먼저 병원에서 진료를 받으세요."
+                    },
+                    {
+                      "en": "That's not a cosmetic question.",
+                      "ko": "그건 미용 문제가 아니에요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "첫 질문이라 시청자를 안심시키며 시작하는 편이 좋습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It's completely normal to be a little uneven.",
+                  "ko": "조금 비대칭인 건 아주 자연스러운 일이에요."
+                },
+                {
+                  "en": "We chew more on one side, sleep on one side, and smile in our own way.",
+                  "ko": "한쪽으로 더 씹고, 한쪽으로 자고, 각자의 방식으로 웃으니까요."
+                },
+                {
+                  "en": "Those small differences are part of what makes your face yours.",
+                  "ko": "그런 작은 차이가 나만의 얼굴을 만들어요."
+                }
+              ]
             },
             {
               "qNo": 2,
               "question": {
                 "en": "Explain the difference between asymmetry caused by bone, by muscle, by volume and by sagging skin.",
-                "ko": ""
+                "ko": "뼈, 근육, 볼륨, 처진 피부로 인한 비대칭이 어떻게 다른지 설명해 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Think of the face in layers.",
+                      "ko": "얼굴을 여러 층으로 생각해 보세요."
+                    },
+                    {
+                      "en": "Bone is the frame, muscle moves it, volume fills it, and skin covers it.",
+                      "ko": "뼈는 틀이고, 근육은 움직이고, 볼륨은 채우고, 피부는 덮어요."
+                    },
+                    {
+                      "en": "The treatment depends on which layer is uneven.",
+                      "ko": "어느 층이 다른지에 따라 시술이 달라져요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "There are four main reasons, and they each look a little different.",
+                      "ko": "크게 네 가지 이유가 있고, 보이는 모습도 조금씩 달라요."
+                    },
+                    {
+                      "en": "Muscle shows when you move, while bone looks the same all the time.",
+                      "ko": "근육은 움직일 때 드러나고, 뼈는 늘 똑같이 보여요."
+                    },
+                    {
+                      "en": "Volume loss looks hollow, and sagging skin sits lower on one side.",
+                      "ko": "볼륨이 줄면 꺼져 보이고, 처진 피부는 한쪽이 더 내려와 보여요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "The cause matters more than the shape.",
+                      "ko": "모양보다 원인이 더 중요해요."
+                    },
+                    {
+                      "en": "Two people can look uneven in the same way for very different reasons.",
+                      "ko": "똑같이 비대칭으로 보여도 이유는 전혀 다를 수 있어요."
+                    },
+                    {
+                      "en": "If we treat the wrong layer, it won't help much.",
+                      "ko": "엉뚱한 층을 치료하면 별 도움이 되지 않아요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "얼굴 도표를 가리키며 설명하기 좋은 비유입니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Think of the face in layers.",
+                  "ko": "얼굴을 여러 층으로 생각해 보세요."
+                },
+                {
+                  "en": "Bone is the frame, muscle moves it, volume fills it, and skin covers it.",
+                  "ko": "뼈는 틀이고, 근육은 움직이고, 볼륨은 채우고, 피부는 덮어요."
+                },
+                {
+                  "en": "The treatment depends on which layer is uneven.",
+                  "ko": "어느 층이 다른지에 따라 시술이 달라져요."
+                }
+              ]
             },
             {
               "qNo": 3,
               "question": {
                 "en": "Why do some people only notice their asymmetry in selfies or photos?",
-                "ko": ""
+                "ko": "왜 어떤 분들은 셀카나 사진에서만 비대칭을 알아차릴까요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Because you're used to your mirror image.",
+                      "ko": "거울에 비친 모습에 익숙하기 때문이에요."
+                    },
+                    {
+                      "en": "A photo flips that, so every small difference stands out.",
+                      "ko": "사진은 좌우가 반대라서 작은 차이도 눈에 띄어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "That happens to a lot of people.",
+                      "ko": "많은 분들이 그러세요."
+                    },
+                    {
+                      "en": "In the mirror you see yourself flipped, and your eyes get used to it.",
+                      "ko": "거울 속 모습은 좌우가 바뀌어 있고, 눈이 거기에 익숙해져요."
+                    },
+                    {
+                      "en": "Then a photo feels strange, even though nothing has changed.",
+                      "ko": "그래서 달라진 게 없는데도 사진은 낯설게 느껴져요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Be careful with selfies.",
+                      "ko": "셀카는 조심해서 보셔야 해요."
+                    },
+                    {
+                      "en": "The lens is close, so the angle can make one side look bigger.",
+                      "ko": "렌즈가 가까워서 각도에 따라 한쪽이 더 커 보일 수 있어요."
+                    },
+                    {
+                      "en": "Don't decide on a treatment from one photo.",
+                      "ko": "사진 한 장만 보고 시술을 결정하지 마세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "누구나 공감할 경험이고 이유까지 설명됩니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "That happens to a lot of people.",
+                  "ko": "많은 분들이 그러세요."
+                },
+                {
+                  "en": "In the mirror you see yourself flipped, and your eyes get used to it.",
+                  "ko": "거울 속 모습은 좌우가 바뀌어 있고, 눈이 거기에 익숙해져요."
+                },
+                {
+                  "en": "Then a photo feels strange, even though nothing has changed.",
+                  "ko": "그래서 달라진 게 없는데도 사진은 낯설게 느껴져요."
+                }
+              ]
             },
             {
               "qNo": 4,
               "question": {
                 "en": "Walk us through how you check for asymmetry during a consultation. What do you look at first?",
-                "ko": ""
+                "ko": "상담할 때 비대칭을 어떻게 확인하는지, 무엇을 가장 먼저 보는지 알려 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "I look at the whole face first, not the part that bothers you.",
+                      "ko": "저는 신경 쓰이는 부위보다 얼굴 전체를 먼저 봐요."
+                    },
+                    {
+                      "en": "Then I watch how it moves when you talk and smile.",
+                      "ko": "그다음 말하고 웃을 때 어떻게 움직이는지 봅니다."
+                    },
+                    {
+                      "en": "That tells me if it's muscle, volume or bone.",
+                      "ko": "그러면 근육인지, 볼륨인지, 뼈인지 알 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "First, I ask what bothers you the most.",
+                      "ko": "먼저 어떤 점이 가장 신경 쓰이는지 여쭤봐요."
+                    },
+                    {
+                      "en": "Then I look at your face at rest, and again when you smile.",
+                      "ko": "그다음 가만히 있을 때와 웃을 때의 얼굴을 각각 봅니다."
+                    },
+                    {
+                      "en": "We go through it together, so you know exactly what I'm seeing.",
+                      "ko": "함께 살펴보면서 제가 무엇을 보는지 알려 드려요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "I never start with the treatment.",
+                      "ko": "저는 시술 이야기부터 시작하지 않아요."
+                    },
+                    {
+                      "en": "I check the balance of the whole face, the movement, and then the skin.",
+                      "ko": "얼굴 전체의 균형, 움직임, 그다음 피부를 확인해요."
+                    },
+                    {
+                      "en": "Sometimes the side you dislike isn't the side that needs work.",
+                      "ko": "마음에 안 드는 쪽이 실제로 손봐야 할 쪽이 아닐 때도 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "얼굴 전체의 균형을 본다는 하루클리닉의 관점이 가장 잘 드러납니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "I look at the whole face first, not the part that bothers you.",
+                  "ko": "저는 신경 쓰이는 부위보다 얼굴 전체를 먼저 봐요."
+                },
+                {
+                  "en": "Then I watch how it moves when you talk and smile.",
+                  "ko": "그다음 말하고 웃을 때 어떻게 움직이는지 봅니다."
+                },
+                {
+                  "en": "That tells me if it's muscle, volume or bone.",
+                  "ko": "그러면 근육인지, 볼륨인지, 뼈인지 알 수 있어요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 2: Area by area",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 2: 부위별로 보기",
           "items": [
             {
               "qNo": 5,
               "question": {
                 "en": "Tell us about uneven eyebrows. What causes them, and how can Botox or threads help?",
-                "ko": ""
+                "ko": "짝짝이 눈썹은 왜 생기고, 보톡스나 실은 어떻게 도움이 되나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Usually one forehead muscle is working harder.",
+                      "ko": "보통 한쪽 이마 근육이 더 많이 움직여서예요."
+                    },
+                    {
+                      "en": "Botox can relax that side, and threads can support a brow that sits low.",
+                      "ko": "보톡스는 그쪽을 이완시키고, 실은 낮은 눈썹을 받쳐 줄 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Uneven brows are really common.",
+                      "ko": "짝짝이 눈썹은 아주 흔해요."
+                    },
+                    {
+                      "en": "Many people lift one brow without noticing, and Botox can calm that down.",
+                      "ko": "자기도 모르게 한쪽 눈썹을 올리는 분이 많은데, 보톡스로 줄일 수 있어요."
+                    },
+                    {
+                      "en": "If one brow has dropped, threads may help lift it gently.",
+                      "ko": "한쪽이 내려왔다면 실로 부드럽게 올리는 데 도움이 될 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "We need to know if one brow is too high or the other is too low.",
+                      "ko": "한쪽이 너무 높은 건지, 다른 쪽이 너무 낮은 건지 알아야 해요."
+                    },
+                    {
+                      "en": "Sometimes you raise a brow to help a heavy eyelid.",
+                      "ko": "무거운 눈꺼풀 때문에 눈썹을 올리고 있을 때도 있어요."
+                    },
+                    {
+                      "en": "In that case, relaxing it with Botox can make the eye feel heavier.",
+                      "ko": "그럴 때 보톡스로 이완시키면 눈이 더 무겁게 느껴질 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "눈꺼풀 때문인 경우를 짚어 주어 전문성이 드러납니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "We need to know if one brow is too high or the other is too low.",
+                  "ko": "한쪽이 너무 높은 건지, 다른 쪽이 너무 낮은 건지 알아야 해요."
+                },
+                {
+                  "en": "Sometimes you raise a brow to help a heavy eyelid.",
+                  "ko": "무거운 눈꺼풀 때문에 눈썹을 올리고 있을 때도 있어요."
+                },
+                {
+                  "en": "In that case, relaxing it with Botox can make the eye feel heavier.",
+                  "ko": "그럴 때 보톡스로 이완시키면 눈이 더 무겁게 느껴질 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 6,
               "question": {
                 "en": "Explain an uneven upper lip or a crooked smile. How do filler, threads and Botox each play a part?",
-                "ko": ""
+                "ko": "짝짝이 윗입술이나 비뚤어진 미소에 필러, 실, 보톡스가 각각 어떤 역할을 하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Filler adds volume, threads add support, and Botox relaxes a pull.",
+                      "ko": "필러는 볼륨을 더하고, 실은 받쳐 주고, 보톡스는 당기는 힘을 풀어 줘요."
+                    },
+                    {
+                      "en": "So first I check if the difference is there at rest, or only when you smile.",
+                      "ko": "그래서 가만히 있을 때도 다른지, 웃을 때만 다른지 먼저 확인해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Each one has its own job.",
+                      "ko": "각자 하는 일이 달라요."
+                    },
+                    {
+                      "en": "If one side is thinner, a little filler can help.",
+                      "ko": "한쪽이 얇다면 필러를 조금 넣는 게 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "If one side pulls more when you smile, a small amount of Botox may balance it.",
+                      "ko": "웃을 때 한쪽이 더 당겨진다면 소량의 보톡스로 균형을 맞출 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "The mouth moves all day, so we stay very careful here.",
+                      "ko": "입은 하루 종일 움직이는 부위라 아주 조심스럽게 접근해요."
+                    },
+                    {
+                      "en": "Too much Botox can make your smile feel stiff.",
+                      "ko": "보톡스가 과하면 웃을 때 뻣뻣하게 느껴질 수 있어요."
+                    },
+                    {
+                      "en": "I'd rather start small and adjust.",
+                      "ko": "저는 적게 시작해서 조절하는 쪽을 선호해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "질문이 세 시술의 역할이라 한 문장으로 정리되는 답이 맞습니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Filler adds volume, threads add support, and Botox relaxes a pull.",
+                  "ko": "필러는 볼륨을 더하고, 실은 받쳐 주고, 보톡스는 당기는 힘을 풀어 줘요."
+                },
+                {
+                  "en": "So first I check if the difference is there at rest, or only when you smile.",
+                  "ko": "그래서 가만히 있을 때도 다른지, 웃을 때만 다른지 먼저 확인해요."
+                }
+              ]
             },
             {
               "qNo": 7,
               "question": {
                 "en": "Walk us through an uneven jawline. How do you tell if it's a muscle that jaw Botox can relax, or the bone itself?",
-                "ko": ""
+                "ko": "짝짝이 턱선은 보톡스로 풀 수 있는 근육 때문인지, 뼈 때문인지 어떻게 구분하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "I ask you to bite down.",
+                      "ko": "이를 꽉 물어 보시라고 해요."
+                    },
+                    {
+                      "en": "If it gets hard and bulges, that's muscle, and Botox can help.",
+                      "ko": "단단해지면서 튀어나오면 근육이고, 보톡스가 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "If nothing changes, it's more likely the bone.",
+                      "ko": "변화가 없다면 뼈일 가능성이 커요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "You can check this at home.",
+                      "ko": "집에서도 확인해 볼 수 있어요."
+                    },
+                    {
+                      "en": "Put your fingers on your jaw and bite down gently.",
+                      "ko": "턱에 손가락을 대고 살짝 물어 보세요."
+                    },
+                    {
+                      "en": "If one side pops out more, that muscle may be stronger.",
+                      "ko": "한쪽이 더 튀어나온다면 그 근육이 더 강한 것일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It's often a mix of both.",
+                      "ko": "두 가지가 섞인 경우가 많아요."
+                    },
+                    {
+                      "en": "Botox can soften the muscle, but it can't change the bone.",
+                      "ko": "보톡스는 근육을 부드럽게 할 수 있지만 뼈는 바꾸지 못해요."
+                    },
+                    {
+                      "en": "I tell patients that before we start, not after.",
+                      "ko": "저는 이 점을 시술 후가 아니라 시술 전에 말씀드려요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "시청자가 따라 해 볼 수 있어 참여를 끌어냅니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "You can check this at home.",
+                  "ko": "집에서도 확인해 볼 수 있어요."
+                },
+                {
+                  "en": "Put your fingers on your jaw and bite down gently.",
+                  "ko": "턱에 손가락을 대고 살짝 물어 보세요."
+                },
+                {
+                  "en": "If one side pops out more, that muscle may be stronger.",
+                  "ko": "한쪽이 더 튀어나온다면 그 근육이 더 강한 것일 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 8,
               "question": {
                 "en": "What about one cheek that looks flatter or sags more than the other? How do you combine threads and filler there?",
-                "ko": ""
+                "ko": "한쪽 볼이 더 납작하거나 처져 보일 때는 실과 필러를 어떻게 함께 쓰나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Threads lift, and filler fills.",
+                      "ko": "실은 올리고, 필러는 채워요."
+                    },
+                    {
+                      "en": "If one cheek has dropped, I lift first and then see how much volume is really missing.",
+                      "ko": "한쪽 볼이 처졌다면 먼저 올리고, 실제로 볼륨이 얼마나 부족한지 봅니다."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "We often use a little of both.",
+                      "ko": "두 가지를 조금씩 함께 쓰는 경우가 많아요."
+                    },
+                    {
+                      "en": "Threads can support the side that sags, and filler can soften the flat area.",
+                      "ko": "실은 처진 쪽을 받쳐 주고, 필러는 납작한 부분을 부드럽게 채울 수 있어요."
+                    },
+                    {
+                      "en": "The two sides don't need the same amount.",
+                      "ko": "양쪽에 같은 양을 쓸 필요는 없어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Please don't try to fix sagging with filler alone.",
+                      "ko": "처짐을 필러만으로 해결하려고 하지 마세요."
+                    },
+                    {
+                      "en": "Adding more and more can make the face look heavy.",
+                      "ko": "계속 채우다 보면 얼굴이 무거워 보일 수 있어요."
+                    },
+                    {
+                      "en": "Lift where it needs lifting, and fill only what's missing.",
+                      "ko": "올려야 할 곳은 올리고, 부족한 곳만 채우세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "필러를 과하게 쓰지 않는다는 원칙이 분명합니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Please don't try to fix sagging with filler alone.",
+                  "ko": "처짐을 필러만으로 해결하려고 하지 마세요."
+                },
+                {
+                  "en": "Adding more and more can make the face look heavy.",
+                  "ko": "계속 채우다 보면 얼굴이 무거워 보일 수 있어요."
+                },
+                {
+                  "en": "Lift where it needs lifting, and fill only what's missing.",
+                  "ko": "올려야 할 곳은 올리고, 부족한 곳만 채우세요."
+                }
+              ]
             },
             {
               "qNo": 9,
               "question": {
                 "en": "Explain a nose that leans to one side. What can a nose thread lift or filler change, and what can't it?",
-                "ko": ""
+                "ko": "한쪽으로 기운 코에서 코 실리프팅이나 필러로 바꿀 수 있는 것과 없는 것은 무엇인가요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "They can make the nose look straighter, but they don't move the bone.",
+                      "ko": "코가 더 곧아 보이게 할 수는 있지만 뼈를 옮기지는 못해요."
+                    },
+                    {
+                      "en": "If the bone itself is crooked, that's a surgical question.",
+                      "ko": "뼈 자체가 휘었다면 수술로 봐야 할 문제예요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "For a mild lean, we can often improve how it looks.",
+                      "ko": "살짝 기운 정도라면 보이는 모습을 개선할 수 있는 경우가 많아요."
+                    },
+                    {
+                      "en": "Filler can smooth out the line, and threads can support the tip and the bridge.",
+                      "ko": "필러는 라인을 매끄럽게 하고, 실은 코끝과 콧대를 받쳐 줄 수 있어요."
+                    },
+                    {
+                      "en": "But it's a visual change, not a structural one.",
+                      "ko": "하지만 구조가 아니라 보이는 모습이 달라지는 거예요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "I'm very careful with the nose.",
+                      "ko": "코는 특히 조심하는 부위예요."
+                    },
+                    {
+                      "en": "It has important blood vessels, so filler here needs an experienced doctor.",
+                      "ko": "중요한 혈관이 있어서 코 필러는 경험 많은 의사에게 받으셔야 해요."
+                    },
+                    {
+                      "en": "And if you have trouble breathing, see a specialist before any cosmetic treatment.",
+                      "ko": "숨 쉬기 불편하다면 미용 시술 전에 전문의 진료를 먼저 받으세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "가능한 것과 불가능한 것을 균형 있게 설명합니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "For a mild lean, we can often improve how it looks.",
+                  "ko": "살짝 기운 정도라면 보이는 모습을 개선할 수 있는 경우가 많아요."
+                },
+                {
+                  "en": "Filler can smooth out the line, and threads can support the tip and the bridge.",
+                  "ko": "필러는 라인을 매끄럽게 하고, 실은 코끝과 콧대를 받쳐 줄 수 있어요."
+                },
+                {
+                  "en": "But it's a visual change, not a structural one.",
+                  "ko": "하지만 구조가 아니라 보이는 모습이 달라지는 거예요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 3: Limits",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 3: 한계",
           "items": [
             {
               "qNo": 10,
               "question": {
                 "en": "Which types of asymmetry can't be fixed without surgery?",
-                "ko": ""
+                "ko": "수술 없이는 개선할 수 없는 비대칭은 어떤 것인가요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Anything that comes from the bone.",
+                      "ko": "뼈에서 비롯된 비대칭이에요."
+                    },
+                    {
+                      "en": "A shifted jaw or a crooked nasal bone needs a different kind of doctor.",
+                      "ko": "틀어진 턱이나 휜 코뼈는 다른 분야의 진료가 필요해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "If the bone is very different from side to side, we can only soften how it looks.",
+                      "ko": "뼈의 좌우 차이가 크다면 저희는 보이는 모습을 부드럽게 할 수 있을 뿐이에요."
+                    },
+                    {
+                      "en": "Very loose skin is another limit.",
+                      "ko": "피부가 많이 늘어진 경우도 한계가 있어요."
+                    },
+                    {
+                      "en": "I'll tell you honestly if surgery is the better path.",
+                      "ko": "수술이 더 맞는 방법이라면 솔직하게 말씀드려요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Bone asymmetry and severe sagging are the big ones.",
+                      "ko": "뼈의 비대칭과 심한 처짐이 대표적이에요."
+                    },
+                    {
+                      "en": "If someone tells you threads or filler can fix a jaw that's shifted, ask more questions.",
+                      "ko": "틀어진 턱을 실이나 필러로 고칠 수 있다고 한다면 더 꼼꼼히 물어보세요."
+                    },
+                    {
+                      "en": "Knowing the limit is part of a good plan.",
+                      "ko": "한계를 아는 것도 좋은 계획의 일부예요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "한계를 인정하는 솔직함이 신뢰로 이어집니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "If the bone is very different from side to side, we can only soften how it looks.",
+                  "ko": "뼈의 좌우 차이가 크다면 저희는 보이는 모습을 부드럽게 할 수 있을 뿐이에요."
+                },
+                {
+                  "en": "Very loose skin is another limit.",
+                  "ko": "피부가 많이 늘어진 경우도 한계가 있어요."
+                },
+                {
+                  "en": "I'll tell you honestly if surgery is the better path.",
+                  "ko": "수술이 더 맞는 방법이라면 솔직하게 말씀드려요."
+                }
+              ]
             },
             {
               "qNo": 11,
               "question": {
                 "en": "Tell us why you don't always aim for 100% symmetry.",
-                "ko": ""
+                "ko": "왜 항상 완전한 대칭을 목표로 하지는 않으시나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Because a face with two identical sides looks strange.",
+                      "ko": "양쪽이 똑같은 얼굴은 오히려 어색해 보이거든요."
+                    },
+                    {
+                      "en": "I aim for balance, not a copy.",
+                      "ko": "저는 똑같은 모양이 아니라 균형을 목표로 해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Your face has its own character, and I want to keep that.",
+                      "ko": "얼굴에는 저마다의 개성이 있고, 저는 그걸 지키고 싶어요."
+                    },
+                    {
+                      "en": "Small differences can be part of your charm.",
+                      "ko": "작은 차이는 매력이 될 수 있어요."
+                    },
+                    {
+                      "en": "I just want nothing to pull your attention to one side.",
+                      "ko": "다만 시선이 한쪽으로 쏠리지 않게 하고 싶어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Chasing perfect symmetry usually leads to too much treatment.",
+                      "ko": "완전한 대칭을 좇다 보면 시술이 과해지기 쉬워요."
+                    },
+                    {
+                      "en": "You add to one side, then the other, and it never ends.",
+                      "ko": "한쪽을 더하고 또 다른 쪽을 더하고, 끝이 없어요."
+                    },
+                    {
+                      "en": "I'd rather stop when the face looks natural.",
+                      "ko": "저는 얼굴이 자연스러워 보일 때 멈추는 쪽을 택해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "하루클리닉의 자연스러운 균형이라는 방향과 가장 잘 맞습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Your face has its own character, and I want to keep that.",
+                  "ko": "얼굴에는 저마다의 개성이 있고, 저는 그걸 지키고 싶어요."
+                },
+                {
+                  "en": "Small differences can be part of your charm.",
+                  "ko": "작은 차이는 매력이 될 수 있어요."
+                },
+                {
+                  "en": "I just want nothing to pull your attention to one side.",
+                  "ko": "다만 시선이 한쪽으로 쏠리지 않게 하고 싶어요."
+                }
+              ]
             },
             {
               "qNo": 12,
               "question": {
                 "en": "Can a treatment ever make a face more uneven? How do you prevent that?",
-                "ko": ""
+                "ko": "시술 때문에 얼굴이 더 비대칭이 될 수도 있나요? 어떻게 예방하시나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, it can happen.",
+                      "ko": "네, 그럴 수 있어요."
+                    },
+                    {
+                      "en": "So I start small, compare both sides, and adjust at a check-up if needed.",
+                      "ko": "그래서 적게 시작하고, 양쪽을 비교하고, 필요하면 경과를 볼 때 조절해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "It can, and it's a fair question.",
+                      "ko": "그럴 수 있고, 충분히 물어보실 만한 질문이에요."
+                    },
+                    {
+                      "en": "Swelling can also make one side look different at first.",
+                      "ko": "처음에는 붓기 때문에 한쪽이 달라 보일 수도 있어요."
+                    },
+                    {
+                      "en": "That's why we take photos before and check again after things settle.",
+                      "ko": "그래서 시술 전에 사진을 찍고, 가라앉은 뒤에 다시 확인해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, especially if both sides are treated exactly the same.",
+                      "ko": "네, 특히 양쪽을 똑같이 시술하면 그럴 수 있어요."
+                    },
+                    {
+                      "en": "An uneven face often needs a different plan for each side.",
+                      "ko": "비대칭인 얼굴은 양쪽 계획이 달라야 할 때가 많아요."
+                    },
+                    {
+                      "en": "Doing less, and checking carefully, is how we lower that risk.",
+                      "ko": "적게 하고 꼼꼼히 확인하는 것이 그 위험을 줄이는 방법이에요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "양쪽 계획을 다르게 세운다는 설명이 영상 주제와 잘 맞습니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, especially if both sides are treated exactly the same.",
+                  "ko": "네, 특히 양쪽을 똑같이 시술하면 그럴 수 있어요."
+                },
+                {
+                  "en": "An uneven face often needs a different plan for each side.",
+                  "ko": "비대칭인 얼굴은 양쪽 계획이 달라야 할 때가 많아요."
+                },
+                {
+                  "en": "Doing less, and checking carefully, is how we lower that risk.",
+                  "ko": "적게 하고 꼼꼼히 확인하는 것이 그 위험을 줄이는 방법이에요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 4: Planning a trip to Seoul",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 4: 서울 방문 계획하기",
           "items": [
             {
               "qNo": 13,
               "question": {
                 "en": "Walk us through a typical plan for someone flying in with an asymmetry concern. What happens at the first visit?",
-                "ko": ""
+                "ko": "비대칭 고민으로 해외에서 오시는 분의 일반적인 계획과 첫 방문 때 하는 일을 알려 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "The first visit is mostly about looking and talking.",
+                      "ko": "첫 방문은 주로 살펴보고 이야기하는 시간이에요."
+                    },
+                    {
+                      "en": "We check your face, agree on a plan, and often treat on the same day if it fits.",
+                      "ko": "얼굴을 확인하고 계획을 정한 뒤, 적합하면 당일에 시술하는 경우도 많아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Before you fly, you can send us your photos and your concerns.",
+                      "ko": "출발 전에 사진과 고민을 보내 주시면 돼요."
+                    },
+                    {
+                      "en": "At the first visit, I check your face in person and we decide together.",
+                      "ko": "첫 방문 때 제가 직접 얼굴을 확인하고 함께 결정해요."
+                    },
+                    {
+                      "en": "If you can, come early in your trip so we can see you again before you leave.",
+                      "ko": "가능하면 여행 초반에 오셔서 떠나기 전에 한 번 더 뵐 수 있게 해 주세요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Don't plan your treatment for the last day.",
+                      "ko": "시술을 마지막 날로 잡지 마세요."
+                    },
+                    {
+                      "en": "Come early, so there's time for swelling to go down and for a check-up.",
+                      "ko": "일찍 오셔야 붓기가 가라앉고 경과를 볼 시간이 있어요."
+                    },
+                    {
+                      "en": "And please don't decide everything from photos alone.",
+                      "ko": "그리고 사진만으로 모든 걸 결정하지는 마세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "여행객이 해야 할 일을 순서대로 알려 줍니다. 원장님 확인 필요: 출국 전 사진 상담과 재방문 안내가 실제 운영과 같은지."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Before you fly, you can send us your photos and your concerns.",
+                  "ko": "출발 전에 사진과 고민을 보내 주시면 돼요."
+                },
+                {
+                  "en": "At the first visit, I check your face in person and we decide together.",
+                  "ko": "첫 방문 때 제가 직접 얼굴을 확인하고 함께 결정해요."
+                },
+                {
+                  "en": "If you can, come early in your trip so we can see you again before you leave.",
+                  "ko": "가능하면 여행 초반에 오셔서 떠나기 전에 한 번 더 뵐 수 있게 해 주세요."
+                }
+              ]
             },
             {
               "qNo": 14,
               "question": {
                 "en": "How long does it take for the result to settle?",
-                "ko": ""
+                "ko": "결과가 자리 잡기까지 얼마나 걸리나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It depends on the treatment.",
+                      "ko": "시술에 따라 달라요."
+                    },
+                    {
+                      "en": "Filler shows right away, Botox takes some days, and threads need time to settle.",
+                      "ko": "필러는 바로 보이고, 보톡스는 며칠이 걸리고, 실은 자리 잡을 시간이 필요해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Give it a little time.",
+                      "ko": "조금 기다려 주세요."
+                    },
+                    {
+                      "en": "You may see a change early on, but swelling can hide the real result at first.",
+                      "ko": "초반부터 변화가 보일 수 있지만, 처음엔 붓기 때문에 실제 결과가 가려질 수 있어요."
+                    },
+                    {
+                      "en": "We'll tell you what to expect for your own plan.",
+                      "ko": "본인의 계획에 맞춰 어떻게 달라지는지 알려 드려요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Please don't judge it in the first few days.",
+                      "ko": "처음 며칠 만에 판단하지 마세요."
+                    },
+                    {
+                      "en": "One side can swell more than the other, and that's common.",
+                      "ko": "한쪽이 더 부을 수 있는데, 흔한 일이에요."
+                    },
+                    {
+                      "en": "Wait until it settles before you ask for more.",
+                      "ko": "추가 시술은 자리 잡은 뒤에 생각하세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "비대칭 고민이 있는 분은 초기 붓기에 불안해하기 쉬워 미리 알려 주는 것이 좋습니다. 원장님 확인 필요: 시술별 기간을 숫자로 말할지."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Please don't judge it in the first few days.",
+                  "ko": "처음 며칠 만에 판단하지 마세요."
+                },
+                {
+                  "en": "One side can swell more than the other, and that's common.",
+                  "ko": "한쪽이 더 부을 수 있는데, 흔한 일이에요."
+                },
+                {
+                  "en": "Wait until it settles before you ask for more.",
+                  "ko": "추가 시술은 자리 잡은 뒤에 생각하세요."
+                }
+              ]
             },
             {
               "qNo": 15,
               "question": {
                 "en": "What happens if one side still looks different after the patient has flown home?",
-                "ko": ""
+                "ko": "귀국한 뒤에도 한쪽이 여전히 달라 보이면 어떻게 하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Send us photos, and we'll check them with you.",
+                      "ko": "사진을 보내 주시면 함께 확인해 드려요."
+                    },
+                    {
+                      "en": "Often it's just swelling, and it needs more time.",
+                      "ko": "단순한 붓기라서 시간이 더 필요한 경우가 많아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "You're not on your own after you fly home.",
+                      "ko": "귀국하신 뒤에도 혼자가 아니에요."
+                    },
+                    {
+                      "en": "Send us photos in good light, from the front and both sides.",
+                      "ko": "밝은 곳에서 정면과 양쪽 옆모습을 찍어 보내 주세요."
+                    },
+                    {
+                      "en": "We'll tell you if it's still settling or if you need a touch-up.",
+                      "ko": "아직 자리 잡는 중인지, 보완이 필요한지 알려 드릴게요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Contact us before you get more treatment somewhere else.",
+                      "ko": "다른 곳에서 추가 시술을 받기 전에 먼저 연락 주세요."
+                    },
+                    {
+                      "en": "If you have strong pain, or your skin changes color, see a local doctor right away.",
+                      "ko": "통증이 심하거나 피부색이 변하면 바로 현지 병원에서 진료받으세요."
+                    },
+                    {
+                      "en": "Otherwise, we can usually guide you with photos first.",
+                      "ko": "그 외에는 보통 사진으로 먼저 안내해 드릴 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "마무리 멘트로 자연스럽게 이어지고 안심이 됩니다. 원장님 확인 필요: 귀국 후 사진 상담을 실제로 제공하는지."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "You're not on your own after you fly home.",
+                  "ko": "귀국하신 뒤에도 혼자가 아니에요."
+                },
+                {
+                  "en": "Send us photos in good light, from the front and both sides.",
+                  "ko": "밝은 곳에서 정면과 양쪽 옆모습을 찍어 보내 주세요."
+                },
+                {
+                  "en": "We'll tell you if it's still settling or if you need a touch-up.",
+                  "ko": "아직 자리 잡는 중인지, 보완이 필요한지 알려 드릴게요."
+                }
+              ]
             }
           ]
         }
@@ -984,12 +3337,12 @@
       "closing": [
         {
           "en": "If one side of your face bothers you, leave me a comment.",
-          "ko": "",
+          "ko": "얼굴 한쪽이 신경 쓰이신다면 댓글 남겨 주세요.",
           "speak": true
         },
         {
           "en": "Thanks for watching, and I'll see you in the next one.",
-          "ko": "",
+          "ko": "시청해 주셔서 감사하고, 다음 영상에서 뵐게요.",
           "speak": true
         }
       ],
@@ -1014,17 +3367,17 @@
       "hook": [
         {
           "en": "Hello, I'm Dr. Jeong from Haru Clinic.",
-          "ko": "",
+          "ko": "안녕하세요, 하루클리닉 정 원장입니다.",
           "speak": true
         },
         {
           "en": "Most people think Botox is only for wrinkles.",
-          "ko": "",
+          "ko": "많은 분들이 보톡스는 주름에만 쓴다고 생각하세요.",
           "speak": true
         },
         {
           "en": "Today I'll walk you through all the other ways we use it.",
-          "ko": "",
+          "ko": "오늘은 저희가 보톡스를 활용하는 다른 방법들을 모두 알려 드릴게요.",
           "speak": true
         }
       ],
@@ -1032,265 +3385,1439 @@
       "sections": [
         {
           "sectionTitle": "Section 1: How Botox works",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 1: 보톡스의 원리",
           "items": [
             {
               "qNo": 1,
               "question": {
                 "en": "Explain in simple words what Botox does to a muscle, and what it does to a sweat or salivary gland.",
-                "ko": ""
+                "ko": "보톡스가 근육에, 그리고 땀샘이나 침샘에 어떤 작용을 하는지 쉽게 설명해 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Botox blocks a signal from the nerve.",
+                      "ko": "보톡스는 신경에서 오는 신호를 막아요."
+                    },
+                    {
+                      "en": "In a muscle, that means it relaxes.",
+                      "ko": "근육에서는 그래서 힘이 풀려요."
+                    },
+                    {
+                      "en": "In a gland, it means less sweat or less saliva.",
+                      "ko": "샘에서는 땀이나 침이 줄어들어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Think of it like turning down the volume.",
+                      "ko": "소리를 줄이는 것과 비슷하다고 생각해 보세요."
+                    },
+                    {
+                      "en": "The nerve is still there, but the message gets quieter.",
+                      "ko": "신경은 그대로 있지만 신호가 작아지는 거예요."
+                    },
+                    {
+                      "en": "So a muscle rests more, and a gland makes less.",
+                      "ko": "그래서 근육은 더 쉬고, 샘은 덜 만들어 내요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It doesn't kill the nerve or the muscle.",
+                      "ko": "신경이나 근육을 죽이는 게 아니에요."
+                    },
+                    {
+                      "en": "It quiets the signal for a while, and then the signal comes back.",
+                      "ko": "한동안 신호를 줄였다가 다시 돌아와요."
+                    },
+                    {
+                      "en": "That's why the dose and the exact spot matter so much.",
+                      "ko": "그래서 용량과 정확한 위치가 아주 중요해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "비유가 쉬워 롱폼 첫 답변으로 좋습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Think of it like turning down the volume.",
+                  "ko": "소리를 줄이는 것과 비슷하다고 생각해 보세요."
+                },
+                {
+                  "en": "The nerve is still there, but the message gets quieter.",
+                  "ko": "신경은 그대로 있지만 신호가 작아지는 거예요."
+                },
+                {
+                  "en": "So a muscle rests more, and a gland makes less.",
+                  "ko": "그래서 근육은 더 쉬고, 샘은 덜 만들어 내요."
+                }
+              ]
             },
             {
               "qNo": 2,
               "question": {
                 "en": "Tell us how Botox for wrinkles is different from Botox that changes the shape of the face or body.",
-                "ko": ""
+                "ko": "주름 보톡스와 얼굴·몸의 라인을 바꾸는 보톡스는 어떻게 다른가요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "For wrinkles, we relax a small muscle so the skin folds less.",
+                      "ko": "주름에는 작은 근육을 이완시켜 피부가 덜 접히게 해요."
+                    },
+                    {
+                      "en": "For shape, we relax a bigger muscle so it slowly gets smaller.",
+                      "ko": "라인에는 큰 근육을 이완시켜 서서히 작아지게 해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "It's the same medicine with a different goal.",
+                      "ko": "같은 약인데 목표가 달라요."
+                    },
+                    {
+                      "en": "Wrinkle Botox changes how you move, and contour Botox changes how a muscle looks.",
+                      "ko": "주름 보톡스는 움직임을, 라인 보톡스는 근육이 보이는 모양을 바꿔요."
+                    },
+                    {
+                      "en": "So contouring usually takes longer to show.",
+                      "ko": "그래서 라인 시술은 보통 효과가 더 천천히 보여요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "They're planned very differently.",
+                      "ko": "계획하는 방식이 많이 달라요."
+                    },
+                    {
+                      "en": "Bigger muscles usually need more, and the change is slower.",
+                      "ko": "큰 근육은 보통 더 많은 양이 필요하고 변화도 느려요."
+                    },
+                    {
+                      "en": "So please don't compare the price or the dose with wrinkle Botox.",
+                      "ko": "그러니 가격이나 용량을 주름 보톡스와 비교하지 마세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "한 문장으로 차이가 정리되어 이해하기 쉽습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It's the same medicine with a different goal.",
+                  "ko": "같은 약인데 목표가 달라요."
+                },
+                {
+                  "en": "Wrinkle Botox changes how you move, and contour Botox changes how a muscle looks.",
+                  "ko": "주름 보톡스는 움직임을, 라인 보톡스는 근육이 보이는 모양을 바꿔요."
+                },
+                {
+                  "en": "So contouring usually takes longer to show.",
+                  "ko": "그래서 라인 시술은 보통 효과가 더 천천히 보여요."
+                }
+              ]
             },
             {
               "qNo": 3,
               "question": {
                 "en": "Which Botox do you use at Haru, and why?",
-                "ko": ""
+                "ko": "하루클리닉에서는 어떤 보톡스를 사용하고, 그 이유는 무엇인가요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "We choose the product based on the area and the patient.",
+                      "ko": "저희는 부위와 환자에 따라 제품을 골라요."
+                    },
+                    {
+                      "en": "What matters most to me is consistent quality and the right dose.",
+                      "ko": "제가 가장 중요하게 보는 건 일정한 품질과 알맞은 용량이에요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "You can always ask us which one we're using.",
+                      "ko": "어떤 제품을 쓰는지 언제든 물어보셔도 돼요."
+                    },
+                    {
+                      "en": "I'll show you the product and explain why I picked it for you.",
+                      "ko": "제품을 보여 드리고 왜 골랐는지 설명해 드릴게요."
+                    },
+                    {
+                      "en": "You should know what goes into your body.",
+                      "ko": "내 몸에 무엇이 들어가는지 아셔야 하니까요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Always ask what product is being used, at any clinic.",
+                      "ko": "어느 병원에서든 어떤 제품을 쓰는지 꼭 물어보세요."
+                    },
+                    {
+                      "en": "The brand matters, but so does how it's stored and who injects it.",
+                      "ko": "브랜드도 중요하지만 보관 방법과 시술자도 중요해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "제품명 없이도 투명함이 전해집니다. 원장님 확인 필요: 실제 사용하는 제품과 선택 이유를 넣어 고쳐 주세요."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "You can always ask us which one we're using.",
+                  "ko": "어떤 제품을 쓰는지 언제든 물어보셔도 돼요."
+                },
+                {
+                  "en": "I'll show you the product and explain why I picked it for you.",
+                  "ko": "제품을 보여 드리고 왜 골랐는지 설명해 드릴게요."
+                },
+                {
+                  "en": "You should know what goes into your body.",
+                  "ko": "내 몸에 무엇이 들어가는지 아셔야 하니까요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 2: Shaping the face",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 2: 얼굴 라인 다듬기",
           "items": [
             {
               "qNo": 4,
               "question": {
                 "en": "Walk us through jaw Botox. Which muscle do you treat, and how do you decide the dose?",
-                "ko": ""
+                "ko": "턱 보톡스는 어떤 근육에 시술하고, 용량은 어떻게 정하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "We treat the masseter, the muscle you use to chew.",
+                      "ko": "씹을 때 쓰는 교근에 시술해요."
+                    },
+                    {
+                      "en": "I feel how thick it is on each side, and that decides the dose.",
+                      "ko": "양쪽 두께를 만져 보고 그에 따라 용량을 정해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Bite down and touch your jaw.",
+                      "ko": "이를 물고 턱을 만져 보세요."
+                    },
+                    {
+                      "en": "That firm muscle is the masseter, and that's the one we relax.",
+                      "ko": "단단하게 만져지는 근육이 교근이고, 그 근육을 이완시켜요."
+                    },
+                    {
+                      "en": "Left and right are often different, so the dose can be different too.",
+                      "ko": "좌우가 다른 경우가 많아 용량도 다를 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It's not one dose for everyone.",
+                      "ko": "누구에게나 같은 용량을 쓰지 않아요."
+                    },
+                    {
+                      "en": "If we use too much, chewing can feel tired and the face can look hollow.",
+                      "ko": "너무 많이 쓰면 씹을 때 피로하고 얼굴이 꺼져 보일 수 있어요."
+                    },
+                    {
+                      "en": "So I'd rather start lower and build up.",
+                      "ko": "그래서 저는 적게 시작해 늘려 가는 쪽을 선호해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "턱을 가리키며 말하기 좋고 시청자도 따라 할 수 있습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Bite down and touch your jaw.",
+                  "ko": "이를 물고 턱을 만져 보세요."
+                },
+                {
+                  "en": "That firm muscle is the masseter, and that's the one we relax.",
+                  "ko": "단단하게 만져지는 근육이 교근이고, 그 근육을 이완시켜요."
+                },
+                {
+                  "en": "Left and right are often different, so the dose can be different too.",
+                  "ko": "좌우가 다른 경우가 많아 용량도 다를 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 5,
               "question": {
                 "en": "How long until the jaw looks slimmer, and how long does the result last?",
-                "ko": ""
+                "ko": "턱이 갸름해 보이기까지 얼마나 걸리고, 효과는 얼마나 가나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Think in weeks, not days.",
+                      "ko": "며칠이 아니라 몇 주 단위로 생각하세요."
+                    },
+                    {
+                      "en": "The muscle needs time to get smaller, and the effect fades over the following months.",
+                      "ko": "근육이 작아지는 데 시간이 필요하고, 효과는 이후 몇 달에 걸쳐 줄어들어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "You won't wake up with a new jaw the next day.",
+                      "ko": "다음 날 바로 턱이 달라지지는 않아요."
+                    },
+                    {
+                      "en": "It changes little by little, so people often just say you look good.",
+                      "ko": "조금씩 달라져서 주변에서는 그냥 좋아 보인다고 하는 경우가 많아요."
+                    },
+                    {
+                      "en": "How long it lasts depends on your muscle and your habits.",
+                      "ko": "얼마나 가는지는 근육과 습관에 따라 달라요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It's gradual, and it isn't forever.",
+                      "ko": "서서히 나타나고, 영원하지는 않아요."
+                    },
+                    {
+                      "en": "If you chew gum a lot or clench your teeth, it may wear off sooner.",
+                      "ko": "껌을 자주 씹거나 이를 악무는 습관이 있으면 더 빨리 줄어들 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "질문이 기간이라 가장 직접적인 답입니다. 원장님 확인 필요: 몇 주, 몇 달인지 숫자로 말할지."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Think in weeks, not days.",
+                  "ko": "며칠이 아니라 몇 주 단위로 생각하세요."
+                },
+                {
+                  "en": "The muscle needs time to get smaller, and the effect fades over the following months.",
+                  "ko": "근육이 작아지는 데 시간이 필요하고, 효과는 이후 몇 달에 걸쳐 줄어들어요."
+                }
+              ]
             },
             {
               "qNo": 6,
               "question": {
                 "en": "Some people worry jaw Botox will make their cheeks sag or look hollow. Explain why that happens and how you avoid it.",
-                "ko": ""
+                "ko": "턱 보톡스를 맞으면 볼이 처지거나 꺼져 보일까 걱정하는 분들이 있어요. 왜 그런지, 어떻게 피하는지 설명해 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "The muscle also supports the face from underneath.",
+                      "ko": "이 근육은 얼굴을 아래에서 받쳐 주기도 해요."
+                    },
+                    {
+                      "en": "When it shrinks too fast, loose skin has less support.",
+                      "ko": "너무 빨리 줄어들면 늘어진 피부를 받쳐 주는 힘이 약해져요."
+                    },
+                    {
+                      "en": "So I check the skin first and keep the dose careful.",
+                      "ko": "그래서 피부부터 확인하고 용량을 조심스럽게 정해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "It's a real concern, and I'm glad people ask.",
+                      "ko": "충분히 걱정하실 만하고, 물어봐 주셔서 좋아요."
+                    },
+                    {
+                      "en": "It's more likely if the skin is already loose or the face is very slim.",
+                      "ko": "피부가 이미 늘어졌거나 얼굴이 아주 마른 경우에 더 생기기 쉬워요."
+                    },
+                    {
+                      "en": "For those patients, I may use less, or suggest lifting first.",
+                      "ko": "그런 분들께는 양을 줄이거나 리프팅을 먼저 권하기도 해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Not everyone should get jaw Botox.",
+                      "ko": "모두가 턱 보톡스를 맞아야 하는 건 아니에요."
+                    },
+                    {
+                      "en": "If you already have sagging or hollow cheeks, it can make them stand out more.",
+                      "ko": "이미 처짐이 있거나 볼이 꺼졌다면 더 도드라져 보일 수 있어요."
+                    },
+                    {
+                      "en": "Sometimes my answer is no.",
+                      "ko": "그래서 때로는 권하지 않아요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "걱정에 공감하면서 이유와 해결 방법을 모두 담았습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It's a real concern, and I'm glad people ask.",
+                  "ko": "충분히 걱정하실 만하고, 물어봐 주셔서 좋아요."
+                },
+                {
+                  "en": "It's more likely if the skin is already loose or the face is very slim.",
+                  "ko": "피부가 이미 늘어졌거나 얼굴이 아주 마른 경우에 더 생기기 쉬워요."
+                },
+                {
+                  "en": "For those patients, I may use less, or suggest lifting first.",
+                  "ko": "그런 분들께는 양을 줄이거나 리프팅을 먼저 권하기도 해요."
+                }
+              ]
             },
             {
               "qNo": 7,
               "question": {
                 "en": "Tell us about Botox in the temple muscle. Who is it for?",
-                "ko": ""
+                "ko": "관자 근육 보톡스는 어떤 분께 맞나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It's for people with a strong muscle at the temple.",
+                      "ko": "관자 근육이 발달한 분들을 위한 시술이에요."
+                    },
+                    {
+                      "en": "When you clench, it bulges, and the upper face looks wider.",
+                      "ko": "이를 악물면 튀어나와 얼굴 윗부분이 넓어 보여요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Touch your temples and bite down.",
+                      "ko": "관자에 손을 대고 이를 물어 보세요."
+                    },
+                    {
+                      "en": "If you feel it push out, that's the temple muscle.",
+                      "ko": "밀려 나오는 게 느껴지면 그게 관자 근육이에요."
+                    },
+                    {
+                      "en": "Botox can soften it, so the side of the face looks smoother.",
+                      "ko": "보톡스로 부드럽게 하면 얼굴 옆선이 매끄러워 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It's not the right choice if your temples are already hollow.",
+                      "ko": "관자가 이미 꺼져 있다면 맞지 않아요."
+                    },
+                    {
+                      "en": "Relaxing that muscle could make the area look emptier.",
+                      "ko": "그 근육을 이완시키면 더 비어 보일 수 있거든요."
+                    },
+                    {
+                      "en": "So I always check the shape first.",
+                      "ko": "그래서 항상 모양부터 확인해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "관자를 직접 가리키며 보여 주기 좋습니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Touch your temples and bite down.",
+                  "ko": "관자에 손을 대고 이를 물어 보세요."
+                },
+                {
+                  "en": "If you feel it push out, that's the temple muscle.",
+                  "ko": "밀려 나오는 게 느껴지면 그게 관자 근육이에요."
+                },
+                {
+                  "en": "Botox can soften it, so the side of the face looks smoother.",
+                  "ko": "보톡스로 부드럽게 하면 얼굴 옆선이 매끄러워 보일 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 8,
               "question": {
                 "en": "Explain Botox in the salivary glands. What problem does it solve?",
-                "ko": ""
+                "ko": "침샘 보톡스는 어떤 문제를 해결하나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Sometimes a wide jaw isn't muscle or bone, it's an enlarged salivary gland.",
+                      "ko": "턱이 넓은 이유가 근육이나 뼈가 아니라 커진 침샘일 때가 있어요."
+                    },
+                    {
+                      "en": "Botox can help it look smaller.",
+                      "ko": "보톡스로 작아 보이게 하는 데 도움이 될 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "This one surprises a lot of people.",
+                      "ko": "많은 분들이 놀라시는 시술이에요."
+                    },
+                    {
+                      "en": "The gland sits near the jaw, so when it's large, the lower face can look full.",
+                      "ko": "침샘은 턱 근처에 있어서, 크면 얼굴 아래쪽이 통통해 보일 수 있어요."
+                    },
+                    {
+                      "en": "Botox can calm the gland and soften that line.",
+                      "ko": "보톡스로 침샘을 진정시켜 라인을 부드럽게 할 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "First we make sure it's really the gland.",
+                      "ko": "먼저 정말 침샘 때문인지 확인해요."
+                    },
+                    {
+                      "en": "If it's swollen, painful or growing, you need a medical check, not Botox.",
+                      "ko": "붓거나 아프거나 커지고 있다면 보톡스가 아니라 진료가 필요해요."
+                    },
+                    {
+                      "en": "And some people may notice a dry mouth for a while.",
+                      "ko": "그리고 한동안 입이 마르는 분도 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "침샘은 질환일 수도 있어 확인이 먼저라는 말이 필요합니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "First we make sure it's really the gland.",
+                  "ko": "먼저 정말 침샘 때문인지 확인해요."
+                },
+                {
+                  "en": "If it's swollen, painful or growing, you need a medical check, not Botox.",
+                  "ko": "붓거나 아프거나 커지고 있다면 보톡스가 아니라 진료가 필요해요."
+                },
+                {
+                  "en": "And some people may notice a dry mouth for a while.",
+                  "ko": "그리고 한동안 입이 마르는 분도 있어요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 3: The body",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 3: 바디",
           "items": [
             {
               "qNo": 9,
               "question": {
                 "en": "Walk us through shoulder Botox. What changes in the neck and shoulder line?",
-                "ko": ""
+                "ko": "어깨 보톡스를 맞으면 목과 어깨선이 어떻게 달라지나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "We relax the trapezius, the muscle on top of your shoulders.",
+                      "ko": "어깨 위쪽의 승모근을 이완시켜요."
+                    },
+                    {
+                      "en": "As it softens, the shoulder line can look lower and the neck can look longer.",
+                      "ko": "부드러워지면서 어깨선이 낮아 보이고 목이 길어 보일 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Look at the slope from your neck to your shoulder.",
+                      "ko": "목에서 어깨로 이어지는 선을 보세요."
+                    },
+                    {
+                      "en": "If the muscle is thick, that line looks high and rounded.",
+                      "ko": "근육이 두꺼우면 그 선이 높고 둥글어 보여요."
+                    },
+                    {
+                      "en": "Botox can soften it, and some people also say their shoulders feel lighter.",
+                      "ko": "보톡스로 부드럽게 할 수 있고, 어깨가 가벼워졌다고 하시는 분들도 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It works on muscle, not on posture.",
+                      "ko": "근육에 작용하지, 자세를 바꾸지는 않아요."
+                    },
+                    {
+                      "en": "If you sit hunched over all day, the tension can come back.",
+                      "ko": "하루 종일 구부정하게 앉아 있으면 다시 뭉칠 수 있어요."
+                    },
+                    {
+                      "en": "And if you lift heavy things a lot, tell me before we start.",
+                      "ko": "무거운 것을 자주 드신다면 시작하기 전에 말씀해 주세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "변화가 명확하고 어깨를 가리키며 말하기 쉽습니다. 원장님 확인 필요: B안의 \"어깨가 가벼워졌다\"는 표현을 써도 되는지."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "We relax the trapezius, the muscle on top of your shoulders.",
+                  "ko": "어깨 위쪽의 승모근을 이완시켜요."
+                },
+                {
+                  "en": "As it softens, the shoulder line can look lower and the neck can look longer.",
+                  "ko": "부드러워지면서 어깨선이 낮아 보이고 목이 길어 보일 수 있어요."
+                }
+              ]
             },
             {
               "qNo": 10,
               "question": {
                 "en": "Explain calf Botox. Who is a good candidate, and who isn't?",
-                "ko": ""
+                "ko": "종아리 보톡스는 어떤 분께 맞고, 어떤 분께 맞지 않나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Good candidates have muscular calves.",
+                      "ko": "근육이 발달한 종아리에 잘 맞아요."
+                    },
+                    {
+                      "en": "If it's mostly fat or swelling, it won't change much.",
+                      "ko": "대부분 지방이거나 부기라면 크게 달라지지 않아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Stand on your toes and look at your calf.",
+                      "ko": "까치발을 들고 종아리를 보세요."
+                    },
+                    {
+                      "en": "If a hard muscle pops out, Botox may help soften it.",
+                      "ko": "단단한 근육이 튀어나온다면 보톡스로 부드럽게 하는 데 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "If it stays soft, we should talk about other options.",
+                      "ko": "계속 말랑하다면 다른 방법을 상의하는 게 좋아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "I don't recommend it for athletes, or for people who need strong legs for work.",
+                      "ko": "운동선수나 일할 때 다리 힘이 필요한 분께는 권하지 않아요."
+                    },
+                    {
+                      "en": "Your calves may tire more easily for a while.",
+                      "ko": "한동안 종아리가 쉽게 피로할 수 있어요."
+                    },
+                    {
+                      "en": "So your lifestyle matters as much as your muscle.",
+                      "ko": "그래서 근육만큼 생활 습관도 중요해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "집에서 확인하는 방법이라 끝까지 보게 만듭니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Stand on your toes and look at your calf.",
+                  "ko": "까치발을 들고 종아리를 보세요."
+                },
+                {
+                  "en": "If a hard muscle pops out, Botox may help soften it.",
+                  "ko": "단단한 근육이 튀어나온다면 보톡스로 부드럽게 하는 데 도움이 될 수 있어요."
+                },
+                {
+                  "en": "If it stays soft, we should talk about other options.",
+                  "ko": "계속 말랑하다면 다른 방법을 상의하는 게 좋아요."
+                }
+              ]
             },
             {
               "qNo": 11,
               "question": {
                 "en": "Tell us about Botox for sweating in the underarms and hands. How long do they stay dry?",
-                "ko": ""
+                "ko": "겨드랑이와 손의 땀 보톡스는 효과가 얼마나 가나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It can reduce sweating for several months, but it varies.",
+                      "ko": "몇 달 동안 땀을 줄여 줄 수 있지만 개인차가 있어요."
+                    },
+                    {
+                      "en": "Underarms usually last longer than hands.",
+                      "ko": "보통 손보다 겨드랑이가 더 오래가요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Sweating can really affect your confidence.",
+                      "ko": "땀은 자신감에 정말 영향을 줄 수 있어요."
+                    },
+                    {
+                      "en": "Botox can calm the sweat glands in that area, so you stay drier for a while.",
+                      "ko": "보톡스가 그 부위의 땀샘을 진정시켜 한동안 보송하게 지낼 수 있어요."
+                    },
+                    {
+                      "en": "When it starts to come back, we can treat it again.",
+                      "ko": "다시 나기 시작하면 또 시술할 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It reduces sweat, but it doesn't stop it forever.",
+                      "ko": "땀을 줄여 주지만 영원히 멈추지는 않아요."
+                    },
+                    {
+                      "en": "Hands can hurt more, and your grip may feel weaker for a while.",
+                      "ko": "손은 더 아플 수 있고, 한동안 쥐는 힘이 약하게 느껴질 수 있어요."
+                    },
+                    {
+                      "en": "If you sweat heavily all over, see a doctor to find out why.",
+                      "ko": "온몸에 땀이 심하다면 이유를 찾기 위해 진료를 받으세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "질문이 지속 기간이라 바로 답합니다. 원장님 확인 필요: 몇 달이라는 표현과 겨드랑이가 더 오래간다는 설명이 맞는지."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "It can reduce sweating for several months, but it varies.",
+                  "ko": "몇 달 동안 땀을 줄여 줄 수 있지만 개인차가 있어요."
+                },
+                {
+                  "en": "Underarms usually last longer than hands.",
+                  "ko": "보통 손보다 겨드랑이가 더 오래가요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 4: Skin Botox",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 4: 스킨 보톡스",
           "items": [
             {
               "qNo": 12,
               "question": {
                 "en": "Explain what skin Botox is and how it's injected differently from regular Botox.",
-                "ko": ""
+                "ko": "스킨 보톡스가 무엇이고, 일반 보톡스와 주사 방법이 어떻게 다른가요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Regular Botox goes into the muscle.",
+                      "ko": "일반 보톡스는 근육에 주사해요."
+                    },
+                    {
+                      "en": "Skin Botox goes into the skin itself, in many tiny drops.",
+                      "ko": "스킨 보톡스는 피부 자체에 아주 작은 양을 여러 번 나눠 주사해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Imagine a light mist instead of one big drop.",
+                      "ko": "큰 물방울 하나 대신 옅은 안개를 떠올려 보세요."
+                    },
+                    {
+                      "en": "We spread very small amounts just under the surface.",
+                      "ko": "아주 적은 양을 피부 표면 가까이에 넓게 펴 줘요."
+                    },
+                    {
+                      "en": "So the goal is smoother skin, not a frozen muscle.",
+                      "ko": "그래서 목표는 굳은 근육이 아니라 매끈한 피부예요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It sounds the same, but it's a different treatment.",
+                      "ko": "이름은 비슷하지만 다른 시술이에요."
+                    },
+                    {
+                      "en": "The depth is everything here.",
+                      "ko": "여기서는 깊이가 가장 중요해요."
+                    },
+                    {
+                      "en": "If it goes too deep, it can affect your expression.",
+                      "ko": "너무 깊이 들어가면 표정에 영향을 줄 수 있어요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "두 시술의 차이가 가장 간단히 전달됩니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Regular Botox goes into the muscle.",
+                  "ko": "일반 보톡스는 근육에 주사해요."
+                },
+                {
+                  "en": "Skin Botox goes into the skin itself, in many tiny drops.",
+                  "ko": "스킨 보톡스는 피부 자체에 아주 작은 양을 여러 번 나눠 주사해요."
+                }
+              ]
             },
             {
               "qNo": 13,
               "question": {
                 "en": "What changes can people expect in their pores, oil and skin texture?",
-                "ko": ""
+                "ko": "모공, 피지, 피부 결에는 어떤 변화를 기대할 수 있나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Skin can look smoother and less oily.",
+                      "ko": "피부가 매끈하고 덜 번들거려 보일 수 있어요."
+                    },
+                    {
+                      "en": "Pores can look smaller, but they don't disappear.",
+                      "ko": "모공이 작아 보일 수는 있지만 사라지지는 않아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Many people notice their makeup sits better.",
+                      "ko": "화장이 더 잘 받는다고 하시는 분들이 많아요."
+                    },
+                    {
+                      "en": "There can be less shine, and the texture can feel finer.",
+                      "ko": "번들거림이 줄고 결이 고와진 느낌이 들 수 있어요."
+                    },
+                    {
+                      "en": "It's a soft change, not a dramatic one.",
+                      "ko": "극적이기보다는 은은한 변화예요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Keep your expectations realistic.",
+                      "ko": "기대치는 현실적으로 잡아 주세요."
+                    },
+                    {
+                      "en": "It can help with oil and texture, but it won't treat acne scars or dark spots.",
+                      "ko": "피지와 결에는 도움이 될 수 있지만 여드름 흉터나 잡티를 치료하지는 않아요."
+                    },
+                    {
+                      "en": "Those need a different plan.",
+                      "ko": "그런 고민에는 다른 계획이 필요해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "기대할 수 있는 점과 한계를 짧게 모두 담았습니다."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Skin can look smoother and less oily.",
+                  "ko": "피부가 매끈하고 덜 번들거려 보일 수 있어요."
+                },
+                {
+                  "en": "Pores can look smaller, but they don't disappear.",
+                  "ko": "모공이 작아 보일 수는 있지만 사라지지는 않아요."
+                }
+              ]
             },
             {
               "qNo": 14,
               "question": {
                 "en": "Who gets the most out of skin Botox?",
-                "ko": ""
+                "ko": "스킨 보톡스는 어떤 분께 가장 잘 맞나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "People with oily skin, visible pores and fine lines.",
+                      "ko": "피지가 많고 모공이 보이고 잔주름이 있는 분들이에요."
+                    },
+                    {
+                      "en": "Dry or loose skin usually needs something else.",
+                      "ko": "건조하거나 늘어진 피부에는 보통 다른 시술이 필요해요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "If your skin gets shiny by lunchtime, you might like it.",
+                      "ko": "점심때쯤 얼굴이 번들거린다면 잘 맞을 수 있어요."
+                    },
+                    {
+                      "en": "It also suits people who want a fresh look without changing their features.",
+                      "ko": "이목구비는 그대로 두고 산뜻해 보이고 싶은 분께도 잘 맞아요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "It's great for the right skin, but not for every skin.",
+                      "ko": "맞는 피부에는 좋지만 모든 피부에 맞지는 않아요."
+                    },
+                    {
+                      "en": "If your main concern is sagging, skin Botox won't lift it.",
+                      "ko": "주된 고민이 처짐이라면 스킨 보톡스로는 올라가지 않아요."
+                    },
+                    {
+                      "en": "Let's match the treatment to the reason.",
+                      "ko": "원인에 맞는 시술을 골라야 해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "일상적인 예시라 시청자가 자기 이야기로 느낍니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "If your skin gets shiny by lunchtime, you might like it.",
+                  "ko": "점심때쯤 얼굴이 번들거린다면 잘 맞을 수 있어요."
+                },
+                {
+                  "en": "It also suits people who want a fresh look without changing their features.",
+                  "ko": "이목구비는 그대로 두고 산뜻해 보이고 싶은 분께도 잘 맞아요."
+                }
+              ]
             }
           ]
         },
         {
           "sectionTitle": "Section 5: Planning your visit",
-          "sectionTitleKo": "",
+          "sectionTitleKo": "섹션 5: 방문 계획하기",
           "items": [
             {
               "qNo": 15,
               "question": {
                 "en": "How many areas can be treated in one visit?",
-                "ko": ""
+                "ko": "한 번 방문에 몇 군데까지 시술받을 수 있나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Often more than one, but it depends on the total dose.",
+                      "ko": "여러 군데가 가능한 경우가 많지만 전체 용량에 따라 달라요."
+                    },
+                    {
+                      "en": "We add up everything before we start.",
+                      "ko": "시작하기 전에 전부 합산해 봐요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Many patients combine two or more areas, like the jaw and the shoulders.",
+                      "ko": "턱과 어깨처럼 두 군데 이상을 함께 받는 분들이 많아요."
+                    },
+                    {
+                      "en": "Tell us your priorities, and we'll build the plan around them.",
+                      "ko": "우선순위를 말씀해 주시면 거기에 맞춰 계획해 드려요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "There's a limit to how much Botox is reasonable in one day.",
+                      "ko": "하루에 맞는 보톡스 양에는 적정한 한도가 있어요."
+                    },
+                    {
+                      "en": "If you want many areas, I may split them or ask you to choose.",
+                      "ko": "원하는 부위가 많으면 나누거나 골라 달라고 말씀드릴 수 있어요."
+                    },
+                    {
+                      "en": "Also tell me if you had Botox somewhere else recently.",
+                      "ko": "최근 다른 곳에서 보톡스를 맞으셨다면 그것도 알려 주세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "총용량과 다른 병원 시술 이력을 확인하는 중요한 안내입니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "There's a limit to how much Botox is reasonable in one day.",
+                  "ko": "하루에 맞는 보톡스 양에는 적정한 한도가 있어요."
+                },
+                {
+                  "en": "If you want many areas, I may split them or ask you to choose.",
+                  "ko": "원하는 부위가 많으면 나누거나 골라 달라고 말씀드릴 수 있어요."
+                },
+                {
+                  "en": "Also tell me if you had Botox somewhere else recently.",
+                  "ko": "최근 다른 곳에서 보톡스를 맞으셨다면 그것도 알려 주세요."
+                }
+              ]
             },
             {
               "qNo": 16,
               "question": {
                 "en": "Tell us what someone flying in should know: when results start to show and when to come back.",
-                "ko": ""
+                "ko": "해외에서 오시는 분들이 알아야 할 점, 즉 효과가 언제 보이고 언제 다시 오면 되는지 알려 주세요."
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Don't expect to see the full result before you fly home.",
+                      "ko": "귀국 전에 최종 결과를 볼 거라고 기대하지는 마세요."
+                    },
+                    {
+                      "en": "Wrinkles change within days, but jaw, shoulders and calves take weeks.",
+                      "ko": "주름은 며칠 안에 달라지지만 턱, 어깨, 종아리는 몇 주가 걸려요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Botox fits well into a trip, because there's usually little downtime.",
+                      "ko": "보톡스는 보통 회복 기간이 짧아서 여행 일정에 잘 맞아요."
+                    },
+                    {
+                      "en": "The change will show up after you're back home.",
+                      "ko": "변화는 귀국하신 뒤에 나타날 거예요."
+                    },
+                    {
+                      "en": "Then come back when it wears off, or on your next trip to Seoul.",
+                      "ko": "효과가 줄어들 때나 다음 서울 여행 때 다시 오시면 돼요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Plan your timing around any big event.",
+                      "ko": "중요한 일정이 있다면 시기를 맞춰 계획하세요."
+                    },
+                    {
+                      "en": "If you have a wedding or a photo shoot, don't do it at the last minute.",
+                      "ko": "결혼식이나 촬영이 있다면 임박해서 받지 마세요."
+                    },
+                    {
+                      "en": "And don't come back too early for more.",
+                      "ko": "그리고 너무 일찍 추가 시술을 받으러 오지는 마세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "A",
+                "reasonKo": "귀국 전에 효과가 안 보인다는 점이 여행객에게 가장 필요한 정보입니다. 원장님 확인 필요: 며칠, 몇 주라는 표현이 맞는지."
+              },
+              "selectedCandidateId": "A",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Don't expect to see the full result before you fly home.",
+                  "ko": "귀국 전에 최종 결과를 볼 거라고 기대하지는 마세요."
+                },
+                {
+                  "en": "Wrinkles change within days, but jaw, shoulders and calves take weeks.",
+                  "ko": "주름은 며칠 안에 달라지지만 턱, 어깨, 종아리는 몇 주가 걸려요."
+                }
+              ]
             },
             {
               "qNo": 17,
               "question": {
                 "en": "Can the body get used to Botox so it stops working? How do you lower that risk?",
-                "ko": ""
+                "ko": "몸이 보톡스에 익숙해져서 효과가 없어질 수 있나요? 그 위험은 어떻게 낮추나요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "It can happen, but it's not common.",
+                      "ko": "그럴 수 있지만 흔하지는 않아요."
+                    },
+                    {
+                      "en": "Using the right dose and leaving enough time between visits can lower the risk.",
+                      "ko": "알맞은 용량을 쓰고 충분한 간격을 두면 위험을 낮출 수 있어요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Some people do develop resistance.",
+                      "ko": "내성이 생기는 분들도 있어요."
+                    },
+                    {
+                      "en": "We try to use only what you need, and not too often.",
+                      "ko": "저희는 필요한 만큼만, 너무 잦지 않게 쓰려고 해요."
+                    },
+                    {
+                      "en": "If it's working less than before, tell me, and we'll look into why.",
+                      "ko": "전보다 효과가 덜하다면 말씀해 주시고, 이유를 함께 찾아봐요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, and doing it too often is one of the things to avoid.",
+                      "ko": "네, 그래서 너무 자주 맞는 것은 피해야 해요."
+                    },
+                    {
+                      "en": "Small top-ups every few weeks are not a good habit.",
+                      "ko": "몇 주마다 조금씩 추가하는 건 좋은 습관이 아니에요."
+                    },
+                    {
+                      "en": "Keep a record of what you had, how much, and when.",
+                      "ko": "무엇을, 얼마나, 언제 맞았는지 기록해 두세요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "C",
+                "reasonKo": "시청자가 바로 실천할 수 있는 구체적인 방법입니다."
+              },
+              "selectedCandidateId": "C",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "Yes, and doing it too often is one of the things to avoid.",
+                  "ko": "네, 그래서 너무 자주 맞는 것은 피해야 해요."
+                },
+                {
+                  "en": "Small top-ups every few weeks are not a good habit.",
+                  "ko": "몇 주마다 조금씩 추가하는 건 좋은 습관이 아니에요."
+                },
+                {
+                  "en": "Keep a record of what you had, how much, and when.",
+                  "ko": "무엇을, 얼마나, 언제 맞았는지 기록해 두세요."
+                }
+              ]
             },
             {
               "qNo": 18,
               "question": {
                 "en": "What's the biggest mistake people make when they try Botox for something other than wrinkles?",
-                "ko": ""
+                "ko": "주름이 아닌 다른 목적으로 보톡스를 맞을 때 가장 흔한 실수는 무엇인가요?"
               },
               "badge": null,
-              "candidates": [],
-              "recommended": null,
-              "selectedCandidateId": null,
+              "candidates": [
+                {
+                  "id": "A",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Thinking Botox can fix everything.",
+                      "ko": "보톡스로 다 해결된다고 생각하는 거예요."
+                    },
+                    {
+                      "en": "It works on muscles and glands, not on bone, fat or loose skin.",
+                      "ko": "보톡스는 뼈, 지방, 늘어진 피부가 아니라 근육과 샘에 작용해요."
+                    },
+                    {
+                      "en": "So find the cause first.",
+                      "ko": "그러니 원인부터 찾으세요."
+                    }
+                  ]
+                },
+                {
+                  "id": "B",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "They pick the treatment before they know the cause.",
+                      "ko": "원인을 알기 전에 시술부터 고르는 거예요."
+                    },
+                    {
+                      "en": "Someone asks for jaw Botox, but the real issue is something else.",
+                      "ko": "턱 보톡스를 원하셨는데 실제 원인은 다른 데 있는 경우가 있어요."
+                    },
+                    {
+                      "en": "Tell us your concern, and let us help you find what fits.",
+                      "ko": "고민을 말씀해 주시면 맞는 방법을 찾도록 도와드릴게요."
+                    }
+                  ]
+                },
+                {
+                  "id": "C",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Choosing by price alone, or asking for as much as possible.",
+                      "ko": "가격만 보고 고르거나 최대한 많이 맞으려는 거예요."
+                    },
+                    {
+                      "en": "More Botox doesn't mean a better result.",
+                      "ko": "보톡스를 많이 맞는다고 결과가 더 좋은 건 아니에요."
+                    },
+                    {
+                      "en": "The right spot and the right amount matter much more.",
+                      "ko": "알맞은 위치와 알맞은 양이 훨씬 중요해요."
+                    }
+                  ]
+                }
+              ],
+              "recommended": {
+                "id": "B",
+                "reasonKo": "\"고민을 말씀해 주세요\"가 댓글을 부탁하는 마무리로 자연스럽게 이어집니다."
+              },
+              "selectedCandidateId": "B",
               "isCustomEdited": false,
-              "answers": []
+              "answers": [
+                {
+                  "en": "They pick the treatment before they know the cause.",
+                  "ko": "원인을 알기 전에 시술부터 고르는 거예요."
+                },
+                {
+                  "en": "Someone asks for jaw Botox, but the real issue is something else.",
+                  "ko": "턱 보톡스를 원하셨는데 실제 원인은 다른 데 있는 경우가 있어요."
+                },
+                {
+                  "en": "Tell us your concern, and let us help you find what fits.",
+                  "ko": "고민을 말씀해 주시면 맞는 방법을 찾도록 도와드릴게요."
+                }
+              ]
             }
           ]
         }
@@ -1298,12 +4825,12 @@
       "closing": [
         {
           "en": "If you're curious which Botox fits your concern, leave me a comment.",
-          "ko": "",
+          "ko": "내 고민에 어떤 보톡스가 맞는지 궁금하시다면 댓글 남겨 주세요.",
           "speak": true
         },
         {
           "en": "Thanks for watching, and I'll see you in the next one.",
-          "ko": "",
+          "ko": "시청해 주셔서 감사하고, 다음 영상에서 뵐게요.",
           "speak": true
         }
       ],

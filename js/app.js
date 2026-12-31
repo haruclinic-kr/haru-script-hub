@@ -65,6 +65,9 @@
     return '<div class="block"><details class="dir"' + (isOpen ? ' open' : '') + '><summary>촬영방향</summary>' + v.directionsKo.map(function (d) { return '<p>' + esc(d) + '</p>'; }).join('') + '</details></div>';
   }
   // 예시 영상은 다른 회사 사이트라 화면 안에 넣지 않고 새 창(휴대폰에서는 해당 앱)으로 연다.
+  function noteLines(v) {
+    return (v.contentNote || []).map(function (n, i) { var ko = (v.contentNoteKo || [])[i]; return '<p class="note-en">' + esc(n) + (ko ? '<span class="kr">' + esc(ko) + '</span>' : '') + '</p>'; }).join('');
+  }
   function refLink(v, label) {
     return /^https?:\/\//.test(v.referenceUrl || '') ? '<a class="reflink" href="' + esc(v.referenceUrl) + '" target="_blank" rel="noopener noreferrer">' + (label || '예시 영상 보기') + ' ↗</a>' : '';
   }
@@ -105,7 +108,7 @@
     }).join('');
     return '<section class="content" id="' + esc(v.id) + '">' + secHead(v, v.hasDialogue ? '<button type="button" class="play-all" data-scope="' + esc(v.id) + '">전체 ▶</button>' : '') + '<div class="sec-body">' +
       (v.hasDialogue ? (refLink(v) ? block('예시 영상', refLink(v)) : '') + direction(v) : shootGuide(v)) + block('훅', v.hook.map(sayLine).join('')) + block('소개', v.intro.map(sayLine).join('')) +
-      block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) +
+      block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + noteLines(v)) +
       block('마무리', v.closing.map(sayLine).join('')) + block('참고', v.notesKo ? '<p class="note-ko">' + esc(v.notesKo) + '</p>' : '') + '</div></section>';
   }
 
@@ -144,14 +147,14 @@
   function reviewVideo(v) {
     if (old) return '<p class="empty">이전 버전은 보기만 할 수 있습니다. 되돌리면 수정할 수 있습니다.</p>';
     var i = st.data.videos.indexOf(v), root = 'videos.' + i;
-    function group(name, key) { return block(name, v[key].filter(function (l) { return l.kind !== 'action'; }).map(function (l) { return koField(root + '.' + key + '.' + v[key].indexOf(l), l, name); }).join('')); }
+    function group(name, key) { return block(name, v[key].map(function (l) { return koField(root + '.' + key + '.' + v[key].indexOf(l), l, name); }).join('')); }
     var qs = v.sections.map(function (s, si) {
       return (v.sections.length > 1 ? '<h3 class="sect">' + esc(s.sectionTitle) + '</h3><textarea rows="1" data-path="' + root + '.sections.' + si + '.sectionTitleKo" placeholder="섹션 번역" aria-label="섹션 번역">' + esc(s.sectionTitleKo) + '</textarea>' : '') +
         s.items.map(function (it, k) { return reviewItem(v, it, root + '.sections.' + si + '.items.' + k); }).join('');
     }).join('');
     return '<section class="content">' + secHead(v) + '<div class="sec-body">' + direction(v) +
       (needsAnswers(v) ? block('답변 언어', '<div class="opts"><button type="button" class="opt' + (v.answerLang === 'en' ? ' on' : '') + '" data-act="lang" data-l="en">영어로 답변</button><button type="button" class="opt' + (v.answerLang === 'ko' ? ' on' : '') + '" data-act="lang" data-l="ko">한국어로만 답변</button></div>') : '') +
-      group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) + group('마무리', 'closing') +
+      group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + noteLines(v)) + group('마무리', 'closing') +
       (v.hasDialogue ? '' : block('촬영 안내', '<textarea rows="1" data-path="' + root + '.summaryKo" placeholder="어떤 영상인가요" aria-label="어떤 영상인가요">' + esc(v.summaryKo) + '</textarea><textarea rows="1" data-path="' + root + '.prepKo" placeholder="준비물" aria-label="준비물">' + esc(v.prepKo) + '</textarea>')) +
       block('예시 영상 링크', '<textarea rows="1" data-path="' + root + '.referenceUrl" placeholder="https://" aria-label="예시 영상 링크">' + esc(v.referenceUrl) + '</textarea>') +
       block('참고', '<textarea rows="1" data-path="' + root + '.notesKo" placeholder="참고 사항" aria-label="참고">' + esc(v.notesKo) + '</textarea>') +
@@ -169,7 +172,8 @@
         (ui.preview === v.id ? '<pre>' + esc(H.prompter.text([v])) + '</pre>' : '') + '</div>';
     }).join('');
     var ids = on.map(function (v) { return v.id; }).join(',');
-    return '<div class="card"><h2>프롬프터용 .txt</h2><p class="hint">복사를 눌러 Desview 앱의 새 대본에 붙여 넣거나, 내려받은 파일을 앱에서 불러오세요. 그다음 글자 크기를 한 줄에 6~8단어가 보이게 맞춰 주세요. 승인 전 대본은 파일 이름에 "초안"이 붙습니다.</p>' + rows +
+    var width = H.prompter.mode();
+    return '<div class="card"><h2>프롬프터용 .txt</h2><div class="opts"><button type="button" class="opt' + (width === 'phone' ? ' on' : '') + '" data-act="width" data-w="phone">휴대폰용 짧은 줄</button><button type="button" class="opt' + (width === 'wide' ? ' on' : '') + '" data-act="width" data-w="wide">넓은 화면용 긴 줄</button></div><p class="hint">복사를 눌러 Desview 앱의 새 대본에 붙여 넣거나, 내려받은 파일을 앱에서 불러오세요. 휴대폰용은 갤럭시 S25 엣지를 세로로 볼 때에 맞춰 호흡 단위로 줄을 나눕니다. 줄이 앱에서 또 접히면 글자 크기를 조금 줄여 주세요. 승인 전 대본은 파일 이름에 "초안"이 붙습니다.</p>' + rows +
       '<div class="merge"><strong>' + (on.length ? on.length + '편 선택' : '여러 편을 한 파일로 합치려면 왼쪽에서 선택하세요.') + '</strong>' + (on.length ? '<div class="row"><button type="button" class="primary" data-act="txt" data-ids="' + esc(ids) + '">합본 내려받기</button>' + (share ? '<button type="button" data-act="share" data-ids="' + esc(ids) + '">합본 공유</button>' : '') + '</div>' : '') + '</div></div>';
   }
 
@@ -258,6 +262,7 @@
   function fail(e) { H.toast(e.message || String(e)); }
 
   var actions = {
+    width: function (b) { H.prompter.setMode(b.dataset.w); render(true); },
     guide: function (b) { ui.view = 'practice'; ui.vid = b.dataset.id; render(); },
     badge: function (b) { var it = at(b.dataset.path), v = video(ui.vid), o = v.badgeOptions[+b.dataset.i]; it.badge = it.badge && it.badge.en === o.en ? null : plain(o); touch(v); render(true); },
     choose: function (b) {
