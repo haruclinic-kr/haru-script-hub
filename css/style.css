@@ -19,7 +19,7 @@ textarea,select{border:1px solid #cddad4;border-radius:10px;width:100%;padding:1
 .brand{display:flex;gap:9px;align-items:center;color:var(--brand);white-space:nowrap}.brand span{font:750 22px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.055em}.brand b{font:500 18px/1 "Segoe UI",Arial,sans-serif;color:#485c55;letter-spacing:-.03em}
 nav{display:flex;gap:22px;height:100%}nav button{position:relative;padding:0 12px;color:var(--muted);font-size:16px;white-space:nowrap}nav button[aria-current],nav button:hover{color:var(--brand);font-weight:700}nav button[aria-current]::after{position:absolute;content:"";bottom:-1px;inset-inline:2px;background:var(--brand);height:3px;border-radius:4px 4px 0 0}
 .month{gap:10px;color:#35453f;white-space:nowrap}.month svg:first-child{color:var(--brand)}.mini{display:none}
-#shell{padding:32px 0 calc(30px + max(var(--dock-h),var(--safe)));max-width:var(--page)}#shell.two{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}body[data-view=prompter] #shell{max-width:908px}#content,#main{min-width:0}
+#shell{padding:32px 0 calc(30px + max(var(--dock-h),var(--safe)));max-width:var(--page)}#shell.two{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}body[data-view=prompter] #shell{max-width:calc(908px + var(--rail) + var(--gap))}#content,#main{min-width:0}
 #chips{align-self:start;position:sticky;top:calc(var(--header) + 26px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d4e2db transparent;max-height:calc(100dvh - var(--header) - 48px);padding:5px 0}
 .railtitle{font-size:20px;font-weight:730;display:flex;align-items:center;gap:9px;margin:0 12px 25px;letter-spacing:-.05em}.railtitle span{font-size:13px;color:var(--brand);background:var(--soft);padding:3px 8px;border-radius:7px}
 .listhead{color:#63796f;font-size:13px;font-weight:700;margin:18px 13px 8px}.listhead span{font:500 13px Arial;margin-left:3px}
@@ -243,3 +243,21 @@ i.tag.link{font-style:normal;cursor:pointer}
 @keyframes flash{0%,35%{box-shadow:0 0 0 4px #f0b44c;background-color:#fff7e2}100%{box-shadow:0 0 0 4px #f0b44c00}}
 .old.saved{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:#e9f4ef;border-color:#c5e0d5}
 .old.saved strong{display:flex;align-items:center;gap:7px}.old.saved .row{margin-top:0}
+
+/* 영상 이동: 좁은 화면의 번호 줄, 영상 아래 이전·다음 */
+.strip{display:none}
+@media(max-width:899px){.strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--edge)*-1) 12px;padding:2px var(--edge);scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.strip::-webkit-scrollbar{display:none}}
+.strip button{flex:none;min-width:64px;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px/1 Arial,sans-serif;letter-spacing:.02em;color:#50645d;display:inline-flex;align-items:center;justify-content:center;gap:6px;scroll-snap-align:center}
+.strip button[aria-current]{background:var(--brand);border-color:var(--brand);color:#fff}
+.strip i{font-style:normal;min-width:17px;height:17px;border-radius:9px;background:#fbe3df;color:#a33a2b;font-size:11px;font-weight:700;display:inline-grid;place-items:center;padding:0 4px}
+.strip i.ok{background:#dff1e8;color:var(--brand)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.pager button{min-height:64px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:11px 16px;text-align:left;display:grid;gap:3px;min-width:0}
+.pager button.next{text-align:right}
+.pager small{font-size:13px;font-weight:700;color:var(--brand)}
+.pager span{font-size:14px;color:#50645d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pager b{font:600 13px/1.4 Arial,sans-serif;color:#33443e}
+.pager button:hover{background:#f1f6f3}
+@media print{.strip,.pager{display:none!important}}
+/* 검수 화면은 왼쪽 목록이 생긴 만큼 전체 폭을 넓혀, 후보 A·B·C 세 칸을 그대로 둔다 */
+@media(min-width:900px){body[data-view=review] #shell{--wide:calc(var(--page) + var(--rail) + var(--gap));max-width:var(--wide);width:min(var(--wide),100% - var(--edge)*2)}}

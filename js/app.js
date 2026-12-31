@@ -329,7 +329,7 @@
       (ready.length ? '<div class="pickhead"><span>여러 편을 체크하면 한 파일로 합칠 수 있어요.</span><button type="button" data-act="all" id="allBtn"></button></div>' : '<p class="panel guideBox">이 달에는 내려받을 대본이 없습니다.</p>') +
       '<div class="exportList">' + ready.map(function (v) {
         var id = esc(v.id);
-        return '<article class="panel exportItem' + (ui.picked[v.id] ? ' picked' : '') + '"><label><input type="checkbox" data-pick="' + id + '"' + (ui.picked[v.id] ? ' checked' : '') + '><span><b>' + id + '</b>' + badge(v) + '<strong>' + two(v.titleKo, v.titleEn) + '</strong>' +
+        return '<article id="exp-' + id + '" class="panel exportItem' + (ui.picked[v.id] ? ' picked' : '') + '"><label><input type="checkbox" data-pick="' + id + '"' + (ui.picked[v.id] ? ' checked' : '') + '><span><b>' + id + '</b>' + badge(v) + '<strong>' + two(v.titleKo, v.titleEn) + '</strong>' +
           (unapplied(st.month) && ui.edit.vid === v.id ? '<span class="unapplied">Q' + ui.edit.qNo + '에 적용하지 않은 수정이 있어 빠져 있습니다.</span>' : '') + '</span></label>' +
           '<div class="exportButtons"><button type="button" class="btn primary" data-act="txt" data-ids="' + id + '" aria-label="' + id + ' .txt 내려받기">' + icon('download', 19) + ' .txt</button>' +
           '<button type="button" class="btn" data-act="copytxt" data-ids="' + id + '" aria-label="' + id + ' 복사">' + icon('copy', 18) + '복사</button>' +
@@ -419,9 +419,22 @@
       }).join('');
     }).join('');
   }
-  // 넓은 화면의 왼쪽 목록. 좁은 화면과 검수 화면에서는 제목의 영상 번호를 눌러 같은 목록을 시트로 연다.
+  // 좁은 화면에서 본문 맨 위에 놓는 번호 줄. 옆으로 밀어 고른다. 넓은 화면에서는 왼쪽 목록이 같은 일을 한다.
+  function strip() {
+    return '<nav class="strip" aria-label="영상 번호">' + data().videos.map(function (v) {
+      var on = v.id === ui.vid, n = openChecks(v).length;
+      return '<button type="button" data-vid="' + esc(v.id) + '"' + (on ? ' aria-current="true"' : '') + ' aria-label="' + esc(v.id + ' ' + name(v)) + (n ? ', 확인 ' + n + '개' : v.status === 'approved' ? ', 승인' : '') + '">' + esc(v.id) + (v.status === 'approved' ? '<i class="ok">' + icon('check', 11) + '</i>' : n ? '<i>' + n + '</i>' : '') + '</button>';
+    }).join('') + '</nav>';
+  }
+  // 영상 맨 아래의 이전·다음 단추. 끝까지 읽은 뒤 위로 올라가지 않고 다음 영상으로 간다.
+  function pager(v) {
+    var list = data().videos, i = list.indexOf(v), a = list[i - 1], b = list[i + 1];
+    function one(x, cls, word) { return x ? '<button type="button" class="' + cls + '" data-vid="' + esc(x.id) + '"><small>' + word + '</small><span><b>' + esc(x.id) + '</b> ' + esc(name(x)) + '</span></button>' : '<span></span>'; }
+    return list.length > 1 ? '<nav class="pager" aria-label="이전·다음 영상">' + one(a, 'prev', '‹ 이전 영상') + one(b, 'next', '다음 영상 ›') + '</nav>' : '';
+  }
+  // 넓은 화면의 왼쪽 목록. 연습·검수·프롬프터에서 같은 자리에 둔다. 좁은 화면에서는 번호 줄과 제목의 영상 번호가 대신한다.
   function renderChips() {
-    var show = ui.view === 'practice' && !!data().videos.length;
+    var show = ui.view !== 'manage' && !!data().videos.length;
     $('chips').hidden = !show; $('shell').classList.toggle('two', show);
     $('chips').innerHTML = show ? '<div class="railtitle">촬영 대본 <span>' + data().videos.length + '편</span></div>' + videoList() : '';
   }
@@ -522,9 +535,10 @@
     var v = video(ui.vid), m = $('main');
     if (ui.view === 'manage') m.innerHTML = manageView();
     else if (!v) m.innerHTML = '<p class="panel guideBox">이 달에는 아직 영상이 없습니다. 관리 탭에서 엑셀을 가져와 주세요.</p>';
-    else if (ui.view === 'practice') m.innerHTML = practiceVideo(v);
-    else if (ui.view === 'review') m.innerHTML = reviewVideo(v);
-    else m.innerHTML = prompterView();
+    else if (ui.view === 'practice') m.innerHTML = strip() + practiceVideo(v) + pager(v);
+    else if (ui.view === 'review') m.innerHTML = strip() + reviewVideo(v) + pager(v);
+    else m.innerHTML = strip() + prompterView();
+    var cur = m.querySelector('.strip [aria-current]'); if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.clientWidth / 2 + cur.offsetWidth / 2;
     renderSave(); renderBottom();
     m.querySelectorAll('textarea[data-path],textarea[data-edit]').forEach(grow);
     // 지금 보는 영상 주소를 남겨, 링크를 보내면 상대도 같은 화면이 열린다.
@@ -883,7 +897,13 @@
     var b = e.target.closest('button');   // 단추 안의 아이콘을 눌러도 단추를 찾는다.
     if (!b) return;
     if (b.dataset.view) { H.ui.closeSheet(); ui.view = b.dataset.view; render(); return; }
-    if (b.dataset.vid) { H.ui.closeSheet(); ui.vid = b.dataset.vid; render(); return; }
+    if (b.dataset.vid) {
+      H.ui.closeSheet(); ui.vid = b.dataset.vid; render();
+      // 프롬프터는 한 화면에 모든 영상이 있으므로, 고른 영상의 카드로 내려가 잠깐 강조한다.
+      var card = ui.view === 'prompter' && ($('exp-' + ui.vid) || document.querySelector('.guideonly [data-id="' + CSS.escape(ui.vid) + '"]'));
+      if (card) { var box = card.closest('details'); if (box && !box.open) { box.open = true; ui.fold.guides = true; } card.scrollIntoView({ block: 'center', behavior: 'instant' }); H.ui.shrink(); card.classList.add('flash'); setTimeout(function () { card.classList.remove('flash'); }, 2200); }
+      return;
+    }
     if (b.dataset.act) {
       var act = b.dataset.act;
       mark(b);
