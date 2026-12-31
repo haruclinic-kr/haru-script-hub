@@ -7,7 +7,7 @@
   var H = root.Haru, S = H.store, $ = function (id) { return document.getElementById(id); };
   var st = null;                       // 지금 연 달: { month, data, base, … }
   var old = null;                      // 이전 버전을 보는 중이면 { sha, date, data }
-  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null, req: {} };
+  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null, req: {}, busy: {} };
 
   /* ---------- 공통 도구 ---------- */
   // 대본에 어떤 글자가 들어와도 태그로 해석되지 않게 모든 값을 거쳐 보낸다.
@@ -125,8 +125,8 @@
     return '<div class="edit-pair"><p class="en-fixed">' + esc(l.en) + '</p><textarea rows="1" data-path="' + path + '" placeholder="한국어 번역" aria-label="' + esc(label) + ' 번역">' + esc(l.ko) + '</textarea></div>';
   }
   /*
-   * 수정 요청. 공개 웹앱에는 AI 키를 둘 수 없어 단추가 바로 새 답변을 만들지는 못한다.
-   * 대신 요청을 질문(it.request)에 적어 대본과 함께 저장하고, Claude가 읽어 tools/requests.js로 반영한다.
+   * 수정 요청. 이 기기에 Claude 키가 있으면(claude.js) 바로 새 안을 받아 더한다.
+   * 키가 없으면 요청을 질문(it.request)에 적어 대본과 함께 저장하고, Claude가 읽어 tools/requests.js로 반영한다.
    *   kind   rewrite = 다시 써 줘(이유 + 메모) / say = 원장님이 한국어로 적은 말
    *   state  new = 처리 전 / done = 반영됨(확인 전) / seen = 확인함
    */
@@ -139,20 +139,22 @@
     st.data.videos.forEach(function (v) { items(v).forEach(function (it) { if (it.request && it.request.state === state) out.push({ v: v, it: it }); }); });
     return out;
   }
+  function busyKey(m, v, it) { return m + '/' + v.id + '/' + it.qNo; }
   function isSaved(v, it) {
     var b = st.base[v.id] && items(st.base[v.id]).find(function (x) { return x.qNo === it.qNo; });
     return !!b && JSON.stringify(b.request) === JSON.stringify(it.request);
   }
   function requestBox(v, it, path) {
-    var q = it.request, d = ui.req[path], p = ' data-path="' + path + '"', h = '';
+    var q = it.request, d = ui.req[path], p = ' data-path="' + path + '"', h = '', now = !!H.claude.key();
+    if (ui.busy[busyKey(st.month, v, it)]) return '<div class="req"><strong>새 안을 쓰는 중…</strong><p>1분 안팎 걸립니다. 그동안 다른 질문을 보셔도 됩니다.</p></div>';
     if (d) {
       h = '<div class="req edit">';
       if (d.kind === 'say') h += '<strong>원장님이 하고 싶은 말</strong><p class="hint">한국어로 뜻만 편하게 적으세요. 영어 대사와 번역은 Claude가 맞춰 씁니다.</p><textarea rows="3" data-req="say"' + p + ' placeholder="예: 근육 때문이면 효과가 있지만, 뼈 때문이면 다른 방법을 봐야 한다" aria-label="원장님이 하고 싶은 말">' + esc(d.say) + '</textarea>';
       else h += '<strong>무엇이 아쉬운가요?</strong><div class="opts">' + REASONS.map(function (t, i) { var on = d.reasons.indexOf(t) >= 0; return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="reason"' + p + ' data-i="' + i + '" aria-pressed="' + on + '">' + t + '</button>'; }).join('') + '</div><textarea rows="2" data-req="memo"' + p + ' placeholder="메모 (예: 첫 문장만 짧게, A안 느낌은 살려서)" aria-label="메모">' + esc(d.memo) + '</textarea>';
-      return h + '<p class="hint">누구나 볼 수 있는 곳에 저장되니 환자 이름, 연락처, 병력은 적지 마세요.</p><div class="row"><button type="button" class="primary" data-act="reqadd"' + p + '>요청 담기</button><button type="button" data-act="reqclose"' + p + '>닫기</button></div></div>';
+      return h + '<p class="hint">누구나 볼 수 있는 곳에 저장되니 환자 이름, 연락처, 병력은 적지 마세요.</p><div class="row">' + (now ? '<button type="button" class="primary" data-act="reqnow"' + p + '>지금 새 안 받기</button><button type="button" data-act="reqadd"' + p + '>요청만 담기</button>' : '<button type="button" class="primary" data-act="reqadd"' + p + '>요청 담기</button>') + '<button type="button" data-act="reqclose"' + p + '>닫기</button></div></div>';
     }
-    if (q && q.state === 'new') return '<div class="req"><strong>' + (isSaved(v, it) ? '요청됨 · 반영 대기' : '요청 담김 · 저장 전') + '</strong><p>' + esc(reqText(q)) + '</p><div class="row"><button type="button" data-act="reqopen" data-k="' + q.kind + '"' + p + '>고치기</button><button type="button" data-act="reqcancel"' + p + '>요청 취소</button></div></div>';
-    if (q && q.state === 'done') h = '<div class="req done"><strong>반영됨</strong><p>' + esc(reqText(q)) + '</p>' + (q.reply ? '<p>→ ' + esc(q.reply) + '</p>' : '') + '<div class="row"><button type="button" data-act="reqseen"' + p + '>확인했어요</button></div></div>';
+    if (q && q.state === 'new') return '<div class="req"><strong>' + (isSaved(v, it) ? '요청됨 · 반영 대기' : '요청 담김 · 저장 전') + '</strong><p>' + esc(reqText(q)) + '</p><div class="row">' + (now ? '<button type="button" class="primary" data-act="reqnow"' + p + '>지금 새 안 받기</button>' : '') + '<button type="button" data-act="reqopen" data-k="' + q.kind + '"' + p + '>고치기</button><button type="button" data-act="reqcancel"' + p + '>요청 취소</button></div></div>';
+    if (q && q.state === 'done') h = '<div class="req done"><strong>새 안이 추가됨</strong><p>' + esc(reqText(q)) + '</p>' + (q.reply ? '<p>→ ' + esc(q.reply) + '</p>' : '') + '<p>마음에 드는 안에서 <b>이 안 선택</b>을 눌러야 촬영 답변이 바뀝니다.</p><div class="row"><button type="button" data-act="reqseen"' + p + '>확인했어요</button></div></div>';
     return h + '<div class="row reqbtns"><button type="button" data-act="reqopen" data-k="rewrite"' + p + '>다시 써 줘</button><button type="button" data-act="reqopen" data-k="say"' + p + '>원장님 말로 바꾸기</button></div>';
   }
   // 이 달의 요청을 한곳에 모아, 질문을 일일이 찾지 않아도 남은 것과 새로 반영된 것이 보이게 한다.
@@ -161,7 +163,7 @@
     if (!wait.length && !done.length) return '';
     var unsaved = wait.some(function (x) { return !isSaved(x.v, x.it); });
     function row(x) { return '<button type="button" class="jump" data-act="jump" data-id="' + esc(x.v.id) + '" data-q="' + x.it.qNo + '"><b>' + esc(x.v.id) + ' Q' + x.it.qNo + '</b> ' + esc(reqText(x.it.request)) + '</button>'; }
-    return '<div class="card reqs">' + (done.length ? '<h2>새로 반영됨 ' + done.length + '개</h2>' + done.map(row).join('') : '') +
+    return '<div class="card reqs">' + (done.length ? '<h2>새 안이 추가됨 ' + done.length + '개</h2>' + done.map(row).join('') : '') +
       (wait.length ? '<h2>수정 요청 ' + wait.length + '개</h2>' + wait.map(row).join('') + '<p class="hint">' + (unsaved ? '아래 <b>저장</b>을 누른 뒤 ' : '저장되었습니다. ') + '채팅에 <b>"수정 요청 반영해 줘"</b>라고 말씀해 주세요. 저장 연결이 없는 기기에서는 요청을 복사해 채팅에 붙여 넣으세요.</p><button type="button" data-act="reqcopy">요청 복사</button>' : '') + '</div>';
   }
   function reviewItem(v, it, path) {
@@ -185,7 +187,7 @@
       // 다시 쓰기 전의 안(old)은 지우지 않고 접어 두어, 언제든 비교하거나 다시 고를 수 있게 한다.
       var before = it.candidates.filter(function (c) { return c.old; });
       h += '<div class="cands">' + it.candidates.filter(function (c) { return !c.old; }).map(card).join('') + '</div>';
-      if (before.length) h += '<details class="dir before"' + (before.some(function (c) { return c.id === it.selectedCandidateId; }) ? ' open' : '') + '><summary>이전 안 ' + before.length + '개와 비교</summary><div class="cands">' + before.map(card).join('') + '</div></details>';
+      if (before.length) h += '<details class="dir before"><summary>이전 안 ' + before.length + '개와 비교' + (before.some(function (c) { return c.id === it.selectedCandidateId; }) ? ' (지금 ' + esc(it.selectedCandidateId) + '안 사용 중)' : '') + '</summary><div class="cands">' + before.map(card).join('') + '</div></details>';
     }
     h += requestBox(v, it, path);
     h += '<div class="ans-head"><span>촬영에 쓸 답변' + (it.isCustomEdited ? ' · 직접 수정함' : '') + '</span></div>';
@@ -254,8 +256,10 @@
     h += '</div><div class="card"><h2>4. 저장 연결</h2>' + (S.token() ? '<p>이 기기는 저장할 수 있게 연결되어 있습니다.</p><div class="row"><button type="button" data-act="forget">연결 해제</button></div>' :
       '<p class="hint">대본을 고쳐 저장할 기기에서만 한 번 하면 됩니다. 보기, 듣기, 내려받기는 연결 없이 됩니다.</p><ol class="steps"><li><a href="' + url + '" target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다.</li><li>Repository access에서 Only select repositories를 고르고 <b>' + esc(S.repo.split('/')[1]) + '</b>만 선택합니다.</li><li>Permissions에 Contents가 <b>Read and write</b>인지 확인합니다. 다른 권한은 주지 않습니다.</li><li>맨 아래 <b>Generate token</b>을 누릅니다. 만료일은 90일로 채워져 있고, 지나면 새로 만들면 됩니다.</li><li>만들어진 토큰을 아래에 붙여 넣습니다.</li></ol>' +
       '<input type="password" id="token" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub 토큰"><div class="row"><button type="button" class="primary" data-act="token">연결</button></div><p class="hint">토큰은 이 브라우저에만 저장됩니다. 메신저나 대본 안에 붙여 넣지 말고, 여럿이 쓰는 PC에서는 연결하지 마세요. 기기를 잃어버리면 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 목록</a>에서 바로 삭제하면 됩니다.</p>') + '</div>';
-    h += '<div class="card"><h2>5. 갤럭시에서 남성 음성으로 바꾸기</h2><p class="hint">안드로이드 Chrome은 목소리를 직접 고를 수 없고 휴대폰 설정을 따릅니다. 메뉴 이름은 기종과 버전에 따라 조금 다를 수 있습니다.</p><ol class="steps"><li>휴대폰 설정에서 "TTS" 또는 "글자 읽어주기"를 검색합니다.</li><li>기본 엔진을 Google 음성 인식 및 합성으로 고릅니다.</li><li>엔진 옆 톱니바퀴에서 음성 데이터 설치 → English (United States)를 고릅니다.</li><li>Voice 1, 2, 3…을 들어 보고 남성 목소리를 선택합니다.</li><li>브라우저를 완전히 닫았다가 다시 엽니다.</li></ol></div>';
-    h += '<div class="card"><h2>6. 파일로 보관</h2><div class="row"><button type="button" data-act="json">이 달 JSON 내려받기</button></div></div>';
+    h += '<div class="card"><h2>5. Claude 바로 연결 (선택)</h2>' + (H.claude.key() ? '<p>이 기기에서는 "다시 써 줘"와 "원장님 말로 바꾸기"를 누르면 바로 새 안이 나옵니다.</p><div class="row"><button type="button" data-act="cforget">연결 해제</button></div>' :
+      '<p class="hint">키를 넣지 않아도 됩니다. 요청을 저장해 두면 채팅에서 Claude가 반영합니다. 키를 넣은 기기에서는 기다리지 않고 바로 새 안을 받습니다. Max, Ultra, Team 구독에 매달 포함된 API 크레딧이 있으면 거기서 먼저 쓰입니다.</p><ol class="steps"><li>구독에 포함된 API 크레딧을 쓰려면 claude.ai의 설정 → 결제에서 API 크레딧을 받을 Console 조직을 먼저 연결합니다.</li><li>같은 조직의 <a href="https://platform.claude.com/settings/workspaces" target="_blank" rel="noopener noreferrer">Console 워크스페이스</a>에서 이 앱 전용 워크스페이스를 만들고, Spend limits에서 월 한도를 낮게(예: 20달러) 정합니다.</li><li><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">API 키</a> 화면에서 그 워크스페이스를 고르고 Create key를 누릅니다. 범위(Scope)를 물으면 그 워크스페이스 하나만 고르고, 만료일도 정해 두면 더 안전합니다.</li><li>만들어진 키를 아래에 붙여 넣습니다.</li></ol><input type="password" id="ckey" autocomplete="off" placeholder="sk-ant-…" aria-label="Claude API 키"><div class="row"><button type="button" class="primary" data-act="ckey">연결</button></div><p class="hint">키는 이 브라우저에만 저장되고 Anthropic에만 보냅니다. 채팅이나 대본에 붙여 넣지 말고, 여럿이 쓰는 PC에서는 연결하지 마세요. 잃어버린 기기의 키는 Console에서 바로 삭제하세요.</p>') + '</div>';
+    h += '<div class="card"><h2>6. 갤럭시에서 남성 음성으로 바꾸기</h2><p class="hint">안드로이드 Chrome은 목소리를 직접 고를 수 없고 휴대폰 설정을 따릅니다. 메뉴 이름은 기종과 버전에 따라 조금 다를 수 있습니다.</p><ol class="steps"><li>휴대폰 설정에서 "TTS" 또는 "글자 읽어주기"를 검색합니다.</li><li>기본 엔진을 Google 음성 인식 및 합성으로 고릅니다.</li><li>엔진 옆 톱니바퀴에서 음성 데이터 설치 → English (United States)를 고릅니다.</li><li>Voice 1, 2, 3…을 들어 보고 남성 목소리를 선택합니다.</li><li>브라우저를 완전히 닫았다가 다시 엽니다.</li></ol></div>';
+    h += '<div class="card"><h2>7. 파일로 보관</h2><div class="row"><button type="button" data-act="json">이 달 JSON 내려받기</button></div></div>';
     return h;
   }
 
@@ -328,6 +332,7 @@
       (it.isCustomEdited && it.answers.length ? ask('직접 고친 답변이 ' + c.id + '안으로 바뀝니다. 계속할까요?', '바꾸기') : Promise.resolve(true)).then(function (ok) {
         if (!ok) return;
         it.answers = plain(c.lines); it.selectedCandidateId = c.id; it.isCustomEdited = false;
+        if (c.badge) it.badge = plain(c.badge);
         touch(v); render(true);
       });
     },
@@ -335,12 +340,40 @@
     reqclose: function (b) { delete ui.req[b.dataset.path]; render(true); },
     reason: function (b) { var l = ui.req[b.dataset.path].reasons, t = REASONS[+b.dataset.i], i = l.indexOf(t); if (i < 0) l.push(t); else l.splice(i, 1); render(true); },
     reqadd: function (b) {
-      var d = ui.req[b.dataset.path], q = d.kind === 'say' ? { kind: 'say', say: d.say.trim(), state: 'new' } : { kind: 'rewrite', reasons: d.reasons, memo: d.memo.trim(), state: 'new' };
-      if (!reqText(q) || (q.kind === 'say' && !q.say)) { H.toast(q.kind === 'say' ? '하고 싶은 말을 적어 주세요.' : '이유를 고르거나 메모를 적어 주세요.'); return; }
-      if (PERSONAL.test(reqText(q))) { H.toast('전화번호나 주민등록번호처럼 보이는 숫자가 있습니다. 지운 뒤 담아 주세요.'); return; }
+      var q = readRequest(b.dataset.path);
+      if (!q) return;
       at(b.dataset.path).request = q; delete ui.req[b.dataset.path];
       touch(video(ui.vid)); render(true); H.toast('요청을 담았습니다. 다 담은 뒤 저장을 눌러 주세요.');
     },
+    reqnow: function (b) {
+      var path = b.dataset.path, it = at(path), v = video(ui.vid), q = ui.req[path] ? readRequest(path) : it.request;
+      if (!q) return;
+      var from = st, vid = v.id, k = busyKey(st.month, v, it);
+      ui.busy[k] = true; render(true);
+      H.claude.rewrite(v, it, q).then(function (r) {
+        // 기다리는 동안 저장하거나 다른 달로 옮겼을 수 있어, 도착한 시점의 대본에서 질문을 다시 찾는다.
+        var to = st.month === from.month ? st : from, tv = to.data.videos.find(function (x) { return x.id === vid; }), ti = tv && items(tv).find(function (x) { return x.qNo === it.qNo; });
+        if (!ti) throw new Error('질문이 바뀌어 새 안을 넣지 못했습니다.');
+        H.rewrite.add(ti, q, r, tv.badgeOptions);
+        S.saveDraft(to); if (to === st) delete ui.req[path];
+        H.toast(vid + ' Q' + it.qNo + '에 새 안을 추가했습니다. 고른 뒤 저장해 주세요.');
+      }).catch(fail).finally(function () {
+        delete ui.busy[k];
+        // 다른 칸에 글을 쓰는 중이면 화면을 다시 그리지 않는다. 커서가 사라지기 때문이다. 입력을 마치면 그린다.
+        var a = document.activeElement;
+        if (a && a.tagName === 'TEXTAREA') a.addEventListener('blur', function () { setTimeout(function () { render(true); }, 200); }, { once: true });
+        else render(true);
+      });
+    },
+    ckey: function () {
+      var k = $('ckey').value.trim();
+      if (!k) return;
+      // 관리자 키(sk-ant-admin)나 구독 로그인 값은 권한이 훨씬 커서 받지 않는다.
+      if (!/^sk-ant-(?!admin|oat|ort)[\w-]{16,}$/.test(k)) { H.toast('Console에서 만든 일반 API 키만 쓸 수 있습니다. 관리자(Admin) 키는 넣지 마세요.'); return; }
+      H.claude.setKey(k);
+      H.claude.check().then(function () { render(true); H.toast('연결했습니다. 이제 "다시 써 줘"에서 바로 새 안을 받을 수 있습니다.'); }).catch(function (e) { H.claude.setKey(''); fail(e); });
+    },
+    cforget: function () { H.claude.setKey(''); render(true); H.toast('이 기기에서 Claude 키를 지웠습니다.'); },
     reqcancel: function (b) { delete at(b.dataset.path).request; touch(video(ui.vid), true); render(true); },
     reqseen: function (b) { at(b.dataset.path).request.state = 'seen'; touch(video(ui.vid), true); render(true); },
     reqcopy: function () { copyText('[' + st.month + ' 수정 요청]\n' + requests('new').map(function (x) { return x.v.id + ' Q' + x.it.qNo + ': ' + reqText(x.it.request); }).join('\n')); },
@@ -402,6 +435,12 @@
     },
     forget: function () { S.setToken(''); render(true); H.toast('이 기기에서 토큰을 지웠습니다.'); }
   };
+  function readRequest(path) {
+    var d = ui.req[path], say = d.kind === 'say', q = say ? { kind: 'say', say: d.say.trim(), state: 'new' } : { kind: 'rewrite', reasons: d.reasons, memo: d.memo.trim(), state: 'new' };
+    if (say ? !q.say : !reqText(q)) { H.toast(say ? '하고 싶은 말을 적어 주세요.' : '이유를 고르거나 메모를 적어 주세요.'); return null; }
+    if (PERSONAL.test(reqText(q))) { H.toast('전화번호나 주민등록번호처럼 보이는 숫자가 있습니다. 지운 뒤 담아 주세요.'); return null; }
+    return q;
+  }
   function restore(videos) {
     ask('지금 대본을 이 버전으로 바꿉니다. 저장하기 전에는 확정되지 않고, 현재 버전은 기록에 남습니다.', '되돌리기').then(function (ok) {
       if (!ok) return;

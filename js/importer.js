@@ -234,7 +234,22 @@
 
   /* ---------- AI 3안 프롬프트 ---------- */
 
-  // 앱이 AI를 직접 부르지 않는 이유: API비 0원 조건과, 공개 웹앱에 API 키를 둘 수 없기 때문이다.
+  // 복사해 쓰는 프롬프트와 claude.js(바로 받기)가 같은 기준으로 쓰도록 규칙을 한곳에 둔다.
+  var ANSWER_RULES = [
+    '- 원장님 1인칭, 미국식 구어체. 짧은 문장과 쉬운 단어로, 외워 말하기 쉽게 쓴다.',
+    '- 질문당 최대 3문장(빠른 질문은 1~2문장). lines 배열 한 칸에 한 문장만 넣고, 문장마다 한국어 번역(ko)을 붙인다.',
+    '- 3안은 A 간결·담백형, B 친절·안심형, C 주의 강조형. 말투만 다르고 의학적 결론은 서로 같아야 한다.',
+    '- 의학 표현은 보수적으로 쓴다(may, can, usually, depends on). 효과·기간을 보장하지 않고, 원본에 없는 수치·기간·제품명을 만들지 않는다.',
+    '- 확실하지 않은 의학 내용은 답변에 넣지 말고 recommended.reasonKo에 "원장님 확인 필요: …"로 적는다.',
+    '- 부위 하나보다 얼굴 전체의 균형, 원인 파악, 개인별 설계를 강조한다. 비교 질문은 "무엇이 더 좋은가"가 아니라 "무엇이 맞는가"로 답한다.',
+    '- 호흡 표시(/), 대문자 강조, 이모지를 쓰지 않는다.'
+  ];
+  var STYLE_RULES = [
+    '- 한국어는 존댓말로 자연스러운 대사체, 영어는 미국식 구어체로 쓴다.',
+    '- 용어: thread lift 실리프팅 / threads 실 / filler 필러 / Botox 보톡스 / facelift 안면거상술 / collagen injections 콜라겐 주사 / smile lines 팔자주름 / downtime 회복 기간 / sagging 처짐 / volume loss 볼륨 감소 / Full Face Rejuvenation 풀페이스 리쥬버네이션 / Dr. Jeong 정 원장님(본인 소개는 "정 원장입니다") / Haru Clinic 하루클리닉'
+  ];
+
+  // 여기서 AI를 직접 부르지 않는 이유: API비 0원 조건과, 공개 웹앱에 API 키를 둘 수 없기 때문이다.
   function prompt(videos) {
     var skeleton = {
       videos: videos.map(function (v) {
@@ -259,19 +274,13 @@
     return [
       '너는 하루클리닉 원장님 촬영 대본의 번역·답변 담당자다. 아래 [원본]에 한국어 번역을 붙이고, 질문마다 원장님 답변 3안을 만들어 JSON으로만 답한다.',
       '',
-      '[답변 규칙]',
-      '- 원장님 1인칭, 미국식 구어체. 짧은 문장과 쉬운 단어로, 외워 말하기 쉽게 쓴다.',
-      '- 질문당 최대 3문장(빠른 질문은 1~2문장). lines 배열 한 칸에 한 문장만 넣고, 문장마다 한국어 번역(ko)을 붙인다.',
-      '- 3안은 A 간결·담백형, B 친절·안심형, C 주의 강조형. 말투만 다르고 의학적 결론은 서로 같아야 한다.',
-      '- 의학 표현은 보수적으로 쓴다(may, can, usually, depends on). 효과·기간을 보장하지 않고, 원본에 없는 수치·기간·제품명을 만들지 않는다.',
-      '- 확실하지 않은 의학 내용은 답변에 넣지 말고 recommended.reasonKo에 "원장님 확인 필요: …"로 적는다.',
-      '- 부위 하나보다 얼굴 전체의 균형, 원인 파악, 개인별 설계를 강조한다. 비교 질문은 "무엇이 더 좋은가"가 아니라 "무엇이 맞는가"로 답한다.',
-      '- 호흡 표시(/), 대문자 강조, 이모지를 쓰지 않는다.',
+      '[답변 규칙]'
+    ].concat(ANSWER_RULES, [
       '',
       '[번역 규칙]',
       '- translate에는 [원본]의 번역할것과 같은 이름의 칸이 있다. 이름이 .ko로 끝나면 한국어로, .en으로 끝나면 영어로 번역해 채운다. 빠뜨리는 칸이 없어야 한다.',
       '- 한국어는 존댓말로 자연스러운 대사체, 영어는 미국식 구어체로 쓴다. 한 문장은 한 문장으로 옮기고, 촬영방향의 번호와 ※ 표시는 그대로 둔다.',
-      '- 용어: thread lift 실리프팅 / threads 실 / filler 필러 / Botox 보톡스 / facelift 안면거상술 / collagen injections 콜라겐 주사 / smile lines 팔자주름 / downtime 회복 기간 / sagging 처짐 / volume loss 볼륨 감소 / Full Face Rejuvenation 풀페이스 리쥬버네이션 / Dr. Jeong 정 원장님(본인 소개는 "정 원장입니다") / Haru Clinic 하루클리닉',
+      STYLE_RULES[1],
       '- 원문은 어느 언어든 바꾸지 않는다. 고칠 점이 있어도 결과에 원문을 다시 쓰지 않는다.',
       '',
       '[출력 형식] 설명 없이 JSON 하나만 출력한다. 아래 틀의 빈칸을 채운다.',
@@ -286,7 +295,7 @@
       '',
       '[원본]',
       JSON.stringify(src, null, 1)
-    ].join('\n');
+    ]).join('\n');
   }
 
   // AI가 앞뒤에 설명이나 ```json 표시를 붙여도 읽을 수 있게 첫 { 부터 마지막 } 까지만 쓴다.
@@ -348,6 +357,6 @@
     return report;
   }
 
-  H.importer = { readFile: readFile, parseSheet: parseSheet, monthOf: monthOf, prompt: prompt, parseAi: parseAi, applyAi: applyAi, missing: missing, sentences: sentences };
+  H.importer = { readFile: readFile, parseSheet: parseSheet, monthOf: monthOf, prompt: prompt, parseAi: parseAi, applyAi: applyAi, missing: missing, sentences: sentences, ANSWER_RULES: ANSWER_RULES, STYLE_RULES: STYLE_RULES };
   if (typeof module !== 'undefined') module.exports = H.importer;
 })(typeof window !== 'undefined' ? window : globalThis);
