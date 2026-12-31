@@ -64,6 +64,21 @@
   function direction(v, isOpen) {
     return '<div class="block"><details class="dir"' + (isOpen ? ' open' : '') + '><summary>촬영방향</summary>' + v.directionsKo.map(function (d) { return '<p>' + esc(d) + '</p>'; }).join('') + '</details></div>';
   }
+  // 예시 영상은 다른 회사 사이트라 화면 안에 넣지 않고 새 창(휴대폰에서는 해당 앱)으로 연다.
+  function refLink(v, label) {
+    return /^https?:\/\//.test(v.referenceUrl || '') ? '<a class="reflink" href="' + esc(v.referenceUrl) + '" target="_blank" rel="noopener noreferrer">' + (label || '예시 영상 보기') + ' ↗</a>' : '';
+  }
+  /*
+   * 대본 없는 영상(트렌드·무언)의 촬영 안내. 말할 것이 없으니 "무엇을, 어떤 순서로" 찍는지를 앞세운다.
+   * 시트의 촬영방향에서 번호 줄은 촬영 순서로, ※ 줄은 알아둘 점으로 나눈다.
+   */
+  function shootGuide(v) {
+    var notes = v.directionsKo.filter(function (d) { return /^※/.test(d); }), steps = v.directionsKo.filter(function (d) { return !/^※/.test(d); });
+    return block('예시 영상', refLink(v) || '<p class="empty">신메디컬 시트에 예시 영상 링크가 없습니다. 아래 촬영 순서를 따라 주세요.</p>') +
+      block('어떤 영상인가요', v.summaryKo ? '<p class="guide">' + esc(v.summaryKo) + '</p>' : '') + block('준비물', v.prepKo ? '<p class="guide">' + esc(v.prepKo) + '</p>' : '') +
+      block('촬영 순서', '<ol class="shots">' + steps.map(function (d) { return '<li>' + esc(d.replace(/^\d+[.)]\s*/, '')) + '</li>'; }).join('') + '</ol>') +
+      block('알아둘 점', notes.map(function (d) { return '<p class="note-ko">' + esc(d.replace(/^※\s*/, '')) + '</p>'; }).join(''));
+  }
   function sayLine(l) {
     if (l.kind === 'action') return '<p class="note-en">' + esc(l.en) + (l.ko ? '<span class="kr">' + esc(l.ko) + '</span>' : '') + '</p>';
     return '<div class="line">' + (l.kind === 'caption' ? '<span class="cap">화면 자막</span>' : '') + '<button type="button" class="say" data-tts="' + esc(l.en) + '">' + esc(l.en) + '</button>' + (l.ko ? '<span class="kr">' + esc(l.ko) + '</span>' : '') + '</div>';
@@ -89,8 +104,8 @@
       return (v.sections.length > 1 ? '<h3 class="sect">' + esc(s.sectionTitle) + (s.sectionTitleKo ? '<span class="kr">' + esc(s.sectionTitleKo) + '</span>' : '') + '</h3>' : '') + s.items.map(practiceItem.bind(null, v)).join('');
     }).join('');
     return '<section class="content" id="' + esc(v.id) + '">' + secHead(v, v.hasDialogue ? '<button type="button" class="play-all" data-scope="' + esc(v.id) + '">전체 ▶</button>' : '') + '<div class="sec-body">' +
-      direction(v, !v.hasDialogue) + block('훅', v.hook.map(sayLine).join('')) + block('소개', v.intro.map(sayLine).join('')) +
-      block(v.hasDialogue ? '질문' : '화면 자막', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) +
+      (v.hasDialogue ? (refLink(v) ? block('예시 영상', refLink(v)) : '') + direction(v) : shootGuide(v)) + block('훅', v.hook.map(sayLine).join('')) + block('소개', v.intro.map(sayLine).join('')) +
+      block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) +
       block('마무리', v.closing.map(sayLine).join('')) + block('참고', v.notesKo ? '<p class="note-ko">' + esc(v.notesKo) + '</p>' : '') + '</div></section>';
   }
 
@@ -136,7 +151,9 @@
     }).join('');
     return '<section class="content">' + secHead(v) + '<div class="sec-body">' + direction(v) +
       (needsAnswers(v) ? block('답변 언어', '<div class="opts"><button type="button" class="opt' + (v.answerLang === 'en' ? ' on' : '') + '" data-act="lang" data-l="en">영어로 답변</button><button type="button" class="opt' + (v.answerLang === 'ko' ? ' on' : '') + '" data-act="lang" data-l="ko">한국어로만 답변</button></div>') : '') +
-      group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : '화면 자막', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) + group('마무리', 'closing') +
+      group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) + group('마무리', 'closing') +
+      (v.hasDialogue ? '' : block('촬영 안내', '<textarea rows="1" data-path="' + root + '.summaryKo" placeholder="어떤 영상인가요" aria-label="어떤 영상인가요">' + esc(v.summaryKo) + '</textarea><textarea rows="1" data-path="' + root + '.prepKo" placeholder="준비물" aria-label="준비물">' + esc(v.prepKo) + '</textarea>')) +
+      block('예시 영상 링크', '<textarea rows="1" data-path="' + root + '.referenceUrl" placeholder="https://" aria-label="예시 영상 링크">' + esc(v.referenceUrl) + '</textarea>') +
       block('참고', '<textarea rows="1" data-path="' + root + '.notesKo" placeholder="참고 사항" aria-label="참고">' + esc(v.notesKo) + '</textarea>') +
       '<div class="block approve">' + (v.status === 'approved' ? '<button type="button" data-act="unapprove">승인 취소</button>' : '<button type="button" class="primary" data-act="approve">이 대본 승인</button>') + '</div></div></section>';
   }
@@ -145,7 +162,7 @@
   function prompterView() {
     var share = H.prompter.canShare(), on = data().videos.filter(function (v) { return ui.picked[v.id] && H.prompter.needed(v); });
     var rows = data().videos.map(function (v) {
-      if (!H.prompter.needed(v)) return '<div class="prow off"><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '<small>말하는 대사가 없어 파일이 필요 없습니다.</small></span></div>';
+      if (!H.prompter.needed(v)) return '<div class="prow off"><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '<small>말하는 대사가 없어 파일이 필요 없습니다.</small></span><div class="row"><button type="button" data-act="guide" data-id="' + esc(v.id) + '">촬영 안내</button>' + refLink(v, '예시 영상') + '</div></div>';
       return '<div class="prow"><label><input type="checkbox" data-pick="' + esc(v.id) + '"' + (ui.picked[v.id] ? ' checked' : '') + '><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '</span></label>' + badge(v).replace('id="statusBadge" ', '') +
         '<div class="row"><button type="button" class="primary" data-act="txt" data-ids="' + esc(v.id) + '">내려받기</button>' + (share ? '<button type="button" data-act="share" data-ids="' + esc(v.id) + '">공유</button>' : '') +
         '<button type="button" data-act="copytxt" data-ids="' + esc(v.id) + '">복사</button><button type="button" data-act="preview" data-ids="' + esc(v.id) + '">' + (ui.preview === v.id ? '닫기' : '미리보기') + '</button></div>' +
@@ -158,7 +175,7 @@
 
   /* ---------- 관리 화면 ---------- */
   function manageView() {
-    var talk = st.data.videos.filter(function (v) { return v.sections.length || v.hook.length; });
+    var talk = st.data.videos.filter(function (v) { return v.sections.length || v.hook.length || !v.hasDialogue; });
     var h = '<div class="card"><h2>1. 엑셀 가져오기</h2><p class="hint">신메디컬에서 받은 .xlsx를 고르면 월 탭을 찾아 초안을 만듭니다.</p><input type="file" id="xlsx" accept=".xlsx" aria-label="엑셀 파일">';
     if (ui.sheets) h += '<div class="row wrap">' + ui.sheets.map(function (s, i) { return '<button type="button" data-act="sheet" data-i="' + i + '">' + esc(monthLabel(H.importer.monthOf(s))) + ' 가져오기</button>'; }).join('') + '</div>';
     if (ui.log) h += '<ul class="log">' + ui.log.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
@@ -206,7 +223,6 @@
     H.tts.stop();
     if (!video(ui.vid)) ui.vid = data().videos.length ? data().videos[0].id : null;
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === ui.view); });
-    $('audio').hidden = ui.view !== 'practice';
     renderChips(); renderSave(); renderNotice();
     var v = video(ui.vid), m = $('main');
     if (ui.view === 'manage') m.innerHTML = manageView();
@@ -215,6 +231,8 @@
     else if (ui.view === 'review') m.innerHTML = reviewVideo(v);
     else m.innerHTML = prompterView();
     m.querySelectorAll('textarea[data-path]').forEach(grow);
+    // 들을 문장이 없는 영상(트렌드)에서는 음성 조절을 숨겨 촬영 안내가 바로 보이게 한다.
+    $('audio').hidden = ui.view !== 'practice' || !m.querySelector('button.say');
     // 지금 보는 영상 주소를 남겨, 링크를 보내면 상대도 같은 화면이 열린다.
     history.replaceState(null, '', '#' + [st.month, ui.view, ui.vid].filter(Boolean).join('/'));
     root.scrollTo(0, keepScroll ? y : 0);
@@ -240,6 +258,7 @@
   function fail(e) { H.toast(e.message || String(e)); }
 
   var actions = {
+    guide: function (b) { ui.view = 'practice'; ui.vid = b.dataset.id; render(); },
     badge: function (b) { var it = at(b.dataset.path), v = video(ui.vid), o = v.badgeOptions[+b.dataset.i]; it.badge = it.badge && it.badge.en === o.en ? null : plain(o); touch(v); render(true); },
     choose: function (b) {
       var it = at(b.dataset.path), v = video(ui.vid), c = it.candidates.find(function (x) { return x.id === b.dataset.c; });

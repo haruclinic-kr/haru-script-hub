@@ -9,7 +9,7 @@
   var H = root.Haru = root.Haru || {};
 
   // 탭마다 열 순서가 달라서(11월 탭은 유형과 예시가 바뀌어 있음) 위치가 아니라 이름으로 찾는다.
-  var COLUMNS = { title: /^영상\s*제목/, format: /^형식/, type: /^영상\s*유형/, hook: /^훅/, dir: /^촬영\s*방향/, body: /^콘텐츠/, closing: /^마무리/, note: /^비고/ };
+  var COLUMNS = { title: /^영상\s*제목/, format: /^형식/, type: /^영상\s*유형/, hook: /^훅/, dir: /^촬영\s*방향/, body: /^콘텐츠/, closing: /^마무리/, note: /^비고/, ref: /^예시\s*영상/ };
   var TYPOS = [[/rejuvination/g, 'rejuvenation'], [/Rejuvination/g, 'Rejuvenation'], [/vise versa/g, 'vice versa']];
   var CANDIDATES = [['A', '간결·담백형'], ['B', '친절·안심형'], ['C', '주의 강조형']];
 
@@ -138,7 +138,9 @@
         typeLabel: label.replace(/\(롱폼,\s*/, '(').replace(/,?\s*Long form\)/i, ')').replace(/\s*\(\)/, ''),
         titleKo: cell('title'), hasDialogue: !silent, answerLang: 'en', status: 'draft',
         directionsKo: lines(dir), hook: body.opening.concat(spoken(cell('hook'))), intro: body.intro, sections: body.sections,
-        closing: spoken(cell('closing')), notesKo: lines(cell('note')).join(' ')
+        closing: spoken(cell('closing')), notesKo: lines(cell('note')).join(' '),
+        // 링크가 없는 칸에는 "제공되지 않았습니다" 같은 안내문이 들어 있어 주소만 골라낸다.
+        referenceUrl: (/https?:\/\/\S+/.exec(cell('ref')) || [''])[0]
       };
       // 이유 설명 없이 고르기만 하는 밸런스 게임은 현장에서 답하므로 3안을 만들지 않는다.
       if (/밸런스/.test(label) || /no explanation/i.test(cell('body'))) v.freeAnswer = true;
@@ -146,6 +148,9 @@
       var opts = badgeOptions(type, dir);
       if (opts.length) v.badgeOptions = opts;
       if (!silent && !v.sections.length) log.push(v.id + ': 질문을 찾지 못했습니다. 원본 칸을 확인해 주세요.');
+      // 대본이 없는 영상은 장면을 따라 찍어야 하므로, 무엇을 찍는지 적을 칸을 둔다(관리 탭의 AI나 검수 탭에서 채움).
+      if (silent) { v.summaryKo = ''; v.prepKo = ''; }
+      if (type === 'trend' && !v.referenceUrl) log.push(v.id + ': 트렌드 영상인데 예시 영상 링크가 없습니다. 신메디컬에 확인해 주세요.');
       if (!silent && !v.hook.length) log.push(v.id + ': 훅이 비어 있습니다.');
       videos.push(v);
     });
@@ -175,7 +180,7 @@
   function prompt(videos) {
     var skeleton = {
       videos: videos.map(function (v) {
-        return {
+        var o = {
           id: v.id, hookKo: v.hook.map(function () { return ''; }), introKo: v.intro.map(function () { return ''; }), closingKo: v.closing.map(function () { return ''; }),
           sectionKo: v.sections.map(function () { return ''; }),
           items: v.sections.reduce(function (a, s) { return a.concat(s.items); }, []).map(function (it) {
@@ -184,10 +189,12 @@
             return o;
           })
         };
+        if (!v.hasDialogue) { o.summaryKo = ''; o.prepKo = ''; }
+        return o;
       })
     };
     var src = videos.map(function (v) {
-      return { id: v.id, 제목: v.titleKo, 유형: v.typeLabel, 답변필요: v.hasDialogue && !v.freeAnswer, 답변언어: v.answerLang, 촬영방향: v.directionsKo,
+      return { id: v.id, 제목: v.titleKo, 유형: v.typeLabel, 답변필요: v.hasDialogue && !v.freeAnswer, 답변언어: v.answerLang, 촬영방향: v.directionsKo, 참고: v.notesKo || undefined,
         hook: v.hook.map(function (l) { return l.en; }), intro: v.intro.map(function (l) { return l.en; }), closing: v.closing.map(function (l) { return l.en; }),
         badge선택지: v.badgeOptions || undefined,
         sections: v.sections.map(function (s) { return { title: s.sectionTitle, items: s.items.map(function (it) { return { qNo: it.qNo, question: it.question.en }; }) }; }) };
@@ -215,6 +222,7 @@
       '  "recommended": {"id":"A","reasonKo":"추천 이유 1~2문장"}',
       '- badge는 badge선택지 중 질문에 맞는 하나를 그대로 넣는다. 선택지가 없으면 badge를 쓰지 않는다.',
       '- 답변필요가 false이면 번역(과 badge)만 채운다.',
+      '- summaryKo·prepKo 칸이 있으면(대본 없는 영상) summaryKo에 무엇을 어떻게 찍는 영상인지 2문장 이내로, prepKo에 준비물을 쉼표로 이어 적는다. 촬영방향과 참고에 있는 내용만 쓰고, 볼 수 없는 예시 영상의 내용은 추측하지 않는다.',
       '',
       JSON.stringify(skeleton),
       '',
@@ -251,6 +259,7 @@
         if (ko.length !== v[k[0]].length) report.warnings.push(v.id + ' ' + k[0] + ': 번역 ' + ko.length + '개, 원문 ' + v[k[0]].length + '개로 개수가 다릅니다.');
         v[k[0]].forEach(function (l, i) { if (str(ko[i])) l.ko = str(ko[i]); });
       });
+      if (!v.hasDialogue) ['summaryKo', 'prepKo'].forEach(function (k) { if (str(a[k])) v[k] = str(a[k]); });
       v.sections.forEach(function (s, i) { var t = str((a.sectionKo || [])[i]); if (t) s.sectionTitleKo = t; });
       var items = v.sections.reduce(function (x, s) { return x.concat(s.items); }, []);
       items.forEach(function (it) {

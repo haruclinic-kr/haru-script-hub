@@ -140,6 +140,7 @@
         }
       ],
       "notesKo": "",
+      "referenceUrl": "",
       "badgeOptions": [
         {
           "en": "LIP FILLER",
@@ -302,6 +303,7 @@
         }
       ],
       "notesKo": "",
+      "referenceUrl": "",
       "badgeOptions": [
         {
           "en": "WORTH COPYING",
@@ -311,7 +313,9 @@
           "en": "SKIP IT",
           "ko": "피해야 할 습관"
         }
-      ]
+      ],
+      "summaryKo": "한국인의 뷰티 습관을 화면 자막으로 하나씩 보여 주면, 원장님이 말없이 \"따라 할 만한 습관\"과 \"피해야 할 습관\" 중 한쪽으로 걸어가 답하는 영상입니다. 자막마다 2초쯤 기다렸다가 움직여, 보는 사람이 먼저 맞혀 보게 합니다.",
+      "prepKo": "바닥 테이프 또는 표지판, 방향 표시 2개(WORTH COPYING, SKIP IT)"
     },
     {
       "id": "SF03",
@@ -476,6 +480,7 @@
         }
       ],
       "notesKo": "촬영 전 O/X 카드 준비 필요",
+      "referenceUrl": "",
       "badgeOptions": [
         {
           "en": "O",
@@ -609,7 +614,8 @@
           "kind": "action"
         }
       ],
-      "notesKo": ""
+      "notesKo": "",
+      "referenceUrl": ""
     },
     {
       "id": "SF05",
@@ -639,9 +645,12 @@
         }
       ],
       "notesKo": "사용할 전후 사진 선정 및 환자 사진 사용 동의 확인 필요",
+      "referenceUrl": "https://www.instagram.com/p/DdZfWp0ovgZ/",
       "contentNote": [
         "No dialogue — trend audio added in the edit."
-      ]
+      ],
+      "summaryKo": "원장님이 카메라에 등을 돌리고 있다가 돌아서서 화면을 넘기면 시술 후 사진이 나타나는, 결과 공개 영상입니다. 사진이 나오면 카메라를 보고 웃으며 양쪽 엄지를 들거나 손을 흔들어 마칩니다.",
+      "prepKo": "전후 사진을 띄울 컴퓨터 또는 아이패드, 사용할 전후 사진, 환자 사진 사용 동의"
     },
     {
       "id": "SF06",
@@ -674,9 +683,12 @@
         }
       ],
       "notesKo": "",
+      "referenceUrl": "https://www.instagram.com/p/DbtAgsSxCkW/",
       "contentNote": [
         "No dialogue — trend audio added in the edit."
-      ]
+      ],
+      "summaryKo": "카메라가 환자의 눈이 되어, 원장님이 환자를 챙겨 주는 모습을 1인칭으로 담는 영상입니다. 문 잡아 주기, 자리 안내, 상담, 실 패키지 열기의 네 장면을 각각 5초쯤 찍습니다.",
+      "prepKo": "실 패키지, 문과 상담 자리가 있는 촬영 공간"
     },
     {
       "id": "SF07",
@@ -707,9 +719,12 @@
         }
       ],
       "notesKo": "화면 자막 문구는 예시 영상에 맞춰 편집 시 추가",
+      "referenceUrl": "https://www.instagram.com/reel/DgdcGXXynK5/",
       "contentNote": [
         "No dialogue — trend audio added in the edit."
-      ]
+      ],
+      "summaryKo": "원장님이 복도를 걸어 시술실로 가고 마스크와 장갑을 착용하며 준비하는 모습을 담는, \"주름에게는 나쁜 소식\" 발렌타인 편입니다. 장면마다 10초쯤 찍고, 화면 자막은 편집할 때 넣습니다.",
+      "prepKo": "마스크, 장갑, 복도와 시술실"
     },
     {
       "id": "LF01",
@@ -978,7 +993,8 @@
           "speak": true
         }
       ],
-      "notesKo": "촬영 전 인쇄된 얼굴 도표 준비 필요"
+      "notesKo": "촬영 전 인쇄된 얼굴 도표 준비 필요",
+      "referenceUrl": ""
     },
     {
       "id": "LF02",
@@ -1291,7 +1307,8 @@
           "speak": true
         }
       ],
-      "notesKo": "숏폼 #3 또는 #4가 게시된 이후에 업로드해 주세요 (숏폼이 티저 역할)."
+      "notesKo": "숏폼 #3 또는 #4가 게시된 이후에 업로드해 주세요 (숏폼이 티저 역할).",
+      "referenceUrl": ""
     }
   ]
 }
