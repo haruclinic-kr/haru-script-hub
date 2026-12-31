@@ -1,0 +1,523 @@
+{
+  "month": "sample",
+  "title": "형식 확인용 샘플 (2027년 1월분)",
+  "updatedAt": "2026-12-10",
+  "videos": [
+    {
+      "id": "SF04",
+      "format": "short",
+      "type": "tier_list",
+      "typeLabel": "순위 선정 (티어 리스트)",
+      "titleKo": "비수술 시술별 회복 기간 순위 매기기",
+      "hasDialogue": true,
+      "answerLang": "en",
+      "status": "approved",
+      "directionsKo": [
+        "1. 정 원장님은 편안한 장소에 앉아 자연스럽게 이야기합니다.",
+        "2. 정 원장님이 후킹 문구를 말합니다.",
+        "3. 스태프가 각 시술명을 하나씩 말하면, 화면에 텍스트로 표시됩니다.",
+        "4. 정 원장님은 각 항목을 적절한 티어에 배치하고, 그 이유를 최대 3문장으로 설명합니다.",
+        "5. 편집 시 각 항목이 배치될 때마다 화면의 티어 리스트 그래픽이 업데이트되도록 합니다.",
+        "6. 티어 구분: BACK TO NORMAL TODAY (당일 일상 복귀 가능) / GIVE IT A FEW DAYS (며칠간 회복 기간 필요) / PLAN FOR A WEEK (일주일 정도 여유 필요)",
+        "7. 마지막 멘트를 말합니다."
+      ],
+      "hook": [
+        {
+          "en": "How much downtime do non-surgical treatments really need?",
+          "ko": "비수술 시술의 회복 기간은 실제로 얼마나 필요할까요?",
+          "speak": true
+        },
+        {
+          "en": "Let me rank them.",
+          "ko": "제가 시술별로 순위를 매겨볼게요.",
+          "speak": true
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "Botox",
+                "ko": "보톡스"
+              },
+              "badge": {
+                "en": "BACK TO NORMAL TODAY",
+                "ko": "당일 일상 복귀 가능"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "You might still see a small bruise.",
+                  "ko": "작은 멍이 보일 수는 있어요."
+                }
+              ]
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "Filler",
+                "ko": "필러"
+              },
+              "badge": {
+                "en": "GIVE IT A FEW DAYS",
+                "ko": "며칠간 회복 기간 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "The area we treat matters.",
+                  "ko": "어느 부위를 시술하는지가 중요해요."
+                }
+              ]
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "Collagen injections",
+                "ko": "콜라겐 주사"
+              },
+              "badge": {
+                "en": "GIVE IT A FEW DAYS",
+                "ko": "며칠간 회복 기간 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "But sometimes, swelling can last for about a week.",
+                  "ko": "하지만 가끔은 붓기가 일주일 정도 갈 수 있어요."
+                }
+              ]
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "Thread lift (face)",
+                "ko": "얼굴 실리프팅"
+              },
+              "badge": {
+                "en": "PLAN FOR A WEEK",
+                "ko": "일주일 정도 여유 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "In most cases, it settles down naturally within a week.",
+                  "ko": "대부분은 일주일 안에 자연스럽게 가라앉아요."
+                }
+              ]
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "Nose thread lift",
+                "ko": "코 실리프팅"
+              },
+              "badge": {
+                "en": "GIVE IT A FEW DAYS",
+                "ko": "며칠간 회복 기간 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "Most patients don't need a long recovery period.",
+                  "ko": "대부분의 환자분들은 긴 회복 기간이 필요하지 않아요."
+                }
+              ]
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "Double chin lift",
+                "ko": "이중턱 리프팅"
+              },
+              "badge": {
+                "en": "PLAN FOR A WEEK",
+                "ko": "일주일 정도 여유 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "The marks from thread on the double chin area may last for about a week.",
+                  "ko": "이중턱 부위의 실 자국은 일주일 정도 남을 수 있어요."
+                }
+              ]
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "Non-surgical lip lift",
+                "ko": "비수술 인중 리프팅"
+              },
+              "badge": {
+                "en": "PLAN FOR A WEEK",
+                "ko": "일주일 정도 여유 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "The area around the philtrum and lips tends to swell easily, so it's best to allow about a week for recovery.",
+                  "ko": "인중과 입술 주변은 쉽게 붓는 부위라서 회복 기간을 일주일 정도 두는 것이 좋아요."
+                }
+              ]
+            },
+            {
+              "qNo": 8,
+              "question": {
+                "en": "Non-surgical BBL",
+                "ko": "비수술 힙 리프팅"
+              },
+              "badge": {
+                "en": "PLAN FOR A WEEK",
+                "ko": "일주일 정도 여유 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "Mild pain may persist for up to a month.",
+                  "ko": "가벼운 통증은 최대 한 달까지 이어질 수 있어요."
+                }
+              ]
+            },
+            {
+              "qNo": 9,
+              "question": {
+                "en": "Full Face Rejuvenation",
+                "ko": "풀페이스 리쥬버네이션"
+              },
+              "badge": {
+                "en": "PLAN FOR A WEEK",
+                "ko": "일주일 정도 여유 필요"
+              },
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "Swelling may last a little longer compared to having one procedure done on its own.",
+                  "ko": "한 가지 시술만 받을 때보다 붓기가 조금 더 오래갈 수 있어요."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "Planning a treatment around your trip?",
+          "ko": "여행 일정에 맞춰 시술을 계획하고 계세요?",
+          "speak": true
+        },
+        {
+          "en": "Leave me a comment.",
+          "ko": "댓글 남겨 주세요.",
+          "speak": true
+        },
+        {
+          "en": "Thank you!",
+          "ko": "감사합니다!",
+          "speak": true
+        }
+      ],
+      "notesKo": "",
+      "badgeOptions": [
+        {
+          "en": "BACK TO NORMAL TODAY",
+          "ko": "당일 일상 복귀 가능"
+        },
+        {
+          "en": "GIVE IT A FEW DAYS",
+          "ko": "며칠간 회복 기간 필요"
+        },
+        {
+          "en": "PLAN FOR A WEEK",
+          "ko": "일주일 정도 여유 필요"
+        }
+      ]
+    },
+    {
+      "id": "LF01",
+      "format": "long",
+      "type": "longform",
+      "typeLabel": "토킹 영상 (10~15분)",
+      "titleKo": "정 원장님이 레딧(Reddit)의 실리프팅 고민에 답합니다",
+      "hasDialogue": true,
+      "answerLang": "ko",
+      "status": "approved",
+      "directionsKo": [
+        "1. 정 원장님은 편안한 장소에 앉아 자연스럽게 이야기합니다.",
+        "2. 정 원장님이 후킹 문구와 간단한 자기소개로 시작합니다.",
+        "3. 스태프가 레딧에서 나온 고민을 하나씩 소리 내어 읽어주고, 정 원장님이 답변합니다.",
+        "4. 각 답변은 최대 3문장으로 구성합니다.",
+        "5. 편집 시 각 고민을 화면 자막으로 표시합니다.",
+        "6. 레딧 게시글은 원문 그대로 읽지 말고 내용을 바꾸어 요약해서 소개합니다. 게시자의 아이디나 게시글 스크린샷은 노출하지 않습니다.",
+        "7. 정 원장님이 마지막 멘트를 말합니다."
+      ],
+      "hook": [
+        {
+          "en": "People on Reddit have a lot of worries about thread lifts.",
+          "ko": "레딧에는 실리프팅을 걱정하는 분들의 글이 많아요.",
+          "speak": true
+        },
+        {
+          "en": "Today, I'm answering them honestly.",
+          "ko": "오늘은 그 고민에 솔직하게 답해 드릴게요.",
+          "speak": true
+        }
+      ],
+      "intro": [
+        {
+          "en": "Hello, I'm Dr. Jeong from Haru Clinic, and today I'm reading real concerns people have shared online about thread lifts, and answering them honestly.",
+          "ko": "안녕하세요, 오늘 온라인에 올라온 실리프팅 고민을 읽어 보고 솔직하게 답해 드릴 하루클리닉 정 원장입니다.",
+          "speak": true
+        }
+      ],
+      "sections": [
+        {
+          "sectionTitle": "",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "I'm scared I'll be able to see or feel the threads under my skin.",
+                "ko": "피부 아래로 실이 보이거나 만져질까 봐 걱정돼요."
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "적절한 깊이에 잘 시술된 실리프팅은 눈에 보이거나 쉽게 만져지지 않습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "그래서 시술 전에 잘 계획하고, 시술 시에 정확하게 시술하는 것이 중요합니다."
+                },
+                {
+                  "en": "",
+                  "ko": "또한 실리프팅의 경험이 많은 의료진에게 시술받는 것을 추천드립니다."
+                }
+              ]
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "My thread lift results disappeared after a few months. Was it a waste?",
+                "ko": "실리프팅 효과가 몇 달 만에 사라졌어요. 괜히 받은 걸까요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "실리프팅의 부위나 종류에 따라서 차이가 있지만, 시술 직후의 드라마틱한 변화가 몇 달 후에 조금 아쉬워지는 것은 자연스러운 일입니다."
+                },
+                {
+                  "en": "",
+                  "ko": "따라서 실리프팅으로 어느 정도의 변화가 어느 정도의 기간까지 유지되길 원하는지 시술 전에 자세하게 안내받고 시술을 결정하시는 것이 좋습니다."
+                }
+              ]
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "What if the threads cause dimpling or bumps?",
+                "ko": "실 때문에 피부가 패이거나 울퉁불퉁해지면 어떻게 하나요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "직후부터 그런 모습이 보이면 시술한 의사에게 보여주고, 그런 문제가 저절로 사라지는 지, 사라진다면 얼마나 걸리는지 확인을 받는 것이 좋습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "또한 시술 이후에 괜찮다가 갑자기 그런 부분이 생겼고, 방문이 어려울 경우엔 동영상, 사진 등을 보내 확인받고 해결 방법을 안내 받는 것이 좋습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "갑자기 생긴 경우 대부분은 간단한 마사지 등으로 좋아질 수 있습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "하지만 정확한 해결을 위해 반드시 의료진의 확인을 먼저 받는 것이 좋습니다."
+                }
+              ]
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "Is it really as painful as some people say?",
+                "ko": "다른 사람들이 말하는 것처럼 정말 많이 아픈가요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "처음 마취주사를 맞는 동안은 통증이 조금 있습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "하지만 그 이후 시술하는 동안에는 크게 아프지 않으니, 너무 걱정하지 말고 시술받으셔도 됩니다."
+                }
+              ]
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "Can a thread lift make my face look worse later on?",
+                "ko": "실리프팅 때문에 나중에 얼굴이 더 안 좋아 보일 수도 있나요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "제대로 시술한 실리프팅이라면 그로 인해 나중에 얼굴이 더 나빠지는 경우는 없습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "실이 당기고 있는 동안 처짐의 진행을 막아주고, 콜라겐 생성으로 인해 탄력에도 도움이 되기 때문입니다."
+                }
+              ]
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "How do I know if I'm a good candidate or if I need surgery instead?",
+                "ko": "저한테 실리프팅이 맞을지, 안면거상술을 고려해야 할지 어떻게 알 수 있나요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "남는 피부와 그로 인한 처짐이 어느 정도인지와 환자가 기대하는 효과가 어느 정도인지에 따라 결정하게 됩니다."
+                },
+                {
+                  "en": "",
+                  "ko": "후회 없는 결정을 위해 의료진에게 실리프팅, 안면거상술의 효과와 회복기간 등에 대해 자세히 안내받고 결정하시기 바랍니다."
+                }
+              ]
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "Will I need to keep getting thread lifts forever?",
+                "ko": "실리프팅을 시작하면 평생 계속 받아야 하나요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "아니요, 실리프팅을 시작한다고 꼭 평생 받으셔야 하는 것은 아닙니다."
+                },
+                {
+                  "en": "",
+                  "ko": "실리프팅 이후에 다시 받지 않으면 오히려 더 처진다는 말은 잘못된 설명입니다."
+                },
+                {
+                  "en": "",
+                  "ko": "오히려 그 기간동안 노화를 막아주는 효과가 있습니다."
+                },
+                {
+                  "en": "",
+                  "ko": "따라서 효과가 약해졌을 때 다시 시술을 받을지는 본인의 선택입니다."
+                }
+              ]
+            },
+            {
+              "qNo": 8,
+              "question": {
+                "en": "How do I know the clinic is using good-quality threads?",
+                "ko": "병원에서 어떤 실을 쓰는지, 믿을 만한 제품인지 어떻게 확인하나요?"
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": true,
+              "answers": [
+                {
+                  "en": "",
+                  "ko": "병원에 사용하는 실과 그 실을 선택한 이유를 물어보는 것이 좋은 방법이라고 생각합니다."
+                },
+                {
+                  "en": "",
+                  "ko": "어느 병원에서든 문의나 상담 시에 물어보셔도 좋은 질문입니다."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "If you have a thread lift worry I didn't answer, leave it in the comments.",
+          "ko": "제가 다루지 않은 실리프팅 고민이 있다면 댓글로 남겨 주세요.",
+          "speak": true
+        },
+        {
+          "en": "Thanks for watching, and I'll see you in the next one.",
+          "ko": "시청해 주셔서 감사하고, 다음 영상에서 뵐게요.",
+          "speak": true
+        }
+      ],
+      "notesKo": "레딧 게시글은 요약해서 소개하고, 아이디·스크린샷은 노출하지 않습니다."
+    }
+  ]
+}

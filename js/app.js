@@ -1,0 +1,376 @@
+/*
+ * app.js — 화면을 그리고 단추를 처리한다. 네 화면(연습 / 검수·수정 / 프롬프터 / 관리)이
+ * 모두 같은 대본 데이터 하나(st.data)를 보므로, 한 곳에서 고치면 전부 같이 바뀐다.
+ */
+(function (root) {
+  'use strict';
+  var H = root.Haru, S = H.store, $ = function (id) { return document.getElementById(id); };
+  var st = null;                       // 지금 연 달: { month, data, base, … }
+  var old = null;                      // 이전 버전을 보는 중이면 { sha, date, data }
+  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null };
+
+  /* ---------- 공통 도구 ---------- */
+  // 대본에 어떤 글자가 들어와도 태그로 해석되지 않게 모든 값을 거쳐 보낸다.
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function data() { return old ? old.data : st.data; }
+  function video(id) { return data().videos.find(function (v) { return v.id === id; }); }
+  function items(v) { return v.sections.reduce(function (a, s) { return a.concat(s.items); }, []); }
+  function needsAnswers(v) { return v.hasDialogue && !v.freeAnswer; }
+  function monthLabel(m) { var p = /^(\d{4})-(\d\d)$/.exec(m); return p ? p[1] + '년 ' + (+p[2]) + '월' : '샘플 (형식 확인용)'; }
+  function plain(o) { return S.copy(o); }
+
+  var toastTimer;
+  H.toast = function (t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').classList.remove('on'); }, 4500); };
+  function ask(text, yes) {
+    return new Promise(function (ok) {
+      var d = $('dialog');
+      $('dialogText').textContent = text; $('dialogYes').textContent = yes || '확인';
+      d.returnValue = '';
+      d.onclose = function () { ok(d.returnValue === 'yes'); };
+      $('dialogYes').onclick = function () { d.close('yes'); };
+      $('dialogNo').onclick = function () { d.close(''); };
+      d.showModal();
+    });
+  }
+  function copyText(t) { return navigator.clipboard.writeText(t).then(function () { H.toast('복사했습니다.'); }, function () { H.toast('복사하지 못했습니다. 내려받기를 써 주세요.'); }); }
+
+  /* ---------- 대본 상태 ---------- */
+  // 효과를 보장하는 표현은 의료광고에서 문제가 되므로 눈에 띄게만 알려 준다(막지는 않음).
+  var RISKY = /guarantee|permanent|100\s*%|risk[- ]free|completely safe|no side effects?|보장|영구|부작용(이|은)? 없|완벽/i;
+  function answerIssues(v, it) {
+    var out = [], a = it.answers;
+    if (!needsAnswers(v)) return out;
+    if (!a.length || a.every(function (l) { return !l.en && !l.ko; })) return ['답변이 없습니다'];
+    if (v.answerLang === 'ko' ? a.some(function (l) { return !l.ko; }) : a.some(function (l) { return !l.en; })) out.push('비어 있는 문장이 있습니다');
+    if (v.answerLang === 'en' && a.some(function (l) { return l.en && !l.ko; })) out.push('번역이 빠진 문장이 있습니다');
+    if (a.length > 3) out.push('3문장을 넘습니다');
+    if (a.some(function (l) { return RISKY.test(l.en + ' ' + l.ko); })) out.push('효과를 보장하는 듯한 표현이 있습니다');
+    return out;
+  }
+  function blockers(v) { return items(v).filter(function (it) { var x = answerIssues(v, it); return x[0] === '답변이 없습니다' || x[0] === '비어 있는 문장이 있습니다'; }).map(function (it) { return 'Q' + it.qNo; }); }
+
+  // 승인한 뒤에 내용을 고치면 다시 초안으로 돌린다. 승인한 대본과 촬영 대본이 달라지지 않게 하기 위해서다.
+  function touch(v, keepStatus) {
+    if (!keepStatus && v.status === 'approved') { v.status = 'draft'; H.toast('내용이 바뀌어 승인이 풀렸습니다. 확인 후 다시 승인해 주세요.'); renderChips(); var b = $('statusBadge'); if (b) b.outerHTML = badge(v); }
+    if (!S.saveDraft(st)) H.toast('이 기기에 임시 저장하지 못했습니다. 바로 저장해 주세요.');
+    renderSave();
+  }
+
+  /* ---------- 공통 조각 ---------- */
+  function badge(v) { return '<span id="statusBadge" class="status ' + (v.status === 'approved' ? 'ok' : '') + '">' + (v.status === 'approved' ? '승인' : '초안') + '</span>'; }
+  function secHead(v, extra) {
+    return '<div class="sec-head"><span class="id">' + esc(v.id) + '</span><div class="ttl">' + esc(v.titleKo) + '<span class="type">' + esc(v.typeLabel) + '</span></div>' + badge(v).replace('id="statusBadge" ', ui.view === 'review' ? 'id="statusBadge" ' : '') + (extra || '') + '</div>';
+  }
+  function direction(v, isOpen) {
+    return '<div class="block"><details class="dir"' + (isOpen ? ' open' : '') + '><summary>촬영방향</summary>' + v.directionsKo.map(function (d) { return '<p>' + esc(d) + '</p>'; }).join('') + '</details></div>';
+  }
+  function sayLine(l) {
+    if (l.kind === 'action') return '<p class="note-en">' + esc(l.en) + (l.ko ? '<span class="kr">' + esc(l.ko) + '</span>' : '') + '</p>';
+    return '<div class="line">' + (l.kind === 'caption' ? '<span class="cap">화면 자막</span>' : '') + '<button type="button" class="say" data-tts="' + esc(l.en) + '">' + esc(l.en) + '</button>' + (l.ko ? '<span class="kr">' + esc(l.ko) + '</span>' : '') + '</div>';
+  }
+  function block(name, html) { return html ? '<div class="block"><div class="lbl">' + name + '</div>' + html + '</div>' : ''; }
+
+  /* ---------- 연습 화면 ---------- */
+  function practiceItem(v, it) {
+    var id = v.id + '-q' + it.qNo, b = it.badge, h = '';
+    h += '<div class="qgroup" id="' + id + '"><p class="q">' + (needsAnswers(v) ? '<span class="qn">Q' + it.qNo + '</span> ' : it.qNo + '. ') + esc(it.question.en) + (it.question.ko ? '<span class="kr">' + esc(it.question.ko) + '</span>' : '') + '</p>';
+    // 순위 등급은 말하는 대사라 눌러 들을 수 있고, O/X·방향은 동작이라 표시만 한다.
+    if (b && b.en) h += v.type === 'tier_list' ? sayLine(b) : '<p class="pickmark">' + esc(b.en) + (b.ko && b.ko !== b.en ? ' <span>' + esc(b.ko) + '</span>' : '') + '</p>';
+    if (v.freeAnswer) h += '<p class="empty">현장에서 자유롭게 답합니다.</p>';
+    else if (needsAnswers(v)) {
+      if (!it.answers.length) h += '<p class="empty">아직 답변이 없습니다.</p>';
+      else if (v.answerLang === 'ko') h += '<div class="ans-head"><span>답변 (한국어)</span></div>' + it.answers.map(function (a) { return '<p class="ko-ans">' + esc(a.ko) + '</p>'; }).join('');
+      else h += '<div class="ans-head"><span>답변</span><button type="button" class="play-all" data-scope="' + id + '">이어서 듣기 ▶</button></div>' + it.answers.map(sayLine).join('');
+    }
+    return h + '</div>';
+  }
+  function practiceVideo(v) {
+    var qs = v.sections.map(function (s) {
+      return (v.sections.length > 1 ? '<h3 class="sect">' + esc(s.sectionTitle) + (s.sectionTitleKo ? '<span class="kr">' + esc(s.sectionTitleKo) + '</span>' : '') + '</h3>' : '') + s.items.map(practiceItem.bind(null, v)).join('');
+    }).join('');
+    return '<section class="content" id="' + esc(v.id) + '">' + secHead(v, v.hasDialogue ? '<button type="button" class="play-all" data-scope="' + esc(v.id) + '">전체 ▶</button>' : '') + '<div class="sec-body">' +
+      direction(v, !v.hasDialogue) + block('훅', v.hook.map(sayLine).join('')) + block('소개', v.intro.map(sayLine).join('')) +
+      block(v.hasDialogue ? '질문' : '화면 자막', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) +
+      block('마무리', v.closing.map(sayLine).join('')) + block('참고', v.notesKo ? '<p class="note-ko">' + esc(v.notesKo) + '</p>' : '') + '</div></section>';
+  }
+
+  /* ---------- 검수·수정 화면 ---------- */
+  function koField(path, l, label) {
+    return '<div class="edit-pair"><p class="en-fixed">' + esc(l.en) + '</p><textarea rows="1" data-path="' + path + '" placeholder="한국어 번역" aria-label="' + esc(label) + ' 번역">' + esc(l.ko) + '</textarea></div>';
+  }
+  function reviewItem(v, it, path) {
+    var h = '<div class="qgroup" id="' + v.id + '-q' + it.qNo + '">' + '<p class="q"><span class="qn">Q' + it.qNo + '</span> ' + esc(it.question.en) + '</p><textarea rows="1" data-path="' + path + '.question.ko" placeholder="질문 번역" aria-label="질문 번역">' + esc(it.question.ko) + '</textarea>';
+    if (v.badgeOptions) {
+      h += '<div class="opts" role="group" aria-label="선택">' + v.badgeOptions.map(function (o, i) {
+        var on = it.badge && it.badge.en === o.en;
+        return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="badge" data-path="' + path + '" data-i="' + i + '" aria-pressed="' + !!on + '">' + esc(o.en) + (o.ko !== o.en ? '<small>' + esc(o.ko) + '</small>' : '') + '</button>';
+      }).join('') + '</div>';
+    }
+    if (!needsAnswers(v)) return h + '</div>';
+    if (it.candidates.length) {
+      h += '<div class="cands">' + it.candidates.map(function (c) {
+        var on = it.selectedCandidateId === c.id, rec = it.recommended && it.recommended.id === c.id;
+        return '<div class="cand' + (on ? ' on' : '') + '"><div class="cand-head"><strong>' + esc(c.id) + '안 ' + esc(c.label) + '</strong>' + (rec ? '<span class="rec">추천</span>' : '') +
+          '<button type="button" data-act="choose" data-path="' + path + '" data-c="' + esc(c.id) + '"' + (on && !it.isCustomEdited ? ' disabled' : '') + '>' + (on ? (it.isCustomEdited ? '원래 안으로' : '선택됨') : '이 안 선택') + '</button></div>' +
+          c.lines.map(function (l) { return '<button type="button" class="cand-line say" data-tts="' + esc(l.en) + '">' + esc(l.en) + '</button><span class="kr">' + esc(l.ko) + '</span>'; }).join('') +
+          (rec && it.recommended.reasonKo ? '<p class="reason">' + esc(it.recommended.reasonKo) + '</p>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="ans-head"><span>촬영에 쓸 답변' + (it.isCustomEdited ? ' · 직접 수정함' : '') + '</span></div>';
+    h += it.answers.map(function (a, i) {
+      var p = path + '.answers.' + i;
+      return '<div class="ans-edit"><div class="fields">' + (v.answerLang === 'ko' ? '' : '<textarea rows="1" class="en" data-path="' + p + '.en" placeholder="영어 문장" aria-label="영어 문장">' + esc(a.en) + '</textarea>') +
+        '<textarea rows="1" data-path="' + p + '.ko" placeholder="한국어 문장" aria-label="한국어 문장">' + esc(a.ko) + '</textarea></div><div class="side">' +
+        (v.answerLang === 'ko' ? '' : '<button type="button" data-act="hear" data-path="' + p + '" aria-label="듣기">▶</button>') + '<button type="button" data-act="del" data-path="' + path + '" data-i="' + i + '" aria-label="문장 삭제">✕</button></div></div>';
+    }).join('');
+    h += '<button type="button" class="ghost" data-act="add" data-path="' + path + '">+ 문장 추가</button><p class="issues" data-issues="' + path + '">' + esc(answerIssues(v, it).join(' · ')) + '</p>';
+    return h + '</div>';
+  }
+  function reviewVideo(v) {
+    if (old) return '<p class="empty">이전 버전은 보기만 할 수 있습니다. 되돌리면 수정할 수 있습니다.</p>';
+    var i = st.data.videos.indexOf(v), root = 'videos.' + i;
+    function group(name, key) { return block(name, v[key].filter(function (l) { return l.kind !== 'action'; }).map(function (l) { return koField(root + '.' + key + '.' + v[key].indexOf(l), l, name); }).join('')); }
+    var qs = v.sections.map(function (s, si) {
+      return (v.sections.length > 1 ? '<h3 class="sect">' + esc(s.sectionTitle) + '</h3><textarea rows="1" data-path="' + root + '.sections.' + si + '.sectionTitleKo" placeholder="섹션 번역" aria-label="섹션 번역">' + esc(s.sectionTitleKo) + '</textarea>' : '') +
+        s.items.map(function (it, k) { return reviewItem(v, it, root + '.sections.' + si + '.items.' + k); }).join('');
+    }).join('');
+    return '<section class="content">' + secHead(v) + '<div class="sec-body">' + direction(v) +
+      (needsAnswers(v) ? block('답변 언어', '<div class="opts"><button type="button" class="opt' + (v.answerLang === 'en' ? ' on' : '') + '" data-act="lang" data-l="en">영어로 답변</button><button type="button" class="opt' + (v.answerLang === 'ko' ? ' on' : '') + '" data-act="lang" data-l="ko">한국어로만 답변</button></div>') : '') +
+      group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : '화면 자막', qs + (v.contentNote || []).map(function (n) { return '<p class="note-en">' + esc(n) + '</p>'; }).join('')) + group('마무리', 'closing') +
+      block('참고', '<textarea rows="1" data-path="' + root + '.notesKo" placeholder="참고 사항" aria-label="참고">' + esc(v.notesKo) + '</textarea>') +
+      '<div class="block approve">' + (v.status === 'approved' ? '<button type="button" data-act="unapprove">승인 취소</button>' : '<button type="button" class="primary" data-act="approve">이 대본 승인</button>') + '</div></div></section>';
+  }
+
+  /* ---------- 프롬프터 화면 ---------- */
+  function prompterView() {
+    var share = H.prompter.canShare(), on = data().videos.filter(function (v) { return ui.picked[v.id] && H.prompter.needed(v); });
+    var rows = data().videos.map(function (v) {
+      if (!H.prompter.needed(v)) return '<div class="prow off"><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '<small>말하는 대사가 없어 파일이 필요 없습니다.</small></span></div>';
+      return '<div class="prow"><label><input type="checkbox" data-pick="' + esc(v.id) + '"' + (ui.picked[v.id] ? ' checked' : '') + '><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '</span></label>' + badge(v).replace('id="statusBadge" ', '') +
+        '<div class="row"><button type="button" class="primary" data-act="txt" data-ids="' + esc(v.id) + '">내려받기</button>' + (share ? '<button type="button" data-act="share" data-ids="' + esc(v.id) + '">공유</button>' : '') +
+        '<button type="button" data-act="copytxt" data-ids="' + esc(v.id) + '">복사</button><button type="button" data-act="preview" data-ids="' + esc(v.id) + '">' + (ui.preview === v.id ? '닫기' : '미리보기') + '</button></div>' +
+        (ui.preview === v.id ? '<pre>' + esc(H.prompter.text([v])) + '</pre>' : '') + '</div>';
+    }).join('');
+    var ids = on.map(function (v) { return v.id; }).join(',');
+    return '<div class="card"><h2>프롬프터용 .txt</h2><p class="hint">Desview 앱에서 불러온 뒤 글자 크기를 한 줄에 6~8단어가 보이게 맞춰 주세요. 승인 전 대본은 파일 이름에 "초안"이 붙습니다.</p>' + rows +
+      '<div class="merge"><strong>' + (on.length ? on.length + '편 선택' : '여러 편을 한 파일로 합치려면 왼쪽에서 선택하세요.') + '</strong>' + (on.length ? '<div class="row"><button type="button" class="primary" data-act="txt" data-ids="' + esc(ids) + '">합본 내려받기</button>' + (share ? '<button type="button" data-act="share" data-ids="' + esc(ids) + '">합본 공유</button>' : '') + '</div>' : '') + '</div></div>';
+  }
+
+  /* ---------- 관리 화면 ---------- */
+  function manageView() {
+    var talk = st.data.videos.filter(function (v) { return v.sections.length || v.hook.length; });
+    var h = '<div class="card"><h2>1. 엑셀 가져오기</h2><p class="hint">신메디컬에서 받은 .xlsx를 고르면 월 탭을 찾아 초안을 만듭니다.</p><input type="file" id="xlsx" accept=".xlsx" aria-label="엑셀 파일">';
+    if (ui.sheets) h += '<div class="row wrap">' + ui.sheets.map(function (s, i) { return '<button type="button" data-act="sheet" data-i="' + i + '">' + esc(monthLabel(H.importer.monthOf(s))) + ' 가져오기</button>'; }).join('') + '</div>';
+    if (ui.log) h += '<ul class="log">' + ui.log.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    h += '</div><div class="card"><h2>2. AI로 번역과 답변 3안 받기</h2><p class="hint">영상을 고르고 프롬프트를 복사해 ChatGPT, 제미나이, Claude 중 편한 곳에 붙여 넣으세요. 받은 답변 전체를 아래 칸에 붙여 넣으면 대본에 들어갑니다. 롱폼은 길어서 한 편씩 받는 편이 안전합니다.</p>' +
+      (talk.length ? '<div class="picklist">' + talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '> ' + esc(v.id) + ' ' + esc(v.titleKo) + '</label>'; }).join('') + '</div><div class="row"><button type="button" class="primary" data-act="prompt">프롬프트 복사</button></div>' +
+      '<textarea id="aiText" rows="5" placeholder="AI가 준 답변을 여기에 붙여 넣기" aria-label="AI 답변"></textarea><div class="row"><button type="button" data-act="applyai">대본에 넣기</button></div>' : '<p class="empty">이 달에는 번역하거나 답변할 영상이 없습니다.</p>');
+    if (ui.aiLog) h += '<ul class="log">' + ui.aiLog.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    h += '</div><div class="card"><h2>3. 이전 버전</h2><p class="hint">저장할 때마다 남은 기록입니다. 예전 대본을 열어 보고 그대로 연습하거나 되돌릴 수 있습니다.</p>';
+    if (!ui.history) h += '<button type="button" data-act="history">기록 불러오기</button>';
+    else if (!ui.history.length) h += '<p class="empty">아직 저장 기록이 없습니다.</p>';
+    else h += '<ul class="hist">' + ui.history.map(function (c, i) { return '<li><span>' + esc(new Date(c.date).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })) + '<small>' + esc(c.message) + '</small></span><button type="button" data-act="version" data-i="' + i + '">' + (i ? '열기' : '최신') + '</button></li>'; }).join('') + '</ul>';
+    var url = 'https://github.com/settings/personal-access-tokens/new';
+    h += '</div><div class="card"><h2>4. 저장 연결</h2>' + (S.token() ? '<p>이 기기는 저장할 수 있게 연결되어 있습니다.</p><div class="row"><button type="button" data-act="forget">연결 해제</button></div>' :
+      '<p class="hint">대본을 고쳐 저장할 기기에서만 한 번 하면 됩니다. 보기, 듣기, 내려받기는 연결 없이 됩니다.</p><ol class="steps"><li><a href="' + url + '" target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다.</li><li>Repository access에서 Only select repositories를 고르고 <b>' + esc(S.repo.split('/')[1]) + '</b>만 선택합니다.</li><li>Permissions에서 Contents만 <b>Read and write</b>로 바꿉니다. 다른 권한은 주지 않습니다.</li><li>만들어진 토큰을 아래에 붙여 넣습니다.</li></ol>' +
+      '<input type="password" id="token" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub 토큰"><div class="row"><button type="button" class="primary" data-act="token">연결</button></div><p class="hint">토큰은 이 브라우저에만 저장됩니다. 메신저나 대본 안에 붙여 넣지 말고, 여럿이 쓰는 PC에서는 연결하지 마세요. 기기를 잃어버리면 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 목록</a>에서 바로 삭제하면 됩니다.</p>') + '</div>';
+    h += '<div class="card"><h2>5. 갤럭시에서 남성 음성으로 바꾸기</h2><p class="hint">안드로이드 Chrome은 목소리를 직접 고를 수 없고 휴대폰 설정을 따릅니다. 메뉴 이름은 기종과 버전에 따라 조금 다를 수 있습니다.</p><ol class="steps"><li>휴대폰 설정에서 "TTS" 또는 "글자 읽어주기"를 검색합니다.</li><li>기본 엔진을 Google 음성 인식 및 합성으로 고릅니다.</li><li>엔진 옆 톱니바퀴에서 음성 데이터 설치 → English (United States)를 고릅니다.</li><li>Voice 1, 2, 3…을 들어 보고 남성 목소리를 선택합니다.</li><li>브라우저를 완전히 닫았다가 다시 엽니다.</li></ol></div>';
+    h += '<div class="card"><h2>6. 파일로 보관</h2><div class="row"><button type="button" data-act="json">이 달 JSON 내려받기</button></div></div>';
+    return h;
+  }
+
+  /* ---------- 그리기 ---------- */
+  function renderChips() {
+    var show = ui.view === 'practice' || ui.view === 'review';
+    $('chips').hidden = !show;
+    if (!show) return;
+    $('chips').innerHTML = data().videos.map(function (v) {
+      return '<button type="button" data-vid="' + esc(v.id) + '" class="' + (v.id === ui.vid ? 'on' : '') + (v.status === 'approved' ? ' ok' : '') + '" title="' + esc(v.titleKo) + '">' + esc(v.id) + (v.status === 'approved' ? ' ✓' : '') + '</button>';
+    }).join('');
+  }
+  function renderSave() {
+    var ch = st ? S.changed(st) : [];
+    $('savebar').hidden = !ch.length || !!old;
+    $('saveText').textContent = ch.join(', ') + ' 저장 안 됨';
+    document.body.classList.toggle('has-save', !$('savebar').hidden);
+  }
+  function renderNotice() {
+    $('notice').innerHTML = old ? '<div class="old"><strong>' + esc(new Date(old.date).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })) + ' 버전을 보는 중</strong><div class="row"><button type="button" data-act="restore1">' + esc(ui.vid) + '만 되돌리기</button><button type="button" data-act="restoreall">전체 되돌리기</button><button type="button" data-act="closeold">최신으로</button></div></div>' : '';
+  }
+  // 내용 길이에 맞춰 입력칸 높이를 늘린다. 휴대폰에서 칸 안쪽 스크롤은 쓰기 어렵다.
+  function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+
+  function render(keepScroll) {
+    var y = root.scrollY;
+    H.tts.stop();
+    if (!video(ui.vid)) ui.vid = data().videos.length ? data().videos[0].id : null;
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === ui.view); });
+    $('audio').hidden = ui.view !== 'practice';
+    renderChips(); renderSave(); renderNotice();
+    var v = video(ui.vid), m = $('main');
+    if (ui.view === 'manage') m.innerHTML = manageView();
+    else if (!v) m.innerHTML = '<p class="empty">이 달에는 아직 영상이 없습니다. 관리 탭에서 엑셀을 가져와 주세요.</p>';
+    else if (ui.view === 'practice') m.innerHTML = practiceVideo(v);
+    else if (ui.view === 'review') m.innerHTML = reviewVideo(v);
+    else m.innerHTML = prompterView();
+    m.querySelectorAll('textarea[data-path]').forEach(grow);
+    // 지금 보는 영상 주소를 남겨, 링크를 보내면 상대도 같은 화면이 열린다.
+    history.replaceState(null, '', '#' + [st.month, ui.view, ui.vid].filter(Boolean).join('/'));
+    root.scrollTo(0, keepScroll ? y : 0);
+  }
+
+  function fillMonths(list) {
+    // 저장 전인 새 달도 목록에 보여야 창을 닫았다 열었을 때 이어서 할 수 있다.
+    S.draftMonths().concat(st ? [st.month] : []).forEach(function (m) { if (list.indexOf(m) < 0) list.unshift(m); });
+    $('month').innerHTML = list.map(function (m) { return '<option value="' + esc(m) + '">' + esc(monthLabel(m)) + '</option>'; }).join('');
+  }
+  function openMonth(m, vid) {
+    return S.open(m).then(function (s) {
+      st = s; old = null; ui.vid = vid || null; ui.picked = {}; ui.ai = {}; ui.history = null; ui.preview = null; ui.aiLog = null;
+      $('month').value = m;
+      render();
+      if (S.changed(st).length) H.toast('저장하지 않은 수정을 이어서 불러왔습니다.');
+    });
+  }
+
+  /* ---------- 동작 ---------- */
+  function at(path) { return path.split('.').reduce(function (o, k) { return o[k]; }, st.data); }
+  function pickVideos(ids) { return ids.split(',').map(video); }
+  function fail(e) { H.toast(e.message || String(e)); }
+
+  var actions = {
+    badge: function (b) { var it = at(b.dataset.path), v = video(ui.vid), o = v.badgeOptions[+b.dataset.i]; it.badge = it.badge && it.badge.en === o.en ? null : plain(o); touch(v); render(true); },
+    choose: function (b) {
+      var it = at(b.dataset.path), v = video(ui.vid), c = it.candidates.find(function (x) { return x.id === b.dataset.c; });
+      (it.isCustomEdited && it.answers.length ? ask('직접 고친 답변이 ' + c.id + '안으로 바뀝니다. 계속할까요?', '바꾸기') : Promise.resolve(true)).then(function (ok) {
+        if (!ok) return;
+        it.answers = plain(c.lines); it.selectedCandidateId = c.id; it.isCustomEdited = false;
+        touch(v); render(true);
+      });
+    },
+    add: function (b) { var it = at(b.dataset.path); it.answers.push({ en: '', ko: '' }); it.isCustomEdited = true; touch(video(ui.vid)); render(true); },
+    del: function (b) { var it = at(b.dataset.path); it.answers.splice(+b.dataset.i, 1); it.isCustomEdited = true; touch(video(ui.vid)); render(true); },
+    hear: function (b) { b.setAttribute('data-tts', at(b.dataset.path).en); if (b.classList.contains('playing')) H.tts.stop(); else H.tts.play([b]); },
+    lang: function (b) { var v = video(ui.vid); if (v.answerLang === b.dataset.l) return; v.answerLang = b.dataset.l; touch(v); render(true); },
+    approve: function () {
+      var v = video(ui.vid), bad = needsAnswers(v) ? blockers(v) : [];
+      if (bad.length) { H.toast('답변이 비어 있어 승인할 수 없습니다: ' + bad.join(', ')); return; }
+      v.status = 'approved'; touch(v, true); render(true); H.toast(v.id + ' 승인했습니다. 저장을 눌러야 다른 기기에도 보입니다.');
+    },
+    unapprove: function () { var v = video(ui.vid); v.status = 'draft'; touch(v, true); render(true); },
+    txt: function (b) { var vs = pickVideos(b.dataset.ids); H.prompter.download(H.prompter.fileName(st.month, vs), H.prompter.text(vs)); },
+    share: function (b) { var vs = pickVideos(b.dataset.ids); H.prompter.share(H.prompter.fileName(st.month, vs), H.prompter.text(vs)).catch(function (e) { if (e.name !== 'AbortError') H.toast('공유하지 못했습니다. 내려받기를 써 주세요.'); }); },
+    copytxt: function (b) { copyText(H.prompter.text(pickVideos(b.dataset.ids))); },
+    preview: function (b) { ui.preview = ui.preview === b.dataset.ids ? null : b.dataset.ids; render(true); },
+    json: function () { H.prompter.download(st.month + '.json', JSON.stringify(st.data, null, 2) + '\n', 'application/json'); },
+    sheet: function (b) {
+      var r; try { r = H.importer.parseSheet(ui.sheets[+b.dataset.i]); } catch (e) { fail(e); return; }
+      var exists = Array.prototype.some.call($('month').options, function (o) { return o.value === r.data.month; });
+      // 이미 답변을 채운 달을 엑셀로 덮어쓰면 작업이 사라지므로 새 달만 만든다.
+      if (exists) { H.toast(monthLabel(r.data.month) + '은 이미 있습니다. 작업한 답변을 지키기 위해 덮어쓰지 않습니다.'); return; }
+      st = { month: r.data.month, data: r.data, base: {}, isNew: true }; old = null; ui.vid = null; ui.ai = {}; ui.picked = {}; ui.history = null; ui.aiLog = null;
+      ui.log = [monthLabel(st.month) + ' ' + r.data.videos.length + '편을 가져왔습니다. 아래 저장을 누르면 월 목록에 추가됩니다.'].concat(r.log);
+      S.saveDraft(st); fillMonths(Array.prototype.map.call($('month').options, function (o) { return o.value; })); $('month').value = st.month; render(true);
+    },
+    prompt: function () {
+      var vs = st.data.videos.filter(function (v) { return ui.ai && ui.ai[v.id]; });
+      if (!vs.length) { H.toast('먼저 영상을 골라 주세요.'); return; }
+      copyText(H.importer.prompt(vs));
+    },
+    applyai: function () {
+      var r, next = plain(st.data);
+      try { r = H.importer.applyAi(next, H.importer.parseAi($('aiText').value)); } catch (e) { fail(e); return; }
+      st.data = next;
+      ui.aiLog = ['영상 ' + r.videos + '편, 질문 ' + r.items + '개를 넣었습니다. 검수·수정 탭에서 확인해 주세요.'].concat(r.warnings);
+      S.saveDraft(st); render(true);
+    },
+    history: function (b) { b.disabled = true; S.history(st.month).then(function (l) { ui.history = l; render(true); }).catch(function (e) { b.disabled = false; fail(e); }); },
+    version: function (b) {
+      var c = ui.history[+b.dataset.i];
+      S.version(st.month, c.sha).then(function (d) { old = { sha: c.sha, date: c.date, data: d }; ui.view = 'practice'; render(); }).catch(fail);
+    },
+    closeold: function () { old = null; render(); },
+    // 되돌리기도 '수정'으로 다룬다. 저장해야 확정되고, 지금 버전은 기록에 그대로 남는다.
+    restore1: function () { restore([video(ui.vid)]); },
+    restoreall: function () { restore(old.data.videos); },
+    token: function () {
+      var t = $('token').value.trim();
+      if (!t) return;
+      // 예전 방식(ghp_) 토큰은 계정의 모든 저장소를 열 수 있어 받지 않는다. 한 저장소만 되는 토큰이면 새어도 피해가 작다.
+      if (!/^github_pat_\w+$/.test(t)) { H.toast('github_pat_로 시작하는 토큰만 쓸 수 있습니다. 위 순서대로 새로 만들어 주세요.'); return; }
+      S.setToken(t);
+      S.check().then(function () { H.toast('연결했습니다. 쓰기 권한은 첫 저장 때 확인됩니다.'); render(true); }).catch(function (e) { S.setToken(''); fail(e); });
+    },
+    forget: function () { S.setToken(''); render(true); H.toast('이 기기에서 토큰을 지웠습니다.'); }
+  };
+  function restore(videos) {
+    ask('지금 대본을 이 버전으로 바꿉니다. 저장하기 전에는 확정되지 않고, 현재 버전은 기록에 남습니다.', '되돌리기').then(function (ok) {
+      if (!ok) return;
+      videos.forEach(function (v) { var i = st.data.videos.findIndex(function (x) { return x.id === v.id; }); if (i >= 0) st.data.videos[i] = plain(v); else st.data.videos.push(plain(v)); });
+      old = null; S.saveDraft(st); render(); H.toast('되돌렸습니다. 확인한 뒤 저장해 주세요.');
+    });
+  }
+
+  function save() {
+    if (!S.token()) { ui.view = 'manage'; render(); H.toast('저장하려면 먼저 "저장 연결"을 해 주세요. 수정한 내용은 이 기기에 남아 있습니다.'); return; }
+    var btn = $('saveBtn'), working = st; btn.disabled = true; btn.textContent = '저장 중…';
+    S.save(working, function (ids) { return ask(ids.join(', ') + '을 다른 기기에서도 고쳤습니다. 내 내용으로 바꿀까요? 상대가 저장한 내용은 이전 버전에 남습니다.', '내 내용으로'); })
+      .then(function (ok) { if (ok) { ui.history = null; if (st === working) render(true); H.toast('저장했습니다.'); } })
+      .catch(fail).finally(function () { btn.disabled = false; btn.textContent = '저장'; renderSave(); });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.view) { ui.view = b.dataset.view; render(); return; }
+    if (b.dataset.vid) { ui.vid = b.dataset.vid; render(); return; }
+    if (b.dataset.act) { actions[b.dataset.act](b); return; }
+    if (b.classList.contains('say')) { if (b.classList.contains('playing')) H.tts.stop(); else H.tts.play([b]); return; }
+    if (b.classList.contains('play-all')) {
+      if (b.classList.contains('playing')) H.tts.stop();
+      else H.tts.play(Array.prototype.slice.call($(b.dataset.scope).querySelectorAll('button.say')), b);
+    }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, path = t.dataset.path;
+    if (!path || !st) return;
+    var parts = path.split('.'), key = parts.pop(), parent = at(parts.join('.')), i = path.indexOf('.answers.');
+    parent[key] = t.value.replace(/\s*\n\s*/g, ' ');   // 한 칸은 한 문장이라 줄바꿈은 빈칸으로 바꾼다.
+    if (i >= 0) {
+      var ip = path.slice(0, i), it = at(ip), back = !it.isCustomEdited && document.querySelector('[data-act="choose"][data-path="' + ip + '"][data-c="' + it.selectedCandidateId + '"]');
+      it.isCustomEdited = true;
+      // 화면을 다시 그리면 입력하던 커서가 사라지므로, 원래 안으로 돌아가는 단추만 살린다.
+      if (back) { back.disabled = false; back.textContent = '원래 안으로'; }
+      document.querySelector('[data-issues="' + ip + '"]').textContent = answerIssues(video(ui.vid), it).join(' · ');
+    }
+    grow(t); touch(video(ui.vid));
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.pick) { ui.picked[t.dataset.pick] = t.checked; render(true); }
+    else if (t.dataset.ai) { ui.ai[t.dataset.ai] = t.checked; }
+    else if (t.id === 'month') openMonth(t.value).catch(function (err) { fail(err); $('month').value = st.month; });
+    else if (t.id === 'xlsx' && t.files[0]) {
+      H.importer.readFile(t.files[0]).then(function (s) { ui.sheets = s.reverse(); ui.log = s.length ? null : ['월 탭을 찾지 못했습니다.']; render(true); }).catch(fail);
+    }
+  });
+  $('saveBtn').addEventListener('click', save);
+  $('stopBtn').addEventListener('click', H.tts.stop);
+  $('discardBtn').addEventListener('click', function () {
+    ask('저장하지 않은 수정을 모두 버립니다. 되돌릴 수 없습니다.', '버리기').then(function (ok) {
+      if (!ok) return;
+      var isNew = st.isNew; S.dropDraft(st.month);
+      if (isNew) location.replace(location.pathname); else openMonth(st.month, ui.vid).catch(fail);
+    });
+  });
+
+  /* ---------- 시작 ---------- */
+  H.tts.bindControls();
+  S.read('data/months.json').then(function (r) {
+    fillMonths(r.data.slice());
+    var h = location.hash.slice(1).split('/'), known = Array.prototype.some.call($('month').options, function (o) { return o.value === h[0]; });
+    if (['practice', 'review', 'prompter', 'manage'].indexOf(h[1]) >= 0) ui.view = h[1];
+    return openMonth(known ? h[0] : $('month').value, h[2]);
+  }).catch(function (e) { $('main').innerHTML = '<p class="empty">' + esc(e.message) + '</p>'; });
+})(window);

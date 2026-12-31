@@ -1,0 +1,1297 @@
+{
+  "month": "2027-02",
+  "title": "2027년 2월 신메디컬 촬영 대본",
+  "updatedAt": "2026-12-31",
+  "videos": [
+    {
+      "id": "SF01",
+      "format": "short",
+      "type": "this_or_that",
+      "typeLabel": "This or That (토킹 + 가리키기)",
+      "titleKo": "입술 필러 vs 비수술 입술 리프팅",
+      "hasDialogue": true,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "1. 정 원장님께서 카메라를 바라보고 서 주세요. 화면 왼쪽에는 LIP FILLER(입술 필러), 오른쪽에는 LIP LIFT(입술 리프팅)라고 표시합니다.",
+        "2. 직원분께서 카메라 밖에서 각 상황을 읽어주세요. 동일한 문구를 화면에도 자막으로 표시합니다.",
+        "3. 시청자들이 선택할 수 있도록 정 원장님께서 약 2초간 기다리신 후, 본인이 선택한 방향을 가리켜 주세요.",
+        "4. 선택한 이유를 최대 3문장으로 설명한 뒤 다음 질문으로 넘어갑니다.",
+        "5. 영상이 끝나면 카메라를 향해 손을 흔들며 미소 지어 주세요."
+      ],
+      "hook": [
+        {
+          "en": "Lip filler or a non-surgical lip lift?",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Pick your answer before I do.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "Rounds (read aloud + on-screen text)",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "\"My upper lip looks thin, but the space under my nose is a normal length.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "\"The space between my nose and upper lip looks long, and it makes me look older.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "\"I want my upper teeth to show a little when I smile.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "\"One side of my upper lip is fuller than the other.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "\"I'm thinking about a surgical lip lift, but I want to see what it would look like first.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "\"The corners of my mouth droop and I look tired.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "\"I only have a 3-day trip to Seoul and want something subtle.\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "Dr. Jeong waves and smiles to the camera.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": "",
+      "badgeOptions": [
+        {
+          "en": "LIP FILLER",
+          "ko": "입술 필러"
+        },
+        {
+          "en": "LIP LIFT",
+          "ko": "입술 리프팅"
+        }
+      ]
+    },
+    {
+      "id": "SF02",
+      "format": "short",
+      "type": "this_or_that",
+      "typeLabel": "This or That (워킹, 무언)",
+      "titleKo": "한국인의 뷰티 습관: 따라 할 만한 습관일까요, 피해야 할 습관일까요?",
+      "hasDialogue": false,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "1. 바닥에 테이프를 붙이거나 표지판을 세워 두 방향을 표시해 주세요. 왼쪽은 WORTH COPYING(따라 할 만한 습관), 오른쪽은 SKIP IT(피해야 할 습관)으로 표시합니다.",
+        "2. 정 원장님께서 카메라를 바라보며 중앙에 서서 시작합니다.",
+        "3. 각 문장을 화면에 자막으로 표시합니다. 정 원장님께서는 말씀하지 않으셔도 됩니다.",
+        "4. 약 2초간 기다린 후 해당하는 방향으로 걸어가 잠시 멈춰 주세요. 이후 다시 중앙으로 돌아옵니다.",
+        "5. 영상이 끝나면 카메라를 향해 손을 흔들며 인사해 주세요."
+      ],
+      "hook": [
+        {
+          "en": "Left = worth copying.",
+          "ko": "",
+          "speak": false,
+          "kind": "caption"
+        },
+        {
+          "en": "Right = skip it.",
+          "ko": "",
+          "speak": false,
+          "kind": "caption"
+        },
+        {
+          "en": "Which Korean beauty habits would a Seoul doctor follow?",
+          "ko": "",
+          "speak": false,
+          "kind": "caption"
+        },
+        {
+          "en": "Guess before he moves.",
+          "ko": "",
+          "speak": false,
+          "kind": "caption"
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "On-screen text rounds",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "Sunscreen every day, even in winter",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "Double cleansing every night",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "A 10-step skincare routine",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "A sheet mask every day",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "Small treatments every few months instead of one big change",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "Visiting a skin clinic as casually as a hair salon",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "Botox to slim a square jaw",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "Dr. Jeong waves goodbye to the camera.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": "",
+      "badgeOptions": [
+        {
+          "en": "WORTH COPYING",
+          "ko": "따라 할 만한 습관"
+        },
+        {
+          "en": "SKIP IT",
+          "ko": "피해야 할 습관"
+        }
+      ]
+    },
+    {
+      "id": "SF03",
+      "format": "short",
+      "type": "ox_quiz",
+      "typeLabel": "O/X 퀴즈",
+      "titleKo": "O/X: 보톡스로 이것을 개선할 수 있을까요?",
+      "hasDialogue": true,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "1. 정 원장님께서 O 카드와 X 카드를 각각 들고 시작합니다.",
+        "2. 직원분께서 카메라 밖에서 각 고민을 읽어주세요. 동일한 문구를 화면에도 자막으로 표시합니다.",
+        "3. 정 원장님께서 시청자들이 답을 예상할 수 있도록 약 2초간 기다린 후 O 또는 X 카드를 들어 보여주세요.",
+        "4. 최대 3문장으로 답변을 설명한 뒤 다음 질문으로 넘어갑니다.",
+        "5. 영상이 끝나면 카메라를 향해 손을 흔들며 미소 지어 주세요."
+      ],
+      "hook": [
+        {
+          "en": "Can Botox fix this?",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Say O or X in your head before I answer.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "Rounds (read aloud + on-screen text)",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "\"A square jaw from strong chewing muscles\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "\"Deep lines between the eyebrows\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "\"Sagging jowls\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "\"Bulky shoulders that make the neck look short\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "\"Sweaty palms\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "\"Large pores and oily skin\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "\"Hollow under-eyes\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 8,
+              "question": {
+                "en": "\"Muscular calves\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 9,
+              "question": {
+                "en": "\"Neck lines\"",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "Dr. Jeong waves and smiles to the camera.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": "촬영 전 O/X 카드 준비 필요",
+      "badgeOptions": [
+        {
+          "en": "O",
+          "ko": "O"
+        },
+        {
+          "en": "X",
+          "ko": "X"
+        }
+      ]
+    },
+    {
+      "id": "SF04",
+      "format": "short",
+      "type": "rapid",
+      "typeLabel": "빠른 질문 (Rapid Questions)",
+      "titleKo": "빠른 질문: 주름 개선 그 이상의 보톡스 효과",
+      "hasDialogue": true,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "1. 정 원장님께서 카메라를 바라보고 서 주세요.",
+        "2. 먼저 후킹 멘트를 말씀해 주세요. 이후 직원분께서 카메라 밖에서 질문을 빠르게 이어갑니다.",
+        "3. 각 질문에 1~2문장으로 답변해 주시고, 질문 사이에 별도의 휴식 시간은 두지 않습니다.",
+        "4. 마지막에는 카메라를 향해 손을 흔들며 인사해 주세요."
+      ],
+      "hook": [
+        {
+          "en": "Botox isn't just for wrinkles.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Rapid questions, let's go.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "Rapid questions (Dr. Jeong answers each in 1–2 sentences)",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "Can Botox slim my jaw?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "Will my face look saggy after jaw Botox?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "What does Botox in the temple muscle do?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "Can Botox slim my calves?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "Can I do my jaw and shoulders on the same day?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "How often do I need to come back?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "Dr. Jeong waves bye to the camera.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": ""
+    },
+    {
+      "id": "SF05",
+      "format": "short",
+      "type": "trend",
+      "typeLabel": "유머 / 트렌드 (대사 없음)",
+      "titleKo": "시술 결과 보여주기 — 트렌드",
+      "hasDialogue": false,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "※ 원하는 영상 방향을 정확히 이해할 수 있도록 반드시 예시 영상을 확인해 주세요.",
+        "※ 트렌드 영상에는 별도의 사운드가 포함되지 않으므로, 대사나 촬영 중 녹음되는 소리는 신경 쓰지 않으셔도 됩니다.",
+        "※ 토킹 영상이 아니므로 원장님이나 카메라 앞에 출연하는 분이 아무 말도 하지 않아도 됩니다.",
+        "1. 카메라 앞 화면 하단에 전후 사진을 보여줄 컴퓨터 또는 아이패드를 배치해 주세요. 원장님께서는 카메라에 등을 돌린 상태로 약 3초간 시작합니다.",
+        "2. 3초 후 원장님께서 뒤돌아 화면을 넘기거나 클릭해 주세요. 시술 후 결과 사진이 나타나면 카메라를 바라보고 미소 지으며 엄지손가락을 양쪽으로 들어 보이거나 손을 흔들어 주세요."
+      ],
+      "hook": [],
+      "intro": [],
+      "sections": [],
+      "closing": [
+        {
+          "en": "Ends with two thumbs up / a wave to the camera.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": "사용할 전후 사진 선정 및 환자 사진 사용 동의 확인 필요",
+      "contentNote": [
+        "No dialogue — trend audio added in the edit."
+      ]
+    },
+    {
+      "id": "SF06",
+      "format": "short",
+      "type": "trend",
+      "typeLabel": "유머 / 트렌드 (대사 없음)",
+      "titleKo": "제가 대신 해드릴게요 (I'll do it for you) — 트렌드",
+      "hasDialogue": false,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "※ 원하는 영상 방향을 정확히 이해할 수 있도록 반드시 예시 영상을 확인해 주세요.",
+        "※ 트렌드 영상에는 별도의 사운드가 포함되지 않으므로, 대사나 촬영 중 녹음되는 소리는 신경 쓰지 않으셔도 됩니다.",
+        "※ 토킹 영상이 아니므로 원장님이나 카메라 앞에 출연하는 분이 아무 말도 하지 않아도 됩니다.",
+        "1. 이 영상에서는 카메라가 환자의 시점이 됩니다. 즉, 환자의 1인칭 시점으로 촬영해 주세요.",
+        "2. 첫 번째: 환자를 위해 문을 잡아주는 장면. 동작을 천천히 진행해 약 5초 정도 촬영해 주세요.",
+        "3. 두 번째: 환자에게 자리에 앉으라고 안내하는 장면 (약 5초)",
+        "4. 세 번째: 카메라(환자)와 상담하는 것처럼 연출하는 장면 (약 5초)",
+        "5. 네 번째: 카메라 앞에서 실 패키지를 여는 장면 (약 5초)"
+      ],
+      "hook": [],
+      "intro": [],
+      "sections": [],
+      "closing": [
+        {
+          "en": "No spoken ending — video ends on the trend's beat.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": "",
+      "contentNote": [
+        "No dialogue — trend audio added in the edit."
+      ]
+    },
+    {
+      "id": "SF07",
+      "format": "short",
+      "type": "trend",
+      "typeLabel": "유머 / 트렌드 (대사 없음)",
+      "titleKo": "주름에게는 나쁜 소식: 발렌타인 편 — 트렌드",
+      "hasDialogue": false,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "※ 원하는 영상 방향을 정확히 이해할 수 있도록 반드시 예시 영상을 확인해 주세요.",
+        "※ 트렌드 영상에는 별도의 사운드가 포함되지 않으므로, 대사나 촬영 중 녹음되는 소리는 신경 쓰지 않으셔도 됩니다.",
+        "※ 토킹 영상이 아니므로 원장님이나 카메라 앞에 출연하는 분이 아무 말도 하지 않아도 됩니다.",
+        "1. 정 원장님께서 복도를 따라 시술실로 걸어가는 장면을 촬영해 주세요.",
+        "2. 마스크와 장갑을 착용하며 준비하는 장면을 촬영해 주세요.",
+        "3. 각 장면은 약 10초씩 촬영해 주세요."
+      ],
+      "hook": [],
+      "intro": [],
+      "sections": [],
+      "closing": [
+        {
+          "en": "No spoken ending — video ends on the trend's beat.",
+          "ko": "",
+          "speak": false,
+          "kind": "action"
+        }
+      ],
+      "notesKo": "화면 자막 문구는 예시 영상에 맞춰 편집 시 추가",
+      "contentNote": [
+        "No dialogue — trend audio added in the edit."
+      ]
+    },
+    {
+      "id": "LF01",
+      "format": "long",
+      "type": "longform",
+      "typeLabel": "토킹 영상 (10~15분)",
+      "titleKo": "비수술 시술로 얼굴 비대칭을 개선할 수 있을까요?",
+      "hasDialogue": true,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "1. 정 원장님께서 편안한 장소에 앉아 대본을 읽지 않고 자연스럽게 말씀해 주세요.",
+        "2. 먼저 후킹 멘트를 말씀해 주세요. 이후 직원분께서 카메라 밖에서 질문을 해주세요.",
+        "3. 특정 부위를 설명할 때는 원장님 본인의 얼굴이나 인쇄된 얼굴 도표를 가리켜 주세요. 환자 사진은 사용하지 않습니다.",
+        "4. 편집 시 설명 장면에 삽입할 수 있도록 얼굴 도표를 보여주는 장면도 몇 컷 촬영해 주세요.",
+        "5. 마지막 멘트를 말씀해 주세요."
+      ],
+      "hook": [
+        {
+          "en": "Hello, I'm Dr. Jeong from Haru Clinic.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Almost every face is a little uneven.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Today I'll explain which kinds of asymmetry can be improved without surgery, and which can't.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "Section 1: Understanding asymmetry",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "Tell us why no face is perfectly symmetrical.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "Explain the difference between asymmetry caused by bone, by muscle, by volume and by sagging skin.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "Why do some people only notice their asymmetry in selfies or photos?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 4,
+              "question": {
+                "en": "Walk us through how you check for asymmetry during a consultation. What do you look at first?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 2: Area by area",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 5,
+              "question": {
+                "en": "Tell us about uneven eyebrows. What causes them, and how can Botox or threads help?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "Explain an uneven upper lip or a crooked smile. How do filler, threads and Botox each play a part?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "Walk us through an uneven jawline. How do you tell if it's a muscle that jaw Botox can relax, or the bone itself?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 8,
+              "question": {
+                "en": "What about one cheek that looks flatter or sags more than the other? How do you combine threads and filler there?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 9,
+              "question": {
+                "en": "Explain a nose that leans to one side. What can a nose thread lift or filler change, and what can't it?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 3: Limits",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 10,
+              "question": {
+                "en": "Which types of asymmetry can't be fixed without surgery?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 11,
+              "question": {
+                "en": "Tell us why you don't always aim for 100% symmetry.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 12,
+              "question": {
+                "en": "Can a treatment ever make a face more uneven? How do you prevent that?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 4: Planning a trip to Seoul",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 13,
+              "question": {
+                "en": "Walk us through a typical plan for someone flying in with an asymmetry concern. What happens at the first visit?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 14,
+              "question": {
+                "en": "How long does it take for the result to settle?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 15,
+              "question": {
+                "en": "What happens if one side still looks different after the patient has flown home?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "If one side of your face bothers you, leave me a comment.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Thanks for watching, and I'll see you in the next one.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "notesKo": "촬영 전 인쇄된 얼굴 도표 준비 필요"
+    },
+    {
+      "id": "LF02",
+      "format": "long",
+      "type": "longform",
+      "typeLabel": "토킹 영상 (10~15분)",
+      "titleKo": "주름 개선 그 이상의 보톡스: 턱, 어깨, 땀, 스킨 보톡스",
+      "hasDialogue": true,
+      "answerLang": "en",
+      "status": "draft",
+      "directionsKo": [
+        "1. 정 원장님께서 편안한 장소에 앉아 대본을 읽지 않고 자연스럽게 말씀해 주세요.",
+        "2. 먼저 후킹 멘트를 말씀해 주세요. 이후 직원분께서 카메라 밖에서 질문을 해주세요.",
+        "3. 특정 부위를 설명할 때는 원장님 본인의 턱, 관자 부위 또는 어깨를 가리켜 주세요. 직원이나 모델을 활용하는 경우에는 반드시 서면 동의를 받아야 합니다.",
+        "4. 마지막 멘트를 말씀해 주세요."
+      ],
+      "hook": [
+        {
+          "en": "Hello, I'm Dr. Jeong from Haru Clinic.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Most people think Botox is only for wrinkles.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Today I'll walk you through all the other ways we use it.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "intro": [],
+      "sections": [
+        {
+          "sectionTitle": "Section 1: How Botox works",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 1,
+              "question": {
+                "en": "Explain in simple words what Botox does to a muscle, and what it does to a sweat or salivary gland.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 2,
+              "question": {
+                "en": "Tell us how Botox for wrinkles is different from Botox that changes the shape of the face or body.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 3,
+              "question": {
+                "en": "Which Botox do you use at Haru, and why?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 2: Shaping the face",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 4,
+              "question": {
+                "en": "Walk us through jaw Botox. Which muscle do you treat, and how do you decide the dose?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 5,
+              "question": {
+                "en": "How long until the jaw looks slimmer, and how long does the result last?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 6,
+              "question": {
+                "en": "Some people worry jaw Botox will make their cheeks sag or look hollow. Explain why that happens and how you avoid it.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 7,
+              "question": {
+                "en": "Tell us about Botox in the temple muscle. Who is it for?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 8,
+              "question": {
+                "en": "Explain Botox in the salivary glands. What problem does it solve?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 3: The body",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 9,
+              "question": {
+                "en": "Walk us through shoulder Botox. What changes in the neck and shoulder line?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 10,
+              "question": {
+                "en": "Explain calf Botox. Who is a good candidate, and who isn't?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 11,
+              "question": {
+                "en": "Tell us about Botox for sweating in the underarms and hands. How long do they stay dry?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 4: Skin Botox",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 12,
+              "question": {
+                "en": "Explain what skin Botox is and how it's injected differently from regular Botox.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 13,
+              "question": {
+                "en": "What changes can people expect in their pores, oil and skin texture?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 14,
+              "question": {
+                "en": "Who gets the most out of skin Botox?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        },
+        {
+          "sectionTitle": "Section 5: Planning your visit",
+          "sectionTitleKo": "",
+          "items": [
+            {
+              "qNo": 15,
+              "question": {
+                "en": "How many areas can be treated in one visit?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 16,
+              "question": {
+                "en": "Tell us what someone flying in should know: when results start to show and when to come back.",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 17,
+              "question": {
+                "en": "Can the body get used to Botox so it stops working? How do you lower that risk?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            },
+            {
+              "qNo": 18,
+              "question": {
+                "en": "What's the biggest mistake people make when they try Botox for something other than wrinkles?",
+                "ko": ""
+              },
+              "badge": null,
+              "candidates": [],
+              "recommended": null,
+              "selectedCandidateId": null,
+              "isCustomEdited": false,
+              "answers": []
+            }
+          ]
+        }
+      ],
+      "closing": [
+        {
+          "en": "If you're curious which Botox fits your concern, leave me a comment.",
+          "ko": "",
+          "speak": true
+        },
+        {
+          "en": "Thanks for watching, and I'll see you in the next one.",
+          "ko": "",
+          "speak": true
+        }
+      ],
+      "notesKo": "숏폼 #3 또는 #4가 게시된 이후에 업로드해 주세요 (숏폼이 티저 역할)."
+    }
+  ]
+}
