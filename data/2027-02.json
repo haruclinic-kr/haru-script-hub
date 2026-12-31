@@ -600,7 +600,17 @@
           "en": "LIP LIFT",
           "ko": "입술 리프팅"
         }
-      ]
+      ],
+      "titleEn": "Lip Filler vs. Non-Surgical Lip Lift",
+      "typeEn": "This or That (Talking + Pointing)",
+      "directionsEn": [
+        "1. Dr. Jeong, please stand facing the camera. We'll show LIP FILLER on the left side of the screen and LIP LIFT on the right.",
+        "2. A staff member reads each situation from off camera. The same line also appears on screen as text.",
+        "3. Wait about 2 seconds so viewers can choose, then point to the side you pick.",
+        "4. Explain why in up to 3 sentences, then move on to the next one.",
+        "5. At the end, please wave and smile at the camera."
+      ],
+      "notesEn": ""
     },
     {
       "id": "SF02",
@@ -786,7 +796,19 @@
         }
       ],
       "summaryKo": "한국인의 뷰티 습관을 화면 자막으로 하나씩 보여 주면, 원장님이 말없이 \"따라 할 만한 습관\"과 \"피해야 할 습관\" 중 한쪽으로 걸어가 답하는 영상입니다. 자막마다 2초쯤 기다렸다가 움직여, 보는 사람이 먼저 맞혀 보게 합니다.",
-      "prepKo": "바닥 테이프 또는 표지판, 방향 표시 2개(WORTH COPYING, SKIP IT)"
+      "prepKo": "바닥 테이프 또는 표지판, 방향 표시 2개(WORTH COPYING, SKIP IT)",
+      "titleEn": "Korean Beauty Habits: Worth Copying or Worth Skipping?",
+      "typeEn": "This or That (Walking, Silent)",
+      "directionsEn": [
+        "1. Put tape on the floor or set up signs to mark two sides. The left is WORTH COPYING and the right is SKIP IT.",
+        "2. Dr. Jeong starts in the middle, facing the camera.",
+        "3. Each line appears on screen as text. Dr. Jeong doesn't need to speak.",
+        "4. Wait about 2 seconds, walk to the side you choose and pause there. Then come back to the middle.",
+        "5. At the end, please wave goodbye to the camera."
+      ],
+      "notesEn": "",
+      "summaryEn": "Korean beauty habits appear on screen one at a time as text. Without speaking, Dr. Jeong answers by walking to one side, worth copying or worth skipping. Wait about 2 seconds before moving each time, so viewers can guess first.",
+      "prepEn": "Floor tape or signs, two direction signs (WORTH COPYING, SKIP IT)"
     },
     {
       "id": "SF03",
@@ -1523,7 +1545,17 @@
           "en": "X",
           "ko": "X"
         }
-      ]
+      ],
+      "titleEn": "O/X: Can Botox Fix This?",
+      "typeEn": "O/X Quiz",
+      "directionsEn": [
+        "1. Dr. Jeong starts with an O card and an X card, one in each hand.",
+        "2. A staff member reads each concern from off camera. The same line also appears on screen as text.",
+        "3. Wait about 2 seconds so viewers can guess, then hold up the O or X card.",
+        "4. Explain your answer in up to 3 sentences, then move on to the next one.",
+        "5. At the end, please wave and smile at the camera."
+      ],
+      "notesEn": "Prepare the O and X cards before filming."
     },
     {
       "id": "SF04",
@@ -1946,7 +1978,16 @@
         }
       ],
       "notesKo": "",
-      "referenceUrl": ""
+      "referenceUrl": "",
+      "titleEn": "Rapid Questions: Botox Beyond Wrinkles",
+      "typeEn": "Rapid Questions",
+      "directionsEn": [
+        "1. Dr. Jeong, please stand facing the camera.",
+        "2. Say the hook first. Then a staff member asks the questions quickly from off camera.",
+        "3. Answer each question in 1–2 sentences, with no break between questions.",
+        "4. At the end, please wave goodbye to the camera."
+      ],
+      "notesEn": ""
     },
     {
       "id": "SF05",
@@ -1984,7 +2025,19 @@
       "prepKo": "전후 사진을 띄울 컴퓨터 또는 아이패드, 사용할 전후 사진, 환자 사진 사용 동의",
       "contentNoteKo": [
         "대사 없음. 트렌드 음원은 편집할 때 넣습니다."
-      ]
+      ],
+      "titleEn": "Showing the Results — Trend",
+      "typeEn": "Humor / Trend (No Dialogue)",
+      "directionsEn": [
+        "※ Please watch the example video first, so you know exactly what we are going for.",
+        "※ Trend videos have no separate sound, so don't worry about talking or any noise recorded while filming.",
+        "※ This isn't a talking video, so neither Dr. Jeong nor anyone on camera needs to say anything.",
+        "1. Place a computer or iPad at the bottom of the frame, in front of the camera, to show the before and after photos. Dr. Jeong starts with their back to the camera for about 3 seconds.",
+        "2. After 3 seconds, turn around and swipe or click the screen. When the after photo appears, look at the camera, smile, and give two thumbs up or wave."
+      ],
+      "notesEn": "Choose the before and after photos, and confirm the patient's consent to use them.",
+      "summaryEn": "This is a results reveal video. Dr. Jeong starts with their back to the camera, turns around and swipes the screen to show the after photo, then smiles at the camera with two thumbs up or a wave.",
+      "prepEn": "A computer or iPad to show the photos, the before and after photos, patient consent to use the photos"
     },
     {
       "id": "SF06",
@@ -2025,7 +2078,22 @@
       "prepKo": "실 패키지, 문과 상담 자리가 있는 촬영 공간",
       "contentNoteKo": [
         "대사 없음. 트렌드 음원은 편집할 때 넣습니다."
-      ]
+      ],
+      "titleEn": "I'll Do It for You — Trend",
+      "typeEn": "Humor / Trend (No Dialogue)",
+      "directionsEn": [
+        "※ Please watch the example video first, so you know exactly what we are going for.",
+        "※ Trend videos have no separate sound, so don't worry about talking or any noise recorded while filming.",
+        "※ This isn't a talking video, so neither Dr. Jeong nor anyone on camera needs to say anything.",
+        "1. In this video, the camera is the patient's point of view. Please film it in first person, as if the patient is watching.",
+        "2. First: hold the door open for the patient. Move slowly and film for about 5 seconds.",
+        "3. Second: invite the patient to take a seat (about 5 seconds).",
+        "4. Third: act as if you're having a consultation with the camera, the patient (about 5 seconds).",
+        "5. Fourth: open a thread package in front of the camera (about 5 seconds)."
+      ],
+      "summaryEn": "The camera becomes the patient's eyes and shows Dr. Jeong taking care of them in first person. Film four scenes of about 5 seconds each: holding the door, offering a seat, the consultation, and opening a thread package.",
+      "prepEn": "A thread package, a space with a door and a consultation seat",
+      "notesEn": ""
     },
     {
       "id": "SF07",
@@ -2064,7 +2132,20 @@
       "prepKo": "마스크, 장갑, 복도와 시술실",
       "contentNoteKo": [
         "대사 없음. 트렌드 음원은 편집할 때 넣습니다."
-      ]
+      ],
+      "titleEn": "Bad News for Wrinkles: Valentine's Edition — Trend",
+      "typeEn": "Humor / Trend (No Dialogue)",
+      "directionsEn": [
+        "※ Please watch the example video first, so you know exactly what we are going for.",
+        "※ Trend videos have no separate sound, so don't worry about talking or any noise recorded while filming.",
+        "※ This isn't a talking video, so neither Dr. Jeong nor anyone on camera needs to say anything.",
+        "1. Film Dr. Jeong walking down the hallway to the treatment room.",
+        "2. Film Dr. Jeong getting ready, putting on a mask and gloves.",
+        "3. Please film each scene for about 10 seconds."
+      ],
+      "notesEn": "On-screen text will be added in the edit to match the example video.",
+      "summaryEn": "This is the Valentine's edition of \"Bad News for Wrinkles.\" It shows Dr. Jeong walking down the hallway to the treatment room and putting on a mask and gloves. Each scene is about 10 seconds, and the on-screen text is added in the edit.",
+      "prepEn": "A mask, gloves, the hallway and the treatment room"
     },
     {
       "id": "LF01",
@@ -3347,7 +3428,17 @@
         }
       ],
       "notesKo": "촬영 전 인쇄된 얼굴 도표 준비 필요",
-      "referenceUrl": ""
+      "referenceUrl": "",
+      "titleEn": "Can Facial Asymmetry Be Improved Without Surgery?",
+      "typeEn": "Talking Video (10–15 min)",
+      "directionsEn": [
+        "1. Dr. Jeong, please sit somewhere comfortable and speak naturally, without reading the script.",
+        "2. Say the hook first. Then a staff member asks the questions from off camera.",
+        "3. When you explain a specific area, point to your own face or to a printed face chart. We don't use patient photos.",
+        "4. Please also film a few shots of the face chart, so we can use them during the explanations in the edit.",
+        "5. Say the closing line."
+      ],
+      "notesEn": "Prepare the printed face chart before filming."
     },
     {
       "id": "LF02",
@@ -4835,7 +4926,16 @@
         }
       ],
       "notesKo": "숏폼 #3 또는 #4가 게시된 이후에 업로드해 주세요 (숏폼이 티저 역할).",
-      "referenceUrl": ""
+      "referenceUrl": "",
+      "titleEn": "Botox Beyond Wrinkles: Jaw, Shoulders, Sweat and Skin Botox",
+      "typeEn": "Talking Video (10–15 min)",
+      "directionsEn": [
+        "1. Dr. Jeong, please sit somewhere comfortable and speak naturally, without reading the script.",
+        "2. Say the hook first. Then a staff member asks the questions from off camera.",
+        "3. When you explain a specific area, point to your own jaw, temples or shoulders. If a staff member or model takes part, written consent is required.",
+        "4. Say the closing line."
+      ],
+      "notesEn": "Upload this after Short #3 or #4 has been posted (the short works as a teaser)."
     }
   ]
 }

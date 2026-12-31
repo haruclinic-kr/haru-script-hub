@@ -57,12 +57,15 @@
   }
 
   /* ---------- 공통 조각 ---------- */
+  function name(v) { return v.titleKo || v.titleEn; }
+  // 한국어 아래에 영어를 붙인다. 한쪽만 있으면 있는 것만 보여 준다.
+  function two(ko, en) { return esc(ko || en) + (ko && en && ko !== en ? '<span class="kr en">' + esc(en) + '</span>' : ''); }
   function badge(v) { return '<span id="statusBadge" class="status ' + (v.status === 'approved' ? 'ok' : '') + '">' + (v.status === 'approved' ? '승인' : '초안') + '</span>'; }
   function secHead(v, extra) {
-    return '<div class="sec-head"><span class="id">' + esc(v.id) + '</span><div class="ttl">' + esc(v.titleKo) + '<span class="type">' + esc(v.typeLabel) + '</span></div>' + badge(v).replace('id="statusBadge" ', ui.view === 'review' ? 'id="statusBadge" ' : '') + (extra || '') + '</div>';
+    return '<div class="sec-head"><span class="id">' + esc(v.id) + '</span><div class="ttl">' + esc(name(v)) + (v.titleKo && v.titleEn ? '<span class="en-title">' + esc(v.titleEn) + '</span>' : '') + '<span class="type">' + esc(v.typeLabel) + (v.typeEn && v.typeEn !== v.typeLabel ? ' · ' + esc(v.typeEn) : '') + '</span></div>' + badge(v).replace('id="statusBadge" ', ui.view === 'review' ? 'id="statusBadge" ' : '') + (extra || '') + '</div>';
   }
   function direction(v, isOpen) {
-    return '<div class="block"><details class="dir"' + (isOpen ? ' open' : '') + '><summary>촬영방향</summary>' + v.directionsKo.map(function (d) { return '<p>' + esc(d) + '</p>'; }).join('') + '</details></div>';
+    return '<div class="block"><details class="dir"' + (isOpen ? ' open' : '') + '><summary>촬영방향</summary>' + v.directionsKo.map(function (d, i) { return '<p>' + two(d, (v.directionsEn || [])[i]) + '</p>'; }).join('') + '</details></div>';
   }
   // 예시 영상은 다른 회사 사이트라 화면 안에 넣지 않고 새 창(휴대폰에서는 해당 앱)으로 연다.
   function noteLines(v) {
@@ -76,13 +79,17 @@
    * 시트의 촬영방향에서 번호 줄은 촬영 순서로, ※ 줄은 알아둘 점으로 나눈다.
    */
   function shootGuide(v) {
-    var notes = v.directionsKo.filter(function (d) { return /^※/.test(d); }), steps = v.directionsKo.filter(function (d) { return !/^※/.test(d); });
+    var all = v.directionsKo.map(function (d, i) { return { ko: d, en: (v.directionsEn || [])[i] || '' }; });
+    function mark(d) { return /^※/.test(d.ko || d.en); }
+    function bare(s) { return s.replace(/^(※|\d+[.)])\s*/, ''); }
+    var notes = all.filter(mark), steps = all.filter(function (d) { return !mark(d); });
     return block('예시 영상', refLink(v) || '<p class="empty">신메디컬 시트에 예시 영상 링크가 없습니다. 아래 촬영 순서를 따라 주세요.</p>') +
-      block('어떤 영상인가요', v.summaryKo ? '<p class="guide">' + esc(v.summaryKo) + '</p>' : '') + block('준비물', v.prepKo ? '<p class="guide">' + esc(v.prepKo) + '</p>' : '') +
-      block('촬영 순서', '<ol class="shots">' + steps.map(function (d) { return '<li>' + esc(d.replace(/^\d+[.)]\s*/, '')) + '</li>'; }).join('') + '</ol>') +
-      block('알아둘 점', notes.map(function (d) { return '<p class="note-ko">' + esc(d.replace(/^※\s*/, '')) + '</p>'; }).join(''));
+      block('어떤 영상인가요', v.summaryKo || v.summaryEn ? '<p class="guide">' + two(v.summaryKo, v.summaryEn) + '</p>' : '') + block('준비물', v.prepKo || v.prepEn ? '<p class="guide">' + two(v.prepKo, v.prepEn) + '</p>' : '') +
+      block('촬영 순서', '<ol class="shots">' + steps.map(function (d) { return '<li>' + two(bare(d.ko), bare(d.en)) + '</li>'; }).join('') + '</ol>') +
+      block('알아둘 점', notes.map(function (d) { return '<p class="note-ko">' + two(bare(d.ko), bare(d.en)) + '</p>'; }).join(''));
   }
   function sayLine(l) {
+    if (!l.en) return '<p class="ko-ans">' + esc(l.ko) + '</p>';
     if (l.kind === 'action') return '<p class="note-en">' + esc(l.en) + (l.ko ? '<span class="kr">' + esc(l.ko) + '</span>' : '') + '</p>';
     return '<div class="line">' + (l.kind === 'caption' ? '<span class="cap">화면 자막</span>' : '') + '<button type="button" class="say" data-tts="' + esc(l.en) + '">' + esc(l.en) + '</button>' + (l.ko ? '<span class="kr">' + esc(l.ko) + '</span>' : '') + '</div>';
   }
@@ -91,13 +98,13 @@
   /* ---------- 연습 화면 ---------- */
   function practiceItem(v, it) {
     var id = v.id + '-q' + it.qNo, b = it.badge, h = '';
-    h += '<div class="qgroup" id="' + id + '"><p class="q">' + (needsAnswers(v) ? '<span class="qn">Q' + it.qNo + '</span> ' : it.qNo + '. ') + esc(it.question.en) + (it.question.ko ? '<span class="kr">' + esc(it.question.ko) + '</span>' : '') + '</p>';
+    h += '<div class="qgroup" id="' + id + '"><p class="q">' + (needsAnswers(v) ? '<span class="qn">Q' + it.qNo + '</span> ' : it.qNo + '. ') + esc(it.question.en || it.question.ko) + (it.question.en && it.question.ko ? '<span class="kr">' + esc(it.question.ko) + '</span>' : '') + '</p>';
     // 순위 등급은 말하는 대사라 눌러 들을 수 있고, O/X·방향은 동작이라 표시만 한다.
     if (b && b.en) h += v.type === 'tier_list' ? sayLine(b) : '<p class="pickmark">' + esc(b.en) + (b.ko && b.ko !== b.en ? ' <span>' + esc(b.ko) + '</span>' : '') + '</p>';
     if (v.freeAnswer) h += '<p class="empty">현장에서 자유롭게 답합니다.</p>';
     else if (needsAnswers(v)) {
       if (!it.answers.length) h += '<p class="empty">아직 답변이 없습니다.</p>';
-      else if (v.answerLang === 'ko') h += '<div class="ans-head"><span>답변 (한국어)</span></div>' + it.answers.map(function (a) { return '<p class="ko-ans">' + esc(a.ko) + '</p>'; }).join('');
+      else if (v.answerLang === 'ko') h += '<div class="ans-head"><span>답변 (한국어)</span></div>' + it.answers.map(function (a) { return '<p class="ko-ans">' + two(a.ko, a.en) + '</p>'; }).join('');
       else h += '<div class="ans-head"><span>답변</span><button type="button" class="play-all" data-scope="' + id + '">이어서 듣기 ▶</button></div>' + it.answers.map(sayLine).join('');
     }
     return h + '</div>';
@@ -109,15 +116,17 @@
     return '<section class="content" id="' + esc(v.id) + '">' + secHead(v, v.hasDialogue ? '<button type="button" class="play-all" data-scope="' + esc(v.id) + '">전체 ▶</button>' : '') + '<div class="sec-body">' +
       (v.hasDialogue ? (refLink(v) ? block('예시 영상', refLink(v)) : '') + direction(v) : shootGuide(v)) + block('훅', v.hook.map(sayLine).join('')) + block('소개', v.intro.map(sayLine).join('')) +
       block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + noteLines(v)) +
-      block('마무리', v.closing.map(sayLine).join('')) + block('참고', v.notesKo ? '<p class="note-ko">' + esc(v.notesKo) + '</p>' : '') + '</div></section>';
+      block('마무리', v.closing.map(sayLine).join('')) + block('참고', v.notesKo || v.notesEn ? '<p class="note-ko">' + two(v.notesKo, v.notesEn) + '</p>' : '') + '</div></section>';
   }
 
   /* ---------- 검수·수정 화면 ---------- */
   function koField(path, l, label) {
+    if (l.src === 'ko') return '<div class="edit-pair"><p class="en-fixed">' + esc(l.ko) + '</p><textarea rows="1" data-path="' + path + '" placeholder="영어 번역" aria-label="' + esc(label) + ' 영어">' + esc(l.en) + '</textarea></div>';
     return '<div class="edit-pair"><p class="en-fixed">' + esc(l.en) + '</p><textarea rows="1" data-path="' + path + '" placeholder="한국어 번역" aria-label="' + esc(label) + ' 번역">' + esc(l.ko) + '</textarea></div>';
   }
   function reviewItem(v, it, path) {
-    var h = '<div class="qgroup" id="' + v.id + '-q' + it.qNo + '">' + '<p class="q"><span class="qn">Q' + it.qNo + '</span> ' + esc(it.question.en) + '</p><textarea rows="1" data-path="' + path + '.question.ko" placeholder="질문 번역" aria-label="질문 번역">' + esc(it.question.ko) + '</textarea>';
+    var q0 = it.question.src === 'ko' ? 'ko' : 'en', q1 = q0 === 'ko' ? 'en' : 'ko';   // 원문은 고정, 번역만 고친다.
+    var h = '<div class="qgroup" id="' + v.id + '-q' + it.qNo + '">' + '<p class="q"><span class="qn">Q' + it.qNo + '</span> ' + esc(it.question[q0]) + '</p><textarea rows="1" data-path="' + path + '.question.' + q1 + '" placeholder="질문 번역" aria-label="질문 번역">' + esc(it.question[q1]) + '</textarea>';
     if (v.badgeOptions) {
       h += '<div class="opts" role="group" aria-label="선택">' + v.badgeOptions.map(function (o, i) {
         var on = it.badge && it.badge.en === o.en;
@@ -147,17 +156,21 @@
   function reviewVideo(v) {
     if (old) return '<p class="empty">이전 버전은 보기만 할 수 있습니다. 되돌리면 수정할 수 있습니다.</p>';
     var i = st.data.videos.indexOf(v), root = 'videos.' + i;
-    function group(name, key) { return block(name, v[key].map(function (l) { return koField(root + '.' + key + '.' + v[key].indexOf(l), l, name); }).join('')); }
+    function group(name, key) { return block(name, v[key].map(function (l) { return koField(root + '.' + key + '.' + v[key].indexOf(l) + (l.src === 'ko' ? '.en' : '.ko'), l, name); }).join('')); }
     var qs = v.sections.map(function (s, si) {
       return (v.sections.length > 1 ? '<h3 class="sect">' + esc(s.sectionTitle) + '</h3><textarea rows="1" data-path="' + root + '.sections.' + si + '.sectionTitleKo" placeholder="섹션 번역" aria-label="섹션 번역">' + esc(s.sectionTitleKo) + '</textarea>' : '') +
         s.items.map(function (it, k) { return reviewItem(v, it, root + '.sections.' + si + '.items.' + k); }).join('');
     }).join('');
-    return '<section class="content">' + secHead(v) + '<div class="sec-body">' + direction(v) +
+    // 신메디컬이 준 제목·촬영방향은 고정하고, 붙인 영어만 고칠 수 있게 한다.
+    function enField(ko, key, label) { return ko ? '<div class="edit-pair"><p class="en-fixed">' + esc(ko) + '</p><textarea rows="1" data-path="' + root + '.' + key + '" placeholder="영어 번역" aria-label="' + label + ' 영어">' + esc(key.split('.').reduce(function (o, k) { return o ? o[k] : ''; }, v)) + '</textarea></div>' : ''; }
+    var gap = H.importer.missing(v);
+    var extra = '<div class="block"><details class="dir"><summary>제목·촬영방향 영어 고치기</summary>' + enField(v.titleKo, 'titleEn', '제목') + enField(v.typeLabel, 'typeEn', '영상유형') + v.directionsKo.map(function (d, k) { return enField(d, 'directionsEn.' + k, '촬영방향'); }).join('') + '</details></div>';
+    return '<section class="content">' + secHead(v) + '<div class="sec-body">' + (gap.length ? '<p class="issues gap">한쪽 언어가 없는 칸 ' + gap.length + '개: ' + esc(gap.slice(0, 6).map(function (g) { return g.label; }).join(', ')) + (gap.length > 6 ? ' 외' : '') + '</p>' : '') + direction(v) + extra +
       (needsAnswers(v) ? block('답변 언어', '<div class="opts"><button type="button" class="opt' + (v.answerLang === 'en' ? ' on' : '') + '" data-act="lang" data-l="en">영어로 답변</button><button type="button" class="opt' + (v.answerLang === 'ko' ? ' on' : '') + '" data-act="lang" data-l="ko">한국어로만 답변</button></div>') : '') +
       group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + noteLines(v)) + group('마무리', 'closing') +
-      (v.hasDialogue ? '' : block('촬영 안내', '<textarea rows="1" data-path="' + root + '.summaryKo" placeholder="어떤 영상인가요" aria-label="어떤 영상인가요">' + esc(v.summaryKo) + '</textarea><textarea rows="1" data-path="' + root + '.prepKo" placeholder="준비물" aria-label="준비물">' + esc(v.prepKo) + '</textarea>')) +
+      (v.hasDialogue ? '' : block('촬영 안내', '<textarea rows="1" data-path="' + root + '.summaryKo" placeholder="어떤 영상인가요" aria-label="어떤 영상인가요">' + esc(v.summaryKo) + '</textarea><textarea rows="1" data-path="' + root + '.summaryEn" placeholder="어떤 영상인가요 (영어)" aria-label="어떤 영상인가요 영어">' + esc(v.summaryEn) + '</textarea><textarea rows="1" data-path="' + root + '.prepKo" placeholder="준비물" aria-label="준비물">' + esc(v.prepKo) + '</textarea><textarea rows="1" data-path="' + root + '.prepEn" placeholder="준비물 (영어)" aria-label="준비물 영어">' + esc(v.prepEn) + '</textarea>')) +
       block('예시 영상 링크', '<textarea rows="1" data-path="' + root + '.referenceUrl" placeholder="https://" aria-label="예시 영상 링크">' + esc(v.referenceUrl) + '</textarea>') +
-      block('참고', '<textarea rows="1" data-path="' + root + '.notesKo" placeholder="참고 사항" aria-label="참고">' + esc(v.notesKo) + '</textarea>') +
+      block('참고', '<textarea rows="1" data-path="' + root + '.notesKo" placeholder="참고 사항" aria-label="참고">' + esc(v.notesKo) + '</textarea><textarea rows="1" data-path="' + root + '.notesEn" placeholder="참고 사항 (영어)" aria-label="참고 영어">' + esc(v.notesEn) + '</textarea>') +
       '<div class="block approve">' + (v.status === 'approved' ? '<button type="button" data-act="unapprove">승인 취소</button>' : '<button type="button" class="primary" data-act="approve">이 대본 승인</button>') + '</div></div></section>';
   }
 
@@ -165,8 +178,8 @@
   function prompterView() {
     var share = H.prompter.canShare(), on = data().videos.filter(function (v) { return ui.picked[v.id] && H.prompter.needed(v); });
     var rows = data().videos.map(function (v) {
-      if (!H.prompter.needed(v)) return '<div class="prow off"><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '<small>말하는 대사가 없어 파일이 필요 없습니다.</small></span><div class="row"><button type="button" data-act="guide" data-id="' + esc(v.id) + '">촬영 안내</button>' + refLink(v, '예시 영상') + '</div></div>';
-      return '<div class="prow"><label><input type="checkbox" data-pick="' + esc(v.id) + '"' + (ui.picked[v.id] ? ' checked' : '') + '><span class="id">' + esc(v.id) + '</span><span class="ttl">' + esc(v.titleKo) + '</span></label>' + badge(v).replace('id="statusBadge" ', '') +
+      if (!H.prompter.needed(v)) return '<div class="prow off"><span class="id">' + esc(v.id) + '</span><span class="ttl">' + two(v.titleKo, v.titleEn) + '<small>말하는 대사가 없어 파일이 필요 없습니다.</small></span><div class="row"><button type="button" data-act="guide" data-id="' + esc(v.id) + '">촬영 안내</button>' + refLink(v, '예시 영상') + '</div></div>';
+      return '<div class="prow"><label><input type="checkbox" data-pick="' + esc(v.id) + '"' + (ui.picked[v.id] ? ' checked' : '') + '><span class="id">' + esc(v.id) + '</span><span class="ttl">' + two(v.titleKo, v.titleEn) + '</span></label>' + badge(v).replace('id="statusBadge" ', '') +
         '<div class="row"><button type="button" class="primary" data-act="txt" data-ids="' + esc(v.id) + '">내려받기</button>' + (share ? '<button type="button" data-act="share" data-ids="' + esc(v.id) + '">공유</button>' : '') +
         '<button type="button" data-act="copytxt" data-ids="' + esc(v.id) + '">복사</button><button type="button" data-act="preview" data-ids="' + esc(v.id) + '">' + (ui.preview === v.id ? '닫기' : '미리보기') + '</button></div>' +
         (ui.preview === v.id ? '<pre>' + esc(H.prompter.text([v])) + '</pre>' : '') + '</div>';
@@ -184,7 +197,7 @@
     if (ui.sheets) h += '<div class="row wrap">' + ui.sheets.map(function (s, i) { return '<button type="button" data-act="sheet" data-i="' + i + '">' + esc(monthLabel(H.importer.monthOf(s))) + ' 가져오기</button>'; }).join('') + '</div>';
     if (ui.log) h += '<ul class="log">' + ui.log.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
     h += '</div><div class="card"><h2>2. AI로 번역과 답변 3안 받기</h2><p class="hint">영상을 고르고 프롬프트를 복사해 ChatGPT, 제미나이, Claude 중 편한 곳에 붙여 넣으세요. 받은 답변 전체를 아래 칸에 붙여 넣으면 대본에 들어갑니다. 롱폼은 길어서 한 편씩 받는 편이 안전합니다.</p>' +
-      (talk.length ? '<div class="picklist">' + talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '> ' + esc(v.id) + ' ' + esc(v.titleKo) + '</label>'; }).join('') + '</div><div class="row"><button type="button" class="primary" data-act="prompt">프롬프트 복사</button></div>' +
+      (talk.length ? '<div class="picklist">' + talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '> ' + esc(v.id) + ' ' + esc(name(v)) + '</label>'; }).join('') + '</div><div class="row"><button type="button" class="primary" data-act="prompt">프롬프트 복사</button></div>' +
       '<textarea id="aiText" rows="5" placeholder="AI가 준 답변을 여기에 붙여 넣기" aria-label="AI 답변"></textarea><div class="row"><button type="button" data-act="applyai">대본에 넣기</button></div>' : '<p class="empty">이 달에는 번역하거나 답변할 영상이 없습니다.</p>');
     if (ui.aiLog) h += '<ul class="log">' + ui.aiLog.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
     h += '</div><div class="card"><h2>3. 이전 버전</h2><p class="hint">저장할 때마다 남은 기록입니다. 예전 대본을 열어 보고 그대로 연습하거나 되돌릴 수 있습니다.</p>';
@@ -207,7 +220,7 @@
     $('chips').hidden = !show;
     if (!show) return;
     $('chips').innerHTML = data().videos.map(function (v) {
-      return '<button type="button" data-vid="' + esc(v.id) + '" class="' + (v.id === ui.vid ? 'on' : '') + (v.status === 'approved' ? ' ok' : '') + '" title="' + esc(v.titleKo) + '">' + esc(v.id) + (v.status === 'approved' ? ' ✓' : '') + '</button>';
+      return '<button type="button" data-vid="' + esc(v.id) + '" class="' + (v.id === ui.vid ? 'on' : '') + (v.status === 'approved' ? ' ok' : '') + '" title="' + esc(name(v)) + '">' + esc(v.id) + (v.status === 'approved' ? ' ✓' : '') + '</button>';
     }).join('');
   }
   function renderSave() {
@@ -360,6 +373,9 @@
   document.addEventListener('input', function (e) {
     var t = e.target, path = t.dataset.path;
     if (!path || !st) return;
+    // 예전 달 데이터에는 촬영방향 영어 칸이 없을 수 있어, 처음 적을 때 만든다.
+    var made = /^(videos\.\d+)\.directionsEn\./.exec(path);
+    if (made && !at(made[1]).directionsEn) at(made[1]).directionsEn = [];
     var parts = path.split('.'), key = parts.pop(), parent = at(parts.join('.')), i = path.indexOf('.answers.');
     parent[key] = t.value.replace(/\s*\n\s*/g, ' ');   // 한 칸은 한 문장이라 줄바꿈은 빈칸으로 바꾼다.
     if (i >= 0) {

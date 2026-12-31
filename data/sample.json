@@ -262,6 +262,17 @@
           "en": "PLAN FOR A WEEK",
           "ko": "일주일 정도 여유 필요"
         }
+      ],
+      "titleEn": "Ranking Non-Surgical Treatments by Downtime",
+      "typeEn": "Ranking (Tier List)",
+      "directionsEn": [
+        "1. Dr. Jeong sits somewhere comfortable and speaks naturally.",
+        "2. Dr. Jeong says the hook.",
+        "3. A staff member says each treatment name one at a time, and it appears on screen as text.",
+        "4. Dr. Jeong places each one in the right tier and explains why in up to 3 sentences.",
+        "5. In the edit, update the on-screen tier list each time an item is placed.",
+        "6. Tiers: BACK TO NORMAL TODAY (back to your day the same day) / GIVE IT A FEW DAYS (needs a few days to recover) / PLAN FOR A WEEK (leave about a week)",
+        "7. Say the closing line."
       ]
     },
     {
@@ -319,15 +330,15 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "When a thread lift is done well and at the right depth, you can't see the threads or easily feel them.",
                   "ko": "적절한 깊이에 잘 시술된 실리프팅은 눈에 보이거나 쉽게 만져지지 않습니다."
                 },
                 {
-                  "en": "",
+                  "en": "That's why careful planning before the treatment and precise technique during it both matter.",
                   "ko": "그래서 시술 전에 잘 계획하고, 시술 시에 정확하게 시술하는 것이 중요합니다."
                 },
                 {
-                  "en": "",
+                  "en": "I also recommend going to a doctor with a lot of thread lift experience.",
                   "ko": "또한 실리프팅의 경험이 많은 의료진에게 시술받는 것을 추천드립니다."
                 }
               ]
@@ -345,11 +356,11 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "It depends on the area and the type of thread, but it's natural for the dramatic change you see right after to soften a bit over a few months.",
                   "ko": "실리프팅의 부위나 종류에 따라서 차이가 있지만, 시술 직후의 드라마틱한 변화가 몇 달 후에 조금 아쉬워지는 것은 자연스러운 일입니다."
                 },
                 {
-                  "en": "",
+                  "en": "So before you decide, ask for a detailed explanation of how much change you can expect and how long it should last.",
                   "ko": "따라서 실리프팅으로 어느 정도의 변화가 어느 정도의 기간까지 유지되길 원하는지 시술 전에 자세하게 안내받고 시술을 결정하시는 것이 좋습니다."
                 }
               ]
@@ -367,19 +378,19 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "If you notice it right after the treatment, show the doctor who treated you, and ask whether it will go away on its own and how long that takes.",
                   "ko": "직후부터 그런 모습이 보이면 시술한 의사에게 보여주고, 그런 문제가 저절로 사라지는 지, 사라진다면 얼마나 걸리는지 확인을 받는 것이 좋습니다."
                 },
                 {
-                  "en": "",
+                  "en": "If everything was fine and it suddenly appeared later, and you can't come in, send videos or photos so the clinic can check and tell you what to do.",
                   "ko": "또한 시술 이후에 괜찮다가 갑자기 그런 부분이 생겼고, 방문이 어려울 경우엔 동영상, 사진 등을 보내 확인받고 해결 방법을 안내 받는 것이 좋습니다."
                 },
                 {
-                  "en": "",
+                  "en": "When it appears suddenly, most cases can get better with something simple, like a gentle massage.",
                   "ko": "갑자기 생긴 경우 대부분은 간단한 마사지 등으로 좋아질 수 있습니다."
                 },
                 {
-                  "en": "",
+                  "en": "But to fix it the right way, always have your medical team check it first.",
                   "ko": "하지만 정확한 해결을 위해 반드시 의료진의 확인을 먼저 받는 것이 좋습니다."
                 }
               ]
@@ -397,11 +408,11 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "There's a little pain at the start, while you get the numbing injections.",
                   "ko": "처음 마취주사를 맞는 동안은 통증이 조금 있습니다."
                 },
                 {
-                  "en": "",
+                  "en": "But after that, the treatment itself doesn't hurt much, so you don't need to worry too much.",
                   "ko": "하지만 그 이후 시술하는 동안에는 크게 아프지 않으니, 너무 걱정하지 말고 시술받으셔도 됩니다."
                 }
               ]
@@ -419,11 +430,11 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "If a thread lift is done properly, it won't make your face look worse later on.",
                   "ko": "제대로 시술한 실리프팅이라면 그로 인해 나중에 얼굴이 더 나빠지는 경우는 없습니다."
                 },
                 {
-                  "en": "",
+                  "en": "While the threads are holding, they help slow down sagging, and the collagen they stimulate helps with firmness too.",
                   "ko": "실이 당기고 있는 동안 처짐의 진행을 막아주고, 콜라겐 생성으로 인해 탄력에도 도움이 되기 때문입니다."
                 }
               ]
@@ -441,11 +452,11 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "It depends on how much extra skin and sagging you have, and on how much change you're expecting.",
                   "ko": "남는 피부와 그로 인한 처짐이 어느 정도인지와 환자가 기대하는 효과가 어느 정도인지에 따라 결정하게 됩니다."
                 },
                 {
-                  "en": "",
+                  "en": "To make a choice you won't regret, ask your medical team to explain the results and recovery time for both a thread lift and a facelift.",
                   "ko": "후회 없는 결정을 위해 의료진에게 실리프팅, 안면거상술의 효과와 회복기간 등에 대해 자세히 안내받고 결정하시기 바랍니다."
                 }
               ]
@@ -463,19 +474,19 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "No, starting thread lifts doesn't mean you have to keep getting them for life.",
                   "ko": "아니요, 실리프팅을 시작한다고 꼭 평생 받으셔야 하는 것은 아닙니다."
                 },
                 {
-                  "en": "",
+                  "en": "It's not true that you'll sag more if you don't get another one.",
                   "ko": "실리프팅 이후에 다시 받지 않으면 오히려 더 처진다는 말은 잘못된 설명입니다."
                 },
                 {
-                  "en": "",
+                  "en": "If anything, it helps hold back aging during that time.",
                   "ko": "오히려 그 기간동안 노화를 막아주는 효과가 있습니다."
                 },
                 {
-                  "en": "",
+                  "en": "So when the effect fades, whether to do it again is up to you.",
                   "ko": "따라서 효과가 약해졌을 때 다시 시술을 받을지는 본인의 선택입니다."
                 }
               ]
@@ -493,11 +504,11 @@
               "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "",
+                  "en": "I think a good way is to ask which threads the clinic uses and why they chose them.",
                   "ko": "병원에 사용하는 실과 그 실을 선택한 이유를 물어보는 것이 좋은 방법이라고 생각합니다."
                 },
                 {
-                  "en": "",
+                  "en": "It's a good question to ask at any clinic, whether you're messaging them or there for a consultation.",
                   "ko": "어느 병원에서든 문의나 상담 시에 물어보셔도 좋은 질문입니다."
                 }
               ]
@@ -517,7 +528,19 @@
           "speak": true
         }
       ],
-      "notesKo": "레딧 게시글은 요약해서 소개하고, 아이디·스크린샷은 노출하지 않습니다."
+      "notesKo": "레딧 게시글은 요약해서 소개하고, 아이디·스크린샷은 노출하지 않습니다.",
+      "titleEn": "Dr. Jeong Answers Reddit's Thread Lift Concerns",
+      "typeEn": "Talking Video (10–15 min)",
+      "directionsEn": [
+        "1. Dr. Jeong sits somewhere comfortable and speaks naturally.",
+        "2. Dr. Jeong starts with the hook and a short introduction.",
+        "3. A staff member reads the concerns from Reddit out loud one by one, and Dr. Jeong answers them.",
+        "4. Keep each answer to 3 sentences or less.",
+        "5. In the edit, show each concern on screen as text.",
+        "6. Don't read the Reddit posts word for word. Reword and summarize them. Don't show usernames or screenshots of the posts.",
+        "7. Dr. Jeong says the closing line."
+      ],
+      "notesEn": "Summarize the Reddit posts, and don't show usernames or screenshots."
     }
   ]
 }

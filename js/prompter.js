@@ -109,8 +109,12 @@
   function badgeIsSpoken(video) { return video.type === 'tier_list'; }
 
   function oneVideo(video) {
-    var out = [video.id + ' · ' + video.titleKo, '영상유형 : ' + video.typeLabel].concat(video.directionsKo || []);
-    if (video.notesKo) out.push('참고 : ' + video.notesKo);
+    // 시작 전 확인용 카드. 한국어 바로 아래에 영어를 붙인다.
+    var out = [video.id + ' · ' + (video.titleKo || video.titleEn)];
+    if (video.titleKo && video.titleEn) out.push(video.titleEn);
+    out.push('영상유형 : ' + video.typeLabel + (video.typeEn && video.typeEn !== video.typeLabel ? ' / ' + video.typeEn : ''));
+    (video.directionsKo || []).forEach(function (d, i) { [d, (video.directionsEn || [])[i]].forEach(function (x) { if (x) out.push(x); }); });
+    if (video.notesKo || video.notesEn) out.push('참고 : ' + [video.notesKo, video.notesEn].filter(Boolean).join('\n'));
     out.push('', '──── 시작 ────', '');
 
     // 읽지 않는 안내는 겹낫표로 감싼다. 앱에는 서식이 없어 이 표시로만 대사와 구별된다.
@@ -125,7 +129,7 @@
       if (!lines || !lines.length) return;
       label(name);
       lines.forEach(function (l) {
-        if (l.speak === false) { out = out.concat(cue(l.en), l.ko ? linesKo(l.ko) : [], ''); }  // 읽지 않는 안내
+        if (l.speak === false) { out = out.concat(l.en ? cue(l.en) : [], l.ko ? linesKo(l.ko) : [], ''); }  // 읽지 않는 안내
         else pair(l);
       });
     }
@@ -139,7 +143,7 @@
       sec.items.forEach(function (it) {
         n++;
         label('질문 ' + n);
-        out = out.concat(cue((video.freeAnswer ? 'R' : 'Q') + n + ' ' + it.question.en.replace(/\s*\n\s*/g, ' '), video.freeAnswer ? '' : pause), it.question.ko ? linesKo(it.question.ko) : []);
+        out = out.concat(cue((video.freeAnswer ? 'R' : 'Q') + n + ' ' + (it.question.en || it.question.ko).replace(/\s*\n\s*/g, ' '), video.freeAnswer ? '' : pause), it.question.en && it.question.ko ? linesKo(it.question.ko) : []);
         out.push('');
         if (video.freeAnswer) { out.push('(자유 답변)', ''); return; }
         label('답변 ' + n);

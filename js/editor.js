@@ -112,6 +112,12 @@
     }).then(function (r) {
       var st = { month: month, data: r.data, base: snapshot(r.data), isNew: !!r.isNew, live: r.live };
       if (d) {
+        // 첫 버전에서는 훅·마무리 번역을 고치면 줄 전체가 글자로 바뀌었다. 그때 남은 임시 저장을 살린다.
+        d.videos.forEach(function (v) {
+          ['hook', 'intro', 'closing'].forEach(function (k) {
+            v[k] = v[k].map(function (l, i) { var b = d.base[v.id] && d.base[v.id][k][i]; return typeof l === 'string' && b ? Object.assign(copy(b), { ko: l }) : l; });
+          });
+        });
         overlay(st.data, d.videos);
         // 임시 저장이 시작된 시점의 원본을 기준으로 삼아야 저장할 때 충돌을 알아챈다.
         d.videos.forEach(function (v) { if (d.base[v.id]) st.base[v.id] = d.base[v.id]; else delete st.base[v.id]; });

@@ -21,6 +21,9 @@
     return m && !/["“”]/.test(m[1]) ? m[1].trim() : s.trim();
   }
 
+  // 영어 단어가 조금 섞인 한국어 문장도 한국어로 본다("보톡스(Botox)는…").
+  function isKo(s) { var h = (String(s).match(/[가-힣]/g) || []).length; return h > 0 && h * 2 >= (String(s).match(/[A-Za-z]/g) || []).length; }
+
   // 한 줄에 한 문장이어야 눌러 듣기와 번역 1:1 짝이 맞는다. "Dr. Jeong"에서 끊기지 않게 예외를 둔다.
   function sentences(text) {
     var out = [], cur = '';
@@ -34,6 +37,54 @@
   }
 
   /*
+   * 한 칸에 영어와 한국어가 섞여 있으면 짝을 지어 {en, ko}로 만든다. 한쪽만 있으면 다른 쪽은 빈칸으로 두고,
+   * missing()이 그 빈칸을 찾아 채우게 한다. 원문은 어느 언어든 그대로 둔다.
+   */
+  function pairUp(text, split) {
+    var ls = lines(text), en = split(unquote(ls.filter(function (l) { return !isKo(l); }).join('\n'))), ko = split(unquote(ls.filter(isKo).join('\n'))), out = [];
+    if (en.length && ko.length && en.length !== ko.length) return [{ en: en.join(' '), ko: ko.join(' ') }];   // 개수가 다르면 엉뚱한 짝이 되지 않게 통째로 묶는다.
+    for (var i = 0; i < Math.max(en.length, ko.length); i++) out.push({ en: en[i] || '', ko: ko[i] || '' });
+    return out;
+  }
+
+  /*
+   * 한 영상에서 영어·한국어가 짝을 이뤄야 하는 모든 칸. 새 칸을 만들면 여기에만 더하면
+   * 빠진 언어 알림과 AI 프롬프트에 함께 반영된다.
+   */
+  function slots(v) {
+    var out = [];
+    // 빈 배열은 값을 넣을 때만 만든다. 화면을 여는 것만으로 '수정됨'이 되지 않게 하기 위해서다.
+    function add(k, label, koObj, koKey, enObj, enKey) {
+      function put(o, key, x) { if (typeof o === 'string') { (v[o] = v[o] || [])[key] = x; } else o[key] = x; }
+      function get(o, key) { return ((typeof o === 'string' ? v[o] : o) || [])[key] || ''; }
+      out.push({ k: k, label: label, ko: get(koObj, koKey), en: get(enObj, enKey),
+        setKo: function (x) { put(koObj, koKey, x); }, setEn: function (x) { put(enObj, enKey, x); } });
+    }
+    add('title', '제목', v, 'titleKo', v, 'titleEn');
+    add('type', '영상유형', v, 'typeLabel', v, 'typeEn');
+    (v.directionsKo || []).forEach(function (_, i) { add('directions.' + i, '촬영방향 ' + (i + 1), v.directionsKo, i, 'directionsEn', i); });
+    [['hook', '훅'], ['intro', '소개'], ['closing', '마무리']].forEach(function (g) { v[g[0]].forEach(function (l, i) { add(g[0] + '.' + i, g[1] + ' ' + (i + 1), l, 'ko', l, 'en'); }); });
+    (v.contentNote || []).forEach(function (_, i) { add('note.' + i, '안내', 'contentNoteKo', i, v.contentNote, i); });
+    v.sections.forEach(function (s, si) {
+      add('section.' + si, '섹션 ' + (si + 1), s, 'sectionTitleKo', s, 'sectionTitle');
+      s.items.forEach(function (it) {
+        add('q' + it.qNo, 'Q' + it.qNo + ' 질문', it.question, 'ko', it.question, 'en');
+        it.answers.forEach(function (a, i) { add('q' + it.qNo + '.answer.' + i, 'Q' + it.qNo + ' 답변 ' + (i + 1), a, 'ko', a, 'en'); });
+      });
+    });
+    add('notes', '참고', v, 'notesKo', v, 'notesEn');
+    if (!v.hasDialogue) { add('summary', '영상 설명', v, 'summaryKo', v, 'summaryEn'); add('prep', '준비물', v, 'prepKo', v, 'prepEn'); }
+    return out;
+  }
+  // 한쪽 언어만 있는 칸. 둘 다 빈칸이면 번역할 것이 없으므로 뺀다.
+  function missing(v) {
+    return slots(v).filter(function (s) { return !s.ko !== !s.en; }).map(function (s) {
+      var lang = s.en ? 'ko' : 'en';
+      return { k: s.k + '.' + lang, label: s.label, lang: lang, from: s.en || s.ko, set: lang === 'ko' ? s.setKo : s.setEn };
+    });
+  }
+
+  /*
    * 훅·마무리 칸을 문장으로 나눈다. kind로 구분하는 이유:
    *   speech  = 원장님이 말하는 대사
    *   caption = 화면 자막(말하지 않지만 들어 볼 수는 있음)
@@ -43,14 +94,15 @@
     var s = String(raw || '').trim();
     if (!s || /^\((No spoken|없음)/i.test(s)) return [];
     var kind = 'speech', m;
-    if ((m = /^(On-screen (text|caption)|Closing (on-screen )?text( overlay)?|Opening text)\s*:\s*/i.exec(s))) { kind = 'caption'; s = s.slice(m[0].length); }
+    if ((m = /^(On-screen (text|caption)|Closing (on-screen )?text( overlay)?|Opening text|화면\s*자막)\s*:\s*/i.exec(s))) { kind = 'caption'; s = s.slice(m[0].length); }
     else {
-      s = s.replace(/^(Ending|CTA|Introduction)\s*:\s*/i, '');
-      if (/^(Dr\.? Jeong|The doctor|Ends? with|No spoken)/i.test(s)) kind = 'action';
+      s = s.replace(/^(Ending|CTA|Introduction|마무리|소개)\s*:\s*/gim, '');
+      if (/^(정 원장님(이|께서)|Dr\.? Jeong|The doctor|Ends? with|No spoken)/i.test(s)) kind = 'action';
     }
-    return sentences(unquote(s)).map(function (en) {
-      var l = { en: en, ko: '', speak: kind === 'speech' };
+    return pairUp(s, sentences).map(function (p) {
+      var l = { en: p.en, ko: p.ko, speak: kind === 'speech' };
       if (kind !== 'speech') l.kind = kind;
+      if (!p.en) l.src = 'ko';   // 원문이 한국어라는 표시. 검수 화면에서 원문 대신 영어 칸을 고치게 한다.
       return l;
     });
   }
@@ -95,10 +147,13 @@
       if ((m = /^(\d+[.)]\s+|[•·→\-]\s*)/.exec(l)) || /^(👉|❌|✅|Closing question)/.test(l)) {
         if (!sec) open('');
         item = { qNo: ++no, question: { en: m ? l.slice(m[0].length) : l, ko: '' }, badge: null, candidates: [], recommended: null, selectedCandidateId: null, isCustomEdited: false, answers: [] };
+        if (isKo(item.question.en)) item.question = { en: '', ko: item.question.en, src: 'ko' };
         sec.items.push(item);
         return;
       }
-      if (item) item.question.en += '\n' + l; else res.note.push(l);
+      if (item && isKo(l) && item.question.en) item.question.ko += (item.question.ko ? ' ' : '') + l;
+      else if (item && !isKo(l) && !item.question.en) item.question.en = l;
+      else if (item) item.question[item.question.en ? 'en' : 'ko'] += '\n' + l; else res.note.push(l);
     });
     res.sections = res.sections.filter(function (s) { return s.items.length; });
     return res;
@@ -117,8 +172,8 @@
     var h = sheet.rows.findIndex(function (r) { return r.some(function (c) { return COLUMNS.title.test(String(c).trim()); }); });
     if (!month || h < 0) throw new Error('"' + sheet.name + '" 탭에서 월 이름이나 "영상 제목" 열을 찾지 못했습니다.');
     Object.keys(COLUMNS).forEach(function (k) { col[k] = sheet.rows[h].findIndex(function (c) { return COLUMNS[k].test(String(c).trim()); }); });
-    var missing = ['title', 'format', 'type', 'dir', 'body'].filter(function (k) { return col[k] < 0; });
-    if (missing.length) throw new Error('"' + sheet.name + '" 탭에 필요한 열이 없습니다: ' + missing.join(', '));
+    var noCol = ['title', 'format', 'type', 'dir', 'body'].filter(function (k) { return col[k] < 0; });
+    if (noCol.length) throw new Error('"' + sheet.name + '" 탭에 필요한 열이 없습니다: ' + noCol.join(', '));
 
     var n = { short: 0, long: 0 }, videos = [];
     sheet.rows.slice(h + 1).forEach(function (r) {
@@ -133,12 +188,13 @@
       if (!cell0) return;
       var fmt = /롱폼|long/i.test(cell('format')) ? 'long' : 'short', label = cell('type'), dir = cell('dir');
       var type = typeOf(label, fmt === 'long'), body = parseBody(cell('body')), silent = isSilent(label, cell('hook'));
+      var dirs = pairUp(dir, lines), note = { ko: lines(cell('note')).filter(isKo).join(' '), en: lines(cell('note')).filter(function (l) { return !isKo(l); }).join(' ') };
       var v = {
         id: (fmt === 'long' ? 'LF' : 'SF') + ('0' + (++n[fmt])).slice(-2), format: fmt, type: type,
         typeLabel: label.replace(/\(롱폼,\s*/, '(').replace(/,?\s*Long form\)/i, ')').replace(/\s*\(\)/, ''),
-        titleKo: cell('title'), hasDialogue: !silent, answerLang: 'en', status: 'draft',
-        directionsKo: lines(dir), hook: body.opening.concat(spoken(cell('hook'))), intro: body.intro, sections: body.sections,
-        closing: spoken(cell('closing')), notesKo: lines(cell('note')).join(' '),
+        titleKo: isKo(cell('title')) ? cell('title') : '', titleEn: isKo(cell('title')) ? '' : cell('title'), hasDialogue: !silent, answerLang: 'en', status: 'draft',
+        directionsKo: dirs.map(function (d) { return d.ko; }), directionsEn: dirs.map(function (d) { return d.en; }), hook: body.opening.concat(spoken(cell('hook'))), intro: body.intro, sections: body.sections,
+        closing: spoken(cell('closing')), notesKo: note.ko, notesEn: note.en, typeEn: isKo(label) ? '' : label,
         // 링크가 없는 칸에는 "제공되지 않았습니다" 같은 안내문이 들어 있어 주소만 골라낸다.
         referenceUrl: (/https?:\/\/\S+/.exec(cell('ref')) || [''])[0]
       };
@@ -149,9 +205,11 @@
       if (opts.length) v.badgeOptions = opts;
       if (!silent && !v.sections.length) log.push(v.id + ': 질문을 찾지 못했습니다. 원본 칸을 확인해 주세요.');
       // 대본이 없는 영상은 장면을 따라 찍어야 하므로, 무엇을 찍는지 적을 칸을 둔다(관리 탭의 AI나 검수 탭에서 채움).
-      if (silent) { v.summaryKo = ''; v.prepKo = ''; }
+      if (silent) { v.summaryKo = ''; v.summaryEn = ''; v.prepKo = ''; v.prepEn = ''; }
       if (type === 'trend' && !v.referenceUrl) log.push(v.id + ': 트렌드 영상인데 예시 영상 링크가 없습니다. 신메디컬에 확인해 주세요.');
       if (!silent && !v.hook.length) log.push(v.id + ': 훅이 비어 있습니다.');
+      var gap = missing(v), noEn = gap.filter(function (g) { return g.lang === 'en'; }).length;
+      if (gap.length) log.push(v.id + ': 영어가 없는 칸 ' + noEn + '개, 한국어가 없는 칸 ' + (gap.length - noEn) + '개. 아래 2번에서 AI로 채울 수 있습니다.');
       videos.push(v);
     });
     videos.sort(function (a, b) { return (a.format === 'long') - (b.format === 'long'); });   // 숏폼 전체 → 롱폼 전체
@@ -181,24 +239,22 @@
     var skeleton = {
       videos: videos.map(function (v) {
         var o = {
-          id: v.id, hookKo: v.hook.map(function () { return ''; }), introKo: v.intro.map(function () { return ''; }), closingKo: v.closing.map(function () { return ''; }),
-          sectionKo: v.sections.map(function () { return ''; }),
+          id: v.id, translate: missing(v).reduce(function (t, m) { t[m.k] = ''; return t; }, {}),
           items: v.sections.reduce(function (a, s) { return a.concat(s.items); }, []).map(function (it) {
-            var o = { qNo: it.qNo, questionKo: '' };
+            var o = { qNo: it.qNo };
             if (v.badgeOptions) o.badge = { en: '', ko: '' };
             return o;
           })
         };
-        if (v.contentNote) o.noteKo = v.contentNote.map(function () { return ''; });
-        if (!v.hasDialogue) { o.summaryKo = ''; o.prepKo = ''; }
+        if (!v.hasDialogue && !v.summaryKo && !v.summaryEn) { o.summaryKo = ''; o.summaryEn = ''; o.prepKo = ''; o.prepEn = ''; }
         return o;
       })
     };
     var src = videos.map(function (v) {
       return { id: v.id, 제목: v.titleKo, 유형: v.typeLabel, 답변필요: v.hasDialogue && !v.freeAnswer, 답변언어: v.answerLang, 촬영방향: v.directionsKo, 참고: v.notesKo || undefined,
-        hook: v.hook.map(function (l) { return l.en; }), intro: v.intro.map(function (l) { return l.en; }), closing: v.closing.map(function (l) { return l.en; }),
-        badge선택지: v.badgeOptions || undefined, note: v.contentNote,
-        sections: v.sections.map(function (s) { return { title: s.sectionTitle, items: s.items.map(function (it) { return { qNo: it.qNo, question: it.question.en }; }) }; }) };
+        번역할것: missing(v).reduce(function (t, m) { t[m.k] = m.from; return t; }, {}),
+        badge선택지: v.badgeOptions || undefined,
+        sections: v.sections.map(function (s) { return { title: s.sectionTitle || s.sectionTitleKo, items: s.items.map(function (it) { return { qNo: it.qNo, question: it.question.en || it.question.ko }; }) }; }) };
     });
     return [
       '너는 하루클리닉 원장님 촬영 대본의 번역·답변 담당자다. 아래 [원본]에 한국어 번역을 붙이고, 질문마다 원장님 답변 3안을 만들어 JSON으로만 답한다.',
@@ -213,9 +269,10 @@
       '- 호흡 표시(/), 대문자 강조, 이모지를 쓰지 않는다.',
       '',
       '[번역 규칙]',
-      '- 존댓말, 자연스러운 대사체. 영어 한 문장에 한국어 한 문장. hookKo·introKo·closingKo·sectionKo·noteKo는 원본 배열과 순서·개수가 같아야 한다.',
+      '- translate에는 [원본]의 번역할것과 같은 이름의 칸이 있다. 이름이 .ko로 끝나면 한국어로, .en으로 끝나면 영어로 번역해 채운다. 빠뜨리는 칸이 없어야 한다.',
+      '- 한국어는 존댓말로 자연스러운 대사체, 영어는 미국식 구어체로 쓴다. 한 문장은 한 문장으로 옮기고, 촬영방향의 번호와 ※ 표시는 그대로 둔다.',
       '- 용어: thread lift 실리프팅 / threads 실 / filler 필러 / Botox 보톡스 / facelift 안면거상술 / collagen injections 콜라겐 주사 / smile lines 팔자주름 / downtime 회복 기간 / sagging 처짐 / volume loss 볼륨 감소 / Full Face Rejuvenation 풀페이스 리쥬버네이션 / Dr. Jeong 정 원장님(본인 소개는 "정 원장입니다") / Haru Clinic 하루클리닉',
-      '- 영어 원문은 바꾸지 않는다. 고칠 점이 있어도 결과에 원문을 다시 쓰지 않는다.',
+      '- 원문은 어느 언어든 바꾸지 않는다. 고칠 점이 있어도 결과에 원문을 다시 쓰지 않는다.',
       '',
       '[출력 형식] 설명 없이 JSON 하나만 출력한다. 아래 틀의 빈칸을 채운다.',
       '- 답변필요가 true인 영상은 items마다 아래 두 항목을 더한다.',
@@ -223,7 +280,7 @@
       '  "recommended": {"id":"A","reasonKo":"추천 이유 1~2문장"}',
       '- badge는 badge선택지 중 질문에 맞는 하나를 그대로 넣는다. 선택지가 없으면 badge를 쓰지 않는다.',
       '- 답변필요가 false이면 번역(과 badge)만 채운다.',
-      '- summaryKo·prepKo 칸이 있으면(대본 없는 영상) summaryKo에 무엇을 어떻게 찍는 영상인지 2문장 이내로, prepKo에 준비물을 쉼표로 이어 적는다. 촬영방향과 참고에 있는 내용만 쓰고, 볼 수 없는 예시 영상의 내용은 추측하지 않는다.',
+      '- summaryKo·prepKo 칸이 있으면(대본 없는 영상) summaryKo에 무엇을 어떻게 찍는 영상인지 2문장 이내로, prepKo에 준비물을 쉼표로 이어 적고, summaryEn·prepEn에 그 영어 번역을 적는다. 촬영방향과 참고에 있는 내용만 쓰고, 볼 수 없는 예시 영상의 내용은 추측하지 않는다.',
       '',
       JSON.stringify(skeleton),
       '',
@@ -255,20 +312,17 @@
       if (!v) { report.warnings.push(str(a.id) + ': 이 달에 없는 영상이라 건너뛰었습니다.'); return; }
       report.videos++;
       v.status = 'draft';
-      [['hook', 'hookKo'], ['intro', 'introKo'], ['closing', 'closingKo']].forEach(function (k) {
-        var ko = Array.isArray(a[k[1]]) ? a[k[1]] : [];
-        if (ko.length !== v[k[0]].length) report.warnings.push(v.id + ' ' + k[0] + ': 번역 ' + ko.length + '개, 원문 ' + v[k[0]].length + '개로 개수가 다릅니다.');
-        v[k[0]].forEach(function (l, i) { if (str(ko[i])) l.ko = str(ko[i]); });
+      var fill = a.translate && typeof a.translate === 'object' ? a.translate : {};
+      // 빈칸만 채운다. 신메디컬 원문과 사람이 고친 번역은 AI 결과로 바뀌지 않는다.
+      missing(v).forEach(function (m) {
+        if (str(fill[m.k])) m.set(str(fill[m.k])); else report.warnings.push(v.id + ' ' + m.label + ': ' + (m.lang === 'en' ? '영어' : '한국어') + '가 아직 비어 있습니다.');
       });
-      if (v.contentNote && Array.isArray(a.noteKo)) v.contentNoteKo = v.contentNote.map(function (_, i) { return str(a.noteKo[i]); });
-      if (!v.hasDialogue) ['summaryKo', 'prepKo'].forEach(function (k) { if (str(a[k])) v[k] = str(a[k]); });
-      v.sections.forEach(function (s, i) { var t = str((a.sectionKo || [])[i]); if (t) s.sectionTitleKo = t; });
+      if (!v.hasDialogue) ['summaryKo', 'summaryEn', 'prepKo', 'prepEn'].forEach(function (k) { if (!v[k] && str(a[k])) v[k] = str(a[k]); });
       var items = v.sections.reduce(function (x, s) { return x.concat(s.items); }, []);
       items.forEach(function (it) {
         var got = (Array.isArray(a.items) ? a.items : []).find(function (x) { return Number(x.qNo) === it.qNo; });
         if (!got) { report.warnings.push(v.id + ' Q' + it.qNo + ': AI 결과에 없습니다.'); return; }
         report.items++;
-        if (str(got.questionKo)) it.question.ko = str(got.questionKo);
         if (got.badge && str(got.badge.en) && !it.isCustomEdited) it.badge = { en: str(got.badge.en), ko: str(got.badge.ko) };
         if (!v.hasDialogue || v.freeAnswer) return;
         var cands = CANDIDATES.map(function (c) {
@@ -276,7 +330,7 @@
           var ls = (g && Array.isArray(g.lines) ? g.lines : []).map(function (l) { return { en: str(l.en), ko: str(l.ko) }; }).filter(function (l) { return l.en || l.ko; });
           if (!ls.length) report.warnings.push(v.id + ' Q' + it.qNo + ': ' + c[0] + '안이 비어 있습니다.');
           else if (ls.length > 3) report.warnings.push(v.id + ' Q' + it.qNo + ' ' + c[0] + '안: ' + ls.length + '문장입니다(최대 3).');
-          if (ls.some(function (l) { return !l.ko; })) report.warnings.push(v.id + ' Q' + it.qNo + ' ' + c[0] + '안: 번역이 빠진 문장이 있습니다.');
+          if (ls.some(function (l) { return !l.ko || !l.en; })) report.warnings.push(v.id + ' Q' + it.qNo + ' ' + c[0] + '안: 영어나 한국어가 빠진 문장이 있습니다.');
           return { id: c[0], label: c[1], lines: ls };
         }).filter(function (c) { return c.lines.length; });
         if (!cands.length) return;
@@ -294,6 +348,6 @@
     return report;
   }
 
-  H.importer = { readFile: readFile, parseSheet: parseSheet, monthOf: monthOf, prompt: prompt, parseAi: parseAi, applyAi: applyAi, sentences: sentences };
+  H.importer = { readFile: readFile, parseSheet: parseSheet, monthOf: monthOf, prompt: prompt, parseAi: parseAi, applyAi: applyAi, missing: missing, sentences: sentences };
   if (typeof module !== 'undefined') module.exports = H.importer;
 })(typeof window !== 'undefined' ? window : globalThis);
