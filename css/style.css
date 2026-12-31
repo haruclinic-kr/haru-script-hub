@@ -203,3 +203,39 @@ dialog:not(#dialog){width:100%;max-height:min(88dvh,var(--vis-h) - 8px);margin:a
 
 /* 관리 02: 단계 이름과 두 가지 방법 */
 .mg-step{display:flex;gap:8px;align-items:baseline;margin:18px 0 8px;font-size:15px;font-weight:700}.mg-step i{font-style:normal;color:var(--brand);font-size:13px;font-weight:700}.mg-ai>p.mg-lead{margin:0 0 4px}.mg-way{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.mg-way>strong{display:block;font-size:15px;margin-bottom:4px}.mg-way>p{margin:0 0 10px;font-size:14px;color:var(--muted)}.mg-way .mg-fold{border:0;margin:0}.mg-way .req{margin:0}
+
+/* 읽거나 고칠 것이 많은 창: 넓은 화면은 오른쪽에 길게, 휴대폰은 높게 */
+#modal.side{max-height:min(94dvh,var(--vis-h) - 8px)}
+#modal.side .dialogbody{padding-bottom:0}
+#modal.side .dialogtop h2{font-size:19px}
+@media(min-width:900px){#modal.side{margin:0 0 0 auto;width:min(640px,48vw);height:100dvh;max-height:100dvh;border-radius:22px 0 0 22px}#modal.side::backdrop{background:#0b2b2638}#modal.side .dialogbody{padding:20px 32px 0}}
+.sheetnote{font-size:14px;line-height:1.6;color:var(--muted);background:var(--soft,#eef5f1);border-radius:10px;padding:10px 13px;margin:0 0 6px}
+.mgroup{border-top:1px solid var(--line)}
+.mgroup>summary{display:flex;align-items:center;gap:8px;min-height:54px;cursor:pointer;list-style:none;font-size:16.5px;font-weight:700;color:var(--ink)}
+.mgroup>summary::-webkit-details-marker{display:none}
+.mgroup>summary small{font-size:13px;font-weight:500;color:var(--muted);margin-right:auto}
+.mgroup>summary svg{transition:transform .15s;color:var(--muted)}
+.mgroup[open]>summary svg{transform:rotate(180deg)}
+.mgroup .edit-pair{display:grid;gap:7px;border-top:0;padding:4px 0 18px}
+.mgroup .edit-pair b{font-size:13.5px;font-weight:700;color:var(--brand);letter-spacing:0}
+.mgroup .en-fixed{font-size:16px;line-height:1.55;color:var(--ink)}
+.mgroup textarea{font-size:16px;line-height:1.6;padding:11px 13px}
+.sheetfoot{position:sticky;bottom:0;background:linear-gradient(#fff0,#fff 14px);padding:20px 0 calc(16px + var(--safe));display:flex;justify-content:flex-end}
+.sheetfoot .btn{min-width:150px}
+#modal.side .guide h3{font-size:16.5px;margin:22px 0 6px}
+#modal.side .guide h3:first-child{margin-top:4px}
+#modal.side .guide p,#modal.side .guide li{font-size:16.5px;line-height:1.7;margin:8px 0 16px}
+#modal.side .guide small{font-size:14.5px;line-height:1.6;color:#50645d;margin-top:4px}
+@media(max-width:899px){.sheetfoot .btn{width:100%}}
+
+/* 되돌리기 단추가 붙는 안내 글, 바로 가기 표시, 저장 뒤 알림 */
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px}
+#toast button{flex:none;min-height:40px;padding:0 14px;border-radius:9px;background:#fff;color:#0b4d45;font-size:14px;font-weight:700}
+.taglink{min-height:44px;display:inline-flex;align-items:center;padding:0 2px;cursor:pointer}
+.taglink:hover .tag,i.tag.link:hover{text-decoration:underline}
+i.tag.link{font-style:normal;cursor:pointer}
+.qlink{color:var(--brand);font-weight:700;text-decoration:underline;min-height:44px;min-width:36px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center}
+.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 4px #f0b44c;background-color:#fff7e2}100%{box-shadow:0 0 0 4px #f0b44c00}}
+.old.saved{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:#e9f4ef;border-color:#c5e0d5}
+.old.saved strong{display:flex;align-items:center;gap:7px}.old.saved .row{margin-top:0}

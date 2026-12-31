@@ -36,9 +36,10 @@
   // 열린 창이 있으면 안내 글도 그 안으로 옮긴다. 창 밖에 두면 창 뒤에 가려 보이지 않는다.
   function host() { var open = document.querySelectorAll('dialog[open]'); return open.length ? open[open.length - 1] : document.body; }
   // html은 app.js의 esc()를 거친 값만 받는다. title은 여기서 글자로만 넣는다.
-  function sheet(title, html, wide) {
+  // kind 'side': 읽거나 고칠 것이 많은 창. 넓은 화면에서는 오른쪽에 길게 세워 본문을 가리지 않고, 휴대폰에서는 높게 올린다.
+  function sheet(title, html, kind) {
     var d = $('modal');
-    d.className = wide ? 'wideDialog' : '';
+    d.className = kind || '';
     $('sheetTitle').textContent = title; $('sheetBody').innerHTML = html;
     if (!d.open) d.showModal();
     d.scrollTop = 0;
@@ -46,10 +47,13 @@
   function closeSheet() { ['modal', 'settings'].forEach(function (id) { if ($(id).open) $(id).close(); }); }
 
   var timer;
-  H.toast = function (t) {
+  // label과 fn을 주면 안내 글 옆에 단추를 붙인다(되돌리기처럼 바로 취소할 수 있는 일에 쓴다). 누를 시간을 주려고 더 오래 보인다.
+  H.toast = function (t, label, fn) {
     var el = $('toast'); host().appendChild(el);
-    el.textContent = t; el.classList.add('on'); clearTimeout(timer);
-    timer = setTimeout(function () { el.classList.remove('on'); }, 4500);
+    el.textContent = t; el.classList.toggle('act', !!label);
+    if (label) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = function () { el.classList.remove('on'); fn(); }; el.appendChild(b); }
+    el.classList.add('on'); clearTimeout(timer);
+    timer = setTimeout(function () { el.classList.remove('on'); }, label ? 9000 : 4500);
   };
 
   /* ---------- 고정 영역 ---------- */
