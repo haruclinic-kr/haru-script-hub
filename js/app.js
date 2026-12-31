@@ -152,7 +152,7 @@
         (ui.preview === v.id ? '<pre>' + esc(H.prompter.text([v])) + '</pre>' : '') + '</div>';
     }).join('');
     var ids = on.map(function (v) { return v.id; }).join(',');
-    return '<div class="card"><h2>프롬프터용 .txt</h2><p class="hint">Desview 앱에서 불러온 뒤 글자 크기를 한 줄에 6~8단어가 보이게 맞춰 주세요. 승인 전 대본은 파일 이름에 "초안"이 붙습니다.</p>' + rows +
+    return '<div class="card"><h2>프롬프터용 .txt</h2><p class="hint">복사를 눌러 Desview 앱의 새 대본에 붙여 넣거나, 내려받은 파일을 앱에서 불러오세요. 그다음 글자 크기를 한 줄에 6~8단어가 보이게 맞춰 주세요. 승인 전 대본은 파일 이름에 "초안"이 붙습니다.</p>' + rows +
       '<div class="merge"><strong>' + (on.length ? on.length + '편 선택' : '여러 편을 한 파일로 합치려면 왼쪽에서 선택하세요.') + '</strong>' + (on.length ? '<div class="row"><button type="button" class="primary" data-act="txt" data-ids="' + esc(ids) + '">합본 내려받기</button>' + (share ? '<button type="button" data-act="share" data-ids="' + esc(ids) + '">합본 공유</button>' : '') + '</div>' : '') + '</div></div>';
   }
 
@@ -170,9 +170,10 @@
     if (!ui.history) h += '<button type="button" data-act="history">기록 불러오기</button>';
     else if (!ui.history.length) h += '<p class="empty">아직 저장 기록이 없습니다.</p>';
     else h += '<ul class="hist">' + ui.history.map(function (c, i) { return '<li><span>' + esc(new Date(c.date).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })) + '<small>' + esc(c.message) + '</small></span><button type="button" data-act="version" data-i="' + i + '">' + (i ? '열기' : '최신') + '</button></li>'; }).join('') + '</ul>';
-    var url = 'https://github.com/settings/personal-access-tokens/new';
+    // 이름·만료일(90일)·권한을 미리 채운 주소라, 사용자는 저장소만 고르면 된다.
+    var url = 'https://github.com/settings/personal-access-tokens/new?name=haru-script-hub&expires_in=90&contents=write';
     h += '</div><div class="card"><h2>4. 저장 연결</h2>' + (S.token() ? '<p>이 기기는 저장할 수 있게 연결되어 있습니다.</p><div class="row"><button type="button" data-act="forget">연결 해제</button></div>' :
-      '<p class="hint">대본을 고쳐 저장할 기기에서만 한 번 하면 됩니다. 보기, 듣기, 내려받기는 연결 없이 됩니다.</p><ol class="steps"><li><a href="' + url + '" target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다.</li><li>Repository access에서 Only select repositories를 고르고 <b>' + esc(S.repo.split('/')[1]) + '</b>만 선택합니다.</li><li>Permissions에서 Contents만 <b>Read and write</b>로 바꿉니다. 다른 권한은 주지 않습니다.</li><li>만들어진 토큰을 아래에 붙여 넣습니다.</li></ol>' +
+      '<p class="hint">대본을 고쳐 저장할 기기에서만 한 번 하면 됩니다. 보기, 듣기, 내려받기는 연결 없이 됩니다.</p><ol class="steps"><li><a href="' + url + '" target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다.</li><li>Repository access에서 Only select repositories를 고르고 <b>' + esc(S.repo.split('/')[1]) + '</b>만 선택합니다.</li><li>Permissions에 Contents가 <b>Read and write</b>인지 확인합니다. 다른 권한은 주지 않습니다.</li><li>맨 아래 <b>Generate token</b>을 누릅니다. 만료일은 90일로 채워져 있고, 지나면 새로 만들면 됩니다.</li><li>만들어진 토큰을 아래에 붙여 넣습니다.</li></ol>' +
       '<input type="password" id="token" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub 토큰"><div class="row"><button type="button" class="primary" data-act="token">연결</button></div><p class="hint">토큰은 이 브라우저에만 저장됩니다. 메신저나 대본 안에 붙여 넣지 말고, 여럿이 쓰는 PC에서는 연결하지 마세요. 기기를 잃어버리면 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">토큰 목록</a>에서 바로 삭제하면 됩니다.</p>') + '</div>';
     h += '<div class="card"><h2>5. 갤럭시에서 남성 음성으로 바꾸기</h2><p class="hint">안드로이드 Chrome은 목소리를 직접 고를 수 없고 휴대폰 설정을 따릅니다. 메뉴 이름은 기종과 버전에 따라 조금 다를 수 있습니다.</p><ol class="steps"><li>휴대폰 설정에서 "TTS" 또는 "글자 읽어주기"를 검색합니다.</li><li>기본 엔진을 Google 음성 인식 및 합성으로 고릅니다.</li><li>엔진 옆 톱니바퀴에서 음성 데이터 설치 → English (United States)를 고릅니다.</li><li>Voice 1, 2, 3…을 들어 보고 남성 목소리를 선택합니다.</li><li>브라우저를 완전히 닫았다가 다시 엽니다.</li></ol></div>';
     h += '<div class="card"><h2>6. 파일로 보관</h2><div class="row"><button type="button" data-act="json">이 달 JSON 내려받기</button></div></div>';
