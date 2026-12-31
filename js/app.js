@@ -24,7 +24,7 @@
       var d = $('dialog');
       $('dialogText').textContent = text; $('dialogYes').textContent = yes || '확인';
       d.returnValue = '';
-      d.onclose = function () { ok(d.returnValue === 'yes'); };
+      d.onclose = function () { if (spot) spot.t = performance.now(); ok(d.returnValue === 'yes'); };
       $('dialogYes').onclick = function () { d.close('yes'); };
       $('dialogNo').onclick = function () { d.close(''); };
       d.showModal();
@@ -70,7 +70,7 @@
   function badge(v, id) { return '<span' + (id ? ' id="' + id + '"' : '') + ' class="tag ' + (v.status === 'approved' ? 'green' : v.status === 'staff' ? 'blue' : 'amber') + '">' + (STATUS[v.status] || STATUS.draft) + '</span>'; }
   function hero(v) {
     var practice = ui.view === 'practice';
-    return '<section class="hero">' + H.ui.art + '<div class="heroTop"><button type="button" class="pick" data-act="videos" aria-label="' + esc(v.id) + ' 영상 바꾸기">' + esc(v.id) + ' ' + icon('down', 15) + '</button><span class="format">' + esc(v.typeLabel) + '</span>' + badge(v, 'statusBadge') + '</div>' +
+    return '<section class="hero">' + '<div class="heroTop"><button type="button" class="pick" data-act="videos" aria-label="' + esc(v.id) + ' 영상 바꾸기">' + esc(v.id) + ' ' + icon('down', 15) + '</button><span class="format">' + esc(v.typeLabel) + '</span>' + badge(v, 'statusBadge') + '</div>' +
       '<h1>' + esc(name(v)) + '</h1>' + (v.titleKo && v.titleEn && v.titleKo !== v.titleEn ? '<span class="en-title" lang="en">' + esc(v.titleEn) + '</span>' : '') +
       '<div class="heroBottom"><button type="button" data-act="directions">' + icon('video', 18) + ' 촬영 방향 ' + icon('chevron', 15) + '</button>' +
       (practice ? '<button type="button" data-act="translate" role="switch" aria-checked="' + ui.trans + '" aria-label="한국어 번역">한국어 번역 <i class="switch"></i></button>' : old ? '' : '<button type="button" data-act="meta">' + icon('edit', 16) + ' 번역·참고 수정</button>') + '</div></section>';
@@ -342,29 +342,32 @@
   }
   function needText(v) {
     var n = H.claude.count(v), t = [n.items ? '답변 ' + n.items + '개' : '', n.gaps ? '빈칸 ' + n.gaps + '개' : ''].filter(Boolean).join(', ');
-    return t ? '<small class="todo">' + t + ' 필요</small>' : '<small>채워짐</small>';
+    return t ? '<small class="todo">' + t + ' 비어 있음</small>' : '<small>다 채워짐</small>';
   }
   function pickEmpty() { ui.ai = {}; st.data.videos.forEach(function (v) { var n = H.claude.count(v); if (n.items || n.gaps) ui.ai[v.id] = true; }); }
   function makeView() {
-    if (ui.making) return '<div class="req"><strong>만드는 중… ' + ui.making.done + ' / ' + ui.making.total + '</strong><p>다 될 때까지 이 창을 닫지 마세요. 받은 것부터 차례로 대본에 들어갑니다.</p></div>';
-    return H.claude.key() ? '<button type="button" class="btn primary mg-wide" data-act="make">' + icon('edit', 18) + '고른 영상 바로 만들기</button><p>비어 있는 번역과 답변만 만들고, 이미 있는 내용은 바꾸지 않습니다. 한 달치에 몇 분 걸리고 API 크레딧을 씁니다.</p>' : '<p>아래 "Claude 바로 연결"에서 키를 연결하면 복사하지 않고 바로 만들 수 있습니다.</p>';
+    var n = (st.data.videos || []).filter(function (v) { return ui.ai && ui.ai[v.id]; }).length;
+    if (ui.making) return '<div class="mg-way"><div class="req"><strong>번역·답변을 쓰는 중… ' + ui.making.done + ' / ' + ui.making.total + '</strong><p>다 될 때까지 이 창을 닫지 마세요. 받은 것부터 차례로 대본에 들어갑니다.</p></div></div>';
+    return '<div class="mg-way"><strong>방법 1. 여기서 바로 채우기</strong>' + (H.claude.key() ?
+      '<p>연결해 둔 Claude가 고른 대본의 빈칸을 써서 바로 넣습니다. 이미 있는 내용은 바꾸지 않습니다. 한 달치에 몇 분 걸리고 API 크레딧을 씁니다.</p><button type="button" class="btn primary mg-wide" data-act="make">' + icon('edit', 18) + '<span id="makeLabel">' + (n ? '고른 ' + n + '편 번역·답변 채우기' : '대본을 먼저 골라 주세요') + '</span></button>' :
+      '<p>아래 "Claude 바로 연결"에 키를 넣은 기기에서만 쓸 수 있습니다. 연결하지 않아도 방법 2로 똑같이 채울 수 있습니다.</p>') + '</div>';
   }
   function logList(list) { return list && list.length ? '<ul class="mg-log">' + list.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' : ''; }
   function manageView() {
     var talk = st.data.videos.filter(function (v) { return v.sections.length || v.hook.length || !v.hasDialogue; });
     var chosen = talk.filter(function (v) { return ui.ai && ui.ai[v.id]; }).length;
-    var h = pageHead('대본 관리', '월별 기획안을 가져오고 AI 답변을 대본에 넣습니다.') + '<div class="mg-grid">';
+    var h = pageHead('대본 관리', '월별 기획안을 가져오고, 비어 있는 번역과 답변 초안을 채웁니다.') + '<div class="mg-grid">';
     h += '<section class="panel mg-upload"><h3><span>01</span>엑셀 가져오기</h3><p>신메디컬에서 받은 .xlsx를 고르면 월 탭을 찾아 초안을 만듭니다. 이미 가져온 달을 다시 고르면 고쳐 온 곳만 보여 주고, 고른 것만 반영합니다.</p>' +
       '<label class="mg-file"><input type="file" id="xlsx" accept=".xlsx" aria-label="엑셀 파일">' + icon('upload', 24) + '<strong>엑셀 파일 선택</strong><span>신메디컬 기획안 · .xlsx</span></label>';
     if (ui.sheets) h += ui.sheets.map(function (s, i) { return '<div class="mg-line"><span><strong>' + esc(monthLabel(H.importer.monthOf(s))) + '</strong></span><button type="button" class="btn" data-act="sheet" data-i="' + i + '">가져오기</button></div>'; }).join('');
     h += planView() + logList(ui.log) + '</section>';
-    h += '<section class="panel mg-ai"><h3><span>02</span>AI로 번역과 답변 3안 받기</h3>' +
-      (talk.length ? '<div class="mg-count"><strong>' + esc(monthLabel(st.month)) + ' 영상</strong><span id="aiCount" aria-live="polite">' + chosen + '편 선택</span></div><div class="mg-list" role="group" aria-label="AI에 맡길 영상">' +
-        talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '><b>' + esc(v.id) + '</b><span>' + esc(name(v)) + needText(v) + '</span></label>'; }).join('') + '</div>' + makeView() +
-        '<details class="mg-fold mg-copy" data-fold="copyai"' + (ui.fold.copyai || !H.claude.key() ? ' open' : '') + '><summary>' + icon('copy', 18) + '<span>복사해서 다른 AI에 맡기기</span>' + icon('down', 16) + '</summary><div class="mg-foldbody"><p>프롬프트를 복사해 ChatGPT, 제미나이, Claude 중 편한 곳에 붙여 넣고, 받은 답변 전체를 아래 칸에 붙여 넣으세요. 롱폼은 한 편씩 받는 편이 안전합니다.</p>' +
-        '<button type="button" class="btn mg-wide" data-act="prompt">' + icon('copy', 18) + '프롬프트 복사</button>' +
-        '<label class="mg-label" for="aiText">AI 답변</label><textarea id="aiText" rows="4" spellcheck="false" placeholder="AI가 준 답변을 여기에 붙여 넣기" aria-label="AI 답변">' + esc(ui.aiText) + '</textarea>' +
-        '<button type="button" class="btn primary mg-wide" data-act="applyai">' + icon('check', 18) + '대본에 넣기</button></div></details>' : '<p>이 달에는 번역하거나 답변할 영상이 없습니다.</p>') + logList(ui.aiLog) + '</section>';
+    h += '<section class="panel mg-ai"><h3><span>02</span>번역·답변 초안 채우기</h3><p class="mg-lead">엑셀에서 가져온 대본에는 번역과 원장님 답변이 비어 있습니다. AI가 <b>한국어·영어 번역</b>과 <b>답변 후보 A·B·C</b>를 글로 써서 그 빈칸을 채웁니다. 영상을 만드는 기능이 아닙니다.</p>' +
+      (talk.length ? '<div class="mg-step"><i>①</i>채울 대본 고르기</div><div class="mg-count"><strong>' + esc(monthLabel(st.month)) + ' 대본</strong><span id="aiCount" aria-live="polite">' + chosen + '편 선택</span></div><div class="mg-list" role="group" aria-label="번역과 답변을 채울 대본">' +
+        talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '><b>' + esc(v.id) + '</b><span>' + esc(name(v)) + needText(v) + '</span></label>'; }).join('') + '</div><div class="mg-step"><i>②</i>채우는 방법 고르기 (둘 중 하나)</div>' + makeView() +
+        '<div class="mg-way"><details class="mg-fold mg-copy" data-fold="copyai"' + (ui.fold.copyai || !H.claude.key() ? ' open' : '') + '><summary><span><strong>방법 2. 다른 AI에 복사해서 받기</strong></span>' + icon('down', 16) + '</summary><div class="mg-foldbody"><p>가. 요청문을 복사합니다. 나. ChatGPT, 제미나이, Claude 중 편한 곳에 붙여 넣습니다. 다. 받은 답 전체를 아래 칸에 붙여 넣고 "대본에 넣기"를 누릅니다. 롱폼은 한 편씩 받는 편이 안전합니다.</p>' +
+        '<button type="button" class="btn mg-wide" data-act="prompt">' + icon('copy', 18) + '고른 대본의 요청문 복사</button>' +
+        '<label class="mg-label" for="aiText">AI에게 받은 답</label><textarea id="aiText" rows="4" spellcheck="false" placeholder="AI가 준 답 전체를 여기에 붙여 넣기" aria-label="AI에게 받은 답">' + esc(ui.aiText) + '</textarea>' +
+        '<button type="button" class="btn primary mg-wide" data-act="applyai">' + icon('check', 18) + '대본에 넣기</button></div></details></div><p class="mg-lead">채운 뒤에는 검수·수정 탭에서 확인하고 저장해 주세요. 원장님 승인 전까지는 초안입니다.</p>' : '<p>이 달에는 번역하거나 답변을 채울 대본이 없습니다.</p>') + logList(ui.aiLog) + '</section>';
 
     var hist = '<p>저장할 때마다 남은 기록입니다. 예전 대본을 열어 보고 그대로 연습하거나 되돌릴 수 있습니다.</p>';
     if (!ui.history) hist += '<button type="button" class="btn mg-wide" data-act="history">기록 불러오기</button>';
@@ -437,6 +440,42 @@
     updatePlayer(); H.ui.measure();
   }
 
+  /* ---------- 누른 자리 지키기 ----------
+   * 단추를 누르면 화면을 다시 그리거나 다른 질문이 접히면서 보던 곳이 밀린다.
+   * 누르기 직전에 단추와 그 둘레의 위치를 적어 두었다가(mark), 그린 뒤 같은 자리로 되돌린다(settle).
+   */
+  var spot = null;
+  function mark(b) {
+    var m = $('main'), a = b.closest('[id]');
+    if (!m.contains(b)) { spot = null; return; }
+    var bar = b.closest('.editbar,.candidate,.req,.rq');
+    spot = { t: performance.now(), b: b, id: a && a !== m ? a.id : '', act: b.dataset.act, c: b.dataset.c, top: b.getBoundingClientRect().top,
+      bar: bar ? bar.className.split(' ')[0] : '', barTop: bar ? bar.getBoundingClientRect().top : 0, scopeTop: a ? a.getBoundingClientRect().top : 0 };
+  }
+  function settle() {
+    var s = spot, scope = s && s.id ? $(s.id) : null, n = null, was = 0;
+    spot = null;
+    // 누른 지 오래된 기록은 쓰지 않는다(자동 새로 고침이 엉뚱한 곳으로 끌고 가지 않게).
+    if (!s || performance.now() - s.t > 1500) return false;
+    if (document.contains(s.b) && s.b.getClientRects().length) { n = s.b; was = s.top; }
+    else if (scope) {
+      var same = s.act && s.c ? scope.querySelector('[data-act="' + s.act + '"][data-c="' + CSS.escape(s.c) + '"]') : null;
+      var bar = s.bar === 'editbar' || s.bar === 'rq' ? scope.querySelector('.' + s.bar) : null;
+      if (same && same.getClientRects().length) { n = same; was = s.top; }
+      else if (bar) { n = bar; was = s.barTop; }
+      else { n = scope; was = s.scopeTop; }
+    }
+    if (!n) return false;
+    var d = n.getBoundingClientRect().top - was;
+    if (Math.abs(d) > 1) root.scrollBy({ top: d, behavior: 'instant' });
+    // 고치던 칸이 사라져 엉뚱한 곳이 보이면 그 질문의 답변 줄을 보여 준다.
+    var r = n.getBoundingClientRect();
+    if (r.bottom < 70 || r.top > root.innerHeight - 40) { var e = scope && (scope.querySelector('.editbar') || scope); if (e) e.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+    return true;
+  }
+  root.addEventListener('wheel', function () { spot = null; }, { passive: true });
+  root.addEventListener('touchmove', function () { spot = null; }, { passive: true });
+
   function render(keepScroll) {
     var y = root.scrollY;
     H.tts.stop();
@@ -455,10 +494,12 @@
     m.querySelectorAll('textarea[data-path],textarea[data-edit]').forEach(grow);
     // 지금 보는 영상 주소를 남겨, 링크를 보내면 상대도 같은 화면이 열린다.
     history.replaceState(null, '', '#' + [st.month, ui.view, ui.vid].filter(Boolean).join('/'));
-    root.scrollTo(0, keepScroll ? y : 0); H.ui.shrink();
+    root.scrollTo({ top: keepScroll ? y : 0, behavior: 'instant' });
+    if (keepScroll) settle(); else spot = null;
+    H.ui.shrink();
   }
   // 질문 하나를 다시 그린 뒤 그 질문이 화면에 남게 한다.
-  function renderAt(id) { render(true); var t = $(id); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView(); }
+  function renderAt(id) { var had = !!spot; render(true); var t = $(id); if (!had && t && t.getBoundingClientRect().top < 60) t.scrollIntoView(); }
 
   function fillMonths(list) {
     // 저장 전인 새 달도 목록에 보여야 창을 닫았다 열었을 때 이어서 할 수 있다.
@@ -522,7 +563,7 @@
         if (!ok) return;
         var lines = plain(it.answers); if (!lines.length) lines.push({ en: '', ko: '' });
         ui.edit = { month: st.month, vid: v.id, qNo: it.qNo, path: b.dataset.path, lines: lines, was: JSON.stringify(lines) }; keepEdit();
-        render(true); var t = document.querySelector('.editor'); if (t) t.scrollIntoView();
+        var had = !!spot; render(true); var t = document.querySelector('.editor'); if (t && !had) t.scrollIntoView();
       });
     },
     add: function () { ui.edit.lines.push({ en: '', ko: '' }); keepEdit(); render(true); var t = document.querySelectorAll('.editor .pair'); t[t.length - 1].querySelector('textarea').focus(); },
@@ -681,7 +722,7 @@
     make: function () {
       var from = st, list = [], logs = [], failed = {};
       st.data.videos.forEach(function (v) { if (ui.ai[v.id]) H.claude.jobs(v).forEach(function (j) { list.push({ id: v.id, v: plain(v), j: j }); }); });
-      if (!list.length) { H.toast('고른 영상에 새로 만들 것이 없습니다.'); return; }
+      if (!list.length) { H.toast(Object.keys(ui.ai || {}).some(function (k) { return ui.ai[k]; }) ? '고른 대본은 이미 다 채워져 있습니다.' : '먼저 채울 대본을 골라 주세요.'); return; }
       ui.making = { done: 0, total: list.length }; ui.busy.make = true; ui.aiLog = null; render(true);
       var stop = null;
       function next() {
@@ -702,7 +743,7 @@
         var bad = Object.keys(failed);
         ui.making = null; delete ui.busy.make;
         if (st.month === from.month) pickEmpty();
-        ui.aiLog = [bad.length ? '일부를 만들지 못했습니다. 다시 누르면 빠진 것만 이어서 만듭니다.' : '모두 만들었습니다. 검수·수정 탭에서 확인하고 저장해 주세요.'].concat(bad.map(function (k) { return k + ': ' + failed[k]; }), logs);
+        ui.aiLog = [bad.length ? '일부를 채우지 못했습니다. 다시 누르면 빠진 것만 이어서 채웁니다.' : '고른 대본의 번역과 답변을 모두 채웠습니다. 검수·수정 탭에서 확인하고 저장해 주세요.'].concat(bad.map(function (k) { return k + ': ' + failed[k]; }), logs);
         if (ui.view === 'manage') render(true); H.toast(ui.aiLog[0]);
       });
     },
@@ -791,7 +832,7 @@
     if (!b) return;
     if (b.dataset.view) { H.ui.closeSheet(); ui.view = b.dataset.view; render(); return; }
     if (b.dataset.vid) { H.ui.closeSheet(); ui.vid = b.dataset.vid; render(); return; }
-    if (b.dataset.act) { actions[b.dataset.act](b); return; }
+    if (b.dataset.act) { mark(b); actions[b.dataset.act](b); return; }
     if (b.classList.contains('say')) { if (b.classList.contains('playing')) H.tts.stop(); else H.tts.play([b]); return; }
     if (b.classList.contains('listen')) {
       if (b.classList.contains('playing')) H.tts.stop();
@@ -817,6 +858,8 @@
     grow(t); touch(video(ui.vid));
   });
   // 접고 편 상태를 기억해, 단추를 누를 때마다 다시 접히지 않게 한다.
+  // 접힌 것을 펼 때: 누른 제목 줄의 자리를 적어 둔다(다른 질문이 접히면 위로 밀리기 때문).
+  document.addEventListener('click', function (e) { var s = e.target.closest('summary'); if (s && !e.target.closest('button')) mark(s); }, true);
   document.addEventListener('toggle', function (e) {
     var t = e.target, k = t.dataset && t.dataset.fold;
     if (!k) return;
@@ -824,9 +867,10 @@
     if (!t.open) return;
     t.querySelectorAll('textarea').forEach(grow);
     // 질문은 한 번에 하나만 펴서 화면이 길어지지 않게 한다. '모두 펼치기'를 누른 동안과 고치던 질문은 그대로 둔다.
-    if (t.classList.contains('rev') && !ui.multi) {
+    // 화면을 다시 그릴 때도 이 신호가 오므로, 방금 그 제목 줄을 직접 누른 경우에만 다른 질문을 접는다.
+    if (t.classList.contains('rev') && !ui.multi && spot && spot.b.parentNode === t) {
       document.querySelectorAll('.rev[open]').forEach(function (d) { if (d !== t && !d.querySelector('.editor')) { d.open = false; ui.fold[d.dataset.fold] = false; } });
-      if (t.getBoundingClientRect().top < 60) t.scrollIntoView();
+      settle();
     }
   }, true);
   document.addEventListener('change', function (e) {
@@ -834,7 +878,7 @@
     // 체크만 바꾸고 화면 전체는 다시 그리지 않아, 누른 자리가 움직이지 않는다.
     if (t.dataset.change) ui.plan.off[t.dataset.change] = !t.checked;
     else if (t.dataset.pick) { ui.picked[t.dataset.pick] = t.checked; t.closest('article').classList.toggle('picked', t.checked); renderBottom(); }
-    else if (t.dataset.ai) { ui.ai[t.dataset.ai] = t.checked; if ($('aiCount')) $('aiCount').textContent = st.data.videos.filter(function (v) { return ui.ai[v.id]; }).length + '편 선택'; }
+    else if (t.dataset.ai) { ui.ai[t.dataset.ai] = t.checked; if ($('aiCount')) { var n = st.data.videos.filter(function (v) { return ui.ai[v.id]; }).length; $('aiCount').textContent = n + '편 선택'; if ($('makeLabel')) $('makeLabel').textContent = n ? '고른 ' + n + '편 번역·답변 채우기' : '대본을 먼저 골라 주세요'; } }
     else if (t.id === 'month') changeMonth(t.value);
     else if (t.id === 'rate') updatePlayer();
     else if (t.id === 'xlsx' && t.files[0]) {

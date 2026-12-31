@@ -31,15 +31,6 @@
     var solid = /^(play|prev|next|stop)$/.test(name);
     return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" aria-hidden="true" fill="' + (solid ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="' + (name === 'more' ? 3.5 : 1.8) + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + PATHS[name] + '"/></svg>';
   }
-  // 제목 카드의 파형 무늬. 장식이라 화면 낭독에서는 뺀다.
-  var art = (function () {
-    var p = '';
-    for (var i = 0; i < 34; i++) {
-      var t = i / 33;
-      p += '<path d="M0 ' + (127 + t * 14) + ' C125 116 138 ' + (147 - t * 105) + ' 217 ' + (106 - t * 68) + ' S342 ' + (9 + 178 * t) + ' 425 ' + (53 + t * 31) + ' S531 ' + (-63 + t * 180) + ' 648 ' + (18 + 151 * t) + '"/>';
-    }
-    return '<svg class="art" viewBox="0 0 640 180" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="url(#inkfade)" stroke-width="1.2"><defs><linearGradient id="inkfade"><stop stop-color="#669f90" stop-opacity="0"/><stop offset="1" stop-color="#328a73" stop-opacity=".56"/></linearGradient></defs>' + p + '</svg>';
-  })();
 
   /* ---------- 시트 ---------- */
   // 열린 창이 있으면 안내 글도 그 안으로 옮긴다. 창 밖에 두면 창 뒤에 가려 보이지 않는다.
@@ -114,5 +105,5 @@
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, +el.dataset.size || 20)); });
   }
 
-  H.ui = { icon: icon, art: art, sheet: sheet, closeSheet: closeSheet, measure: measure, shrink: shrink, follow: function () { holdUntil = 0; }, start: start };
+  H.ui = { icon: icon, sheet: sheet, closeSheet: closeSheet, measure: measure, shrink: shrink, follow: function () { holdUntil = 0; }, start: start };
 })(window);
