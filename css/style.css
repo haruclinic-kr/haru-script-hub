@@ -96,6 +96,10 @@ input[type=password]{height:44px;margin:8px 0}
 .side{display:grid;gap:5px;align-content:start}.side button{width:44px;padding:0}
 .ghost{background:transparent;border-style:dashed}
 .issues{margin:8px 0 0;font-size:14px;color:#b42318}.issues:empty{display:none}
+.req{background:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}.req p{margin:4px 0 8px}.req textarea{margin:8px 0}.req .hint{font-size:14px}
+.req.done{border-color:#86c79b}.reqbtns{margin:0 0 12px}.reqbtns button{flex:1 1 auto}
+.before .cand{background:#fafbfc}
+.reqs h2{margin-bottom:8px}.reqs h2:not(:first-child){margin-top:16px}.jump{display:block;width:100%;text-align:left;margin:0 0 6px;padding:9px 12px;white-space:normal}
 .approve button{width:100%}
 
 /* 프롬프터·관리 */

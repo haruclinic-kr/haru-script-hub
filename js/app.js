@@ -7,7 +7,7 @@
   var H = root.Haru, S = H.store, $ = function (id) { return document.getElementById(id); };
   var st = null;                       // 지금 연 달: { month, data, base, … }
   var old = null;                      // 이전 버전을 보는 중이면 { sha, date, data }
-  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null };
+  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null, req: {} };
 
   /* ---------- 공통 도구 ---------- */
   // 대본에 어떤 글자가 들어와도 태그로 해석되지 않게 모든 값을 거쳐 보낸다.
@@ -124,6 +124,46 @@
     if (l.src === 'ko') return '<div class="edit-pair"><p class="en-fixed">' + esc(l.ko) + '</p><textarea rows="1" data-path="' + path + '" placeholder="영어 번역" aria-label="' + esc(label) + ' 영어">' + esc(l.en) + '</textarea></div>';
     return '<div class="edit-pair"><p class="en-fixed">' + esc(l.en) + '</p><textarea rows="1" data-path="' + path + '" placeholder="한국어 번역" aria-label="' + esc(label) + ' 번역">' + esc(l.ko) + '</textarea></div>';
   }
+  /*
+   * 수정 요청. 공개 웹앱에는 AI 키를 둘 수 없어 단추가 바로 새 답변을 만들지는 못한다.
+   * 대신 요청을 질문(it.request)에 적어 대본과 함께 저장하고, Claude가 읽어 tools/requests.js로 반영한다.
+   *   kind   rewrite = 다시 써 줘(이유 + 메모) / say = 원장님이 한국어로 적은 말
+   *   state  new = 처리 전 / done = 반영됨(확인 전) / seen = 확인함
+   */
+  var REASONS = ['너무 길다', '딱딱하다', '말하기 어렵다', '의학적으로 다르다', '원장님 말투가 아니다'];
+  // 저장소가 공개라서, 메모에 환자 연락처나 주민번호가 섞이면 담기 전에 막는다.
+  var PERSONAL = /01\d[-. ]?\d{3,4}[-. ]?\d{4}|\d{6}[-. ]?[1-8]\d{6}/;
+  function reqText(q) { return q.kind === 'say' ? '원장님 말: ' + q.say : [(q.reasons || []).join(', '), q.memo].filter(Boolean).join(' / '); }
+  function requests(state) {
+    var out = [];
+    st.data.videos.forEach(function (v) { items(v).forEach(function (it) { if (it.request && it.request.state === state) out.push({ v: v, it: it }); }); });
+    return out;
+  }
+  function isSaved(v, it) {
+    var b = st.base[v.id] && items(st.base[v.id]).find(function (x) { return x.qNo === it.qNo; });
+    return !!b && JSON.stringify(b.request) === JSON.stringify(it.request);
+  }
+  function requestBox(v, it, path) {
+    var q = it.request, d = ui.req[path], p = ' data-path="' + path + '"', h = '';
+    if (d) {
+      h = '<div class="req edit">';
+      if (d.kind === 'say') h += '<strong>원장님이 하고 싶은 말</strong><p class="hint">한국어로 뜻만 편하게 적으세요. 영어 대사와 번역은 Claude가 맞춰 씁니다.</p><textarea rows="3" data-req="say"' + p + ' placeholder="예: 근육 때문이면 효과가 있지만, 뼈 때문이면 다른 방법을 봐야 한다" aria-label="원장님이 하고 싶은 말">' + esc(d.say) + '</textarea>';
+      else h += '<strong>무엇이 아쉬운가요?</strong><div class="opts">' + REASONS.map(function (t, i) { var on = d.reasons.indexOf(t) >= 0; return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="reason"' + p + ' data-i="' + i + '" aria-pressed="' + on + '">' + t + '</button>'; }).join('') + '</div><textarea rows="2" data-req="memo"' + p + ' placeholder="메모 (예: 첫 문장만 짧게, A안 느낌은 살려서)" aria-label="메모">' + esc(d.memo) + '</textarea>';
+      return h + '<p class="hint">누구나 볼 수 있는 곳에 저장되니 환자 이름, 연락처, 병력은 적지 마세요.</p><div class="row"><button type="button" class="primary" data-act="reqadd"' + p + '>요청 담기</button><button type="button" data-act="reqclose"' + p + '>닫기</button></div></div>';
+    }
+    if (q && q.state === 'new') return '<div class="req"><strong>' + (isSaved(v, it) ? '요청됨 · 반영 대기' : '요청 담김 · 저장 전') + '</strong><p>' + esc(reqText(q)) + '</p><div class="row"><button type="button" data-act="reqopen" data-k="' + q.kind + '"' + p + '>고치기</button><button type="button" data-act="reqcancel"' + p + '>요청 취소</button></div></div>';
+    if (q && q.state === 'done') h = '<div class="req done"><strong>반영됨</strong><p>' + esc(reqText(q)) + '</p>' + (q.reply ? '<p>→ ' + esc(q.reply) + '</p>' : '') + '<div class="row"><button type="button" data-act="reqseen"' + p + '>확인했어요</button></div></div>';
+    return h + '<div class="row reqbtns"><button type="button" data-act="reqopen" data-k="rewrite"' + p + '>다시 써 줘</button><button type="button" data-act="reqopen" data-k="say"' + p + '>원장님 말로 바꾸기</button></div>';
+  }
+  // 이 달의 요청을 한곳에 모아, 질문을 일일이 찾지 않아도 남은 것과 새로 반영된 것이 보이게 한다.
+  function requestList() {
+    var wait = requests('new'), done = requests('done');
+    if (!wait.length && !done.length) return '';
+    var unsaved = wait.some(function (x) { return !isSaved(x.v, x.it); });
+    function row(x) { return '<button type="button" class="jump" data-act="jump" data-id="' + esc(x.v.id) + '" data-q="' + x.it.qNo + '"><b>' + esc(x.v.id) + ' Q' + x.it.qNo + '</b> ' + esc(reqText(x.it.request)) + '</button>'; }
+    return '<div class="card reqs">' + (done.length ? '<h2>새로 반영됨 ' + done.length + '개</h2>' + done.map(row).join('') : '') +
+      (wait.length ? '<h2>수정 요청 ' + wait.length + '개</h2>' + wait.map(row).join('') + '<p class="hint">' + (unsaved ? '아래 <b>저장</b>을 누른 뒤 ' : '저장되었습니다. ') + '채팅에 <b>"수정 요청 반영해 줘"</b>라고 말씀해 주세요. 저장 연결이 없는 기기에서는 요청을 복사해 채팅에 붙여 넣으세요.</p><button type="button" data-act="reqcopy">요청 복사</button>' : '') + '</div>';
+  }
   function reviewItem(v, it, path) {
     var q0 = it.question.src === 'ko' ? 'ko' : 'en', q1 = q0 === 'ko' ? 'en' : 'ko';   // 원문은 고정, 번역만 고친다.
     var h = '<div class="qgroup" id="' + v.id + '-q' + it.qNo + '">' + '<p class="q"><span class="qn">Q' + it.qNo + '</span> ' + esc(it.question[q0]) + '</p><textarea rows="1" data-path="' + path + '.question.' + q1 + '" placeholder="질문 번역" aria-label="질문 번역">' + esc(it.question[q1]) + '</textarea>';
@@ -135,14 +175,19 @@
     }
     if (!needsAnswers(v)) return h + '</div>';
     if (it.candidates.length) {
-      h += '<div class="cands">' + it.candidates.map(function (c) {
+      var card = function (c) {
         var on = it.selectedCandidateId === c.id, rec = it.recommended && it.recommended.id === c.id;
         return '<div class="cand' + (on ? ' on' : '') + '"><div class="cand-head"><strong>' + esc(c.id) + '안 ' + esc(c.label) + '</strong>' + (rec ? '<span class="rec">추천</span>' : '') +
           '<button type="button" data-act="choose" data-path="' + path + '" data-c="' + esc(c.id) + '"' + (on && !it.isCustomEdited ? ' disabled' : '') + '>' + (on ? (it.isCustomEdited ? '원래 안으로' : '선택됨') : '이 안 선택') + '</button></div>' +
           c.lines.map(function (l) { return '<button type="button" class="cand-line say" data-tts="' + esc(l.en) + '">' + esc(l.en) + '</button><span class="kr">' + esc(l.ko) + '</span>'; }).join('') +
           (rec && it.recommended.reasonKo ? '<p class="reason">' + esc(it.recommended.reasonKo) + '</p>' : '') + '</div>';
-      }).join('') + '</div>';
+      };
+      // 다시 쓰기 전의 안(old)은 지우지 않고 접어 두어, 언제든 비교하거나 다시 고를 수 있게 한다.
+      var before = it.candidates.filter(function (c) { return c.old; });
+      h += '<div class="cands">' + it.candidates.filter(function (c) { return !c.old; }).map(card).join('') + '</div>';
+      if (before.length) h += '<details class="dir before"' + (before.some(function (c) { return c.id === it.selectedCandidateId; }) ? ' open' : '') + '><summary>이전 안 ' + before.length + '개와 비교</summary><div class="cands">' + before.map(card).join('') + '</div></details>';
     }
+    h += requestBox(v, it, path);
     h += '<div class="ans-head"><span>촬영에 쓸 답변' + (it.isCustomEdited ? ' · 직접 수정함' : '') + '</span></div>';
     h += it.answers.map(function (a, i) {
       var p = path + '.answers.' + i;
@@ -165,7 +210,7 @@
     function enField(ko, key, label) { return ko ? '<div class="edit-pair"><p class="en-fixed">' + esc(ko) + '</p><textarea rows="1" data-path="' + root + '.' + key + '" placeholder="영어 번역" aria-label="' + label + ' 영어">' + esc(key.split('.').reduce(function (o, k) { return o ? o[k] : ''; }, v)) + '</textarea></div>' : ''; }
     var gap = H.importer.missing(v);
     var extra = '<div class="block"><details class="dir"><summary>제목·촬영방향 영어 고치기</summary>' + enField(v.titleKo, 'titleEn', '제목') + enField(v.typeLabel, 'typeEn', '영상유형') + v.directionsKo.map(function (d, k) { return enField(d, 'directionsEn.' + k, '촬영방향'); }).join('') + '</details></div>';
-    return '<section class="content">' + secHead(v) + '<div class="sec-body">' + (gap.length ? '<p class="issues gap">한쪽 언어가 없는 칸 ' + gap.length + '개: ' + esc(gap.slice(0, 6).map(function (g) { return g.label; }).join(', ')) + (gap.length > 6 ? ' 외' : '') + '</p>' : '') + direction(v) + extra +
+    return requestList() + '<section class="content">' + secHead(v) + '<div class="sec-body">' + (gap.length ? '<p class="issues gap">한쪽 언어가 없는 칸 ' + gap.length + '개: ' + esc(gap.slice(0, 6).map(function (g) { return g.label; }).join(', ')) + (gap.length > 6 ? ' 외' : '') + '</p>' : '') + direction(v) + extra +
       (needsAnswers(v) ? block('답변 언어', '<div class="opts"><button type="button" class="opt' + (v.answerLang === 'en' ? ' on' : '') + '" data-act="lang" data-l="en">영어로 답변</button><button type="button" class="opt' + (v.answerLang === 'ko' ? ' on' : '') + '" data-act="lang" data-l="ko">한국어로만 답변</button></div>') : '') +
       group('훅', 'hook') + group('소개', 'intro') + block(v.hasDialogue ? '질문' : v.sections.length ? '화면 자막' : '소리·대사', qs + noteLines(v)) + group('마무리', 'closing') +
       (v.hasDialogue ? '' : block('촬영 안내', '<textarea rows="1" data-path="' + root + '.summaryKo" placeholder="어떤 영상인가요" aria-label="어떤 영상인가요">' + esc(v.summaryKo) + '</textarea><textarea rows="1" data-path="' + root + '.summaryEn" placeholder="어떤 영상인가요 (영어)" aria-label="어떤 영상인가요 영어">' + esc(v.summaryEn) + '</textarea><textarea rows="1" data-path="' + root + '.prepKo" placeholder="준비물" aria-label="준비물">' + esc(v.prepKo) + '</textarea><textarea rows="1" data-path="' + root + '.prepEn" placeholder="준비물 (영어)" aria-label="준비물 영어">' + esc(v.prepEn) + '</textarea>')) +
@@ -262,7 +307,7 @@
   }
   function openMonth(m, vid) {
     return S.open(m).then(function (s) {
-      st = s; old = null; ui.vid = vid || null; ui.picked = {}; ui.ai = {}; ui.history = null; ui.preview = null; ui.aiLog = null;
+      st = s; old = null; ui.vid = vid || null; ui.picked = {}; ui.ai = {}; ui.history = null; ui.preview = null; ui.aiLog = null; ui.req = {};
       $('month').value = m;
       render();
       if (S.changed(st).length) H.toast('저장하지 않은 수정을 이어서 불러왔습니다.');
@@ -286,6 +331,20 @@
         touch(v); render(true);
       });
     },
+    reqopen: function (b) { var q = at(b.dataset.path).request, keep = q && q.state === 'new' && q.kind === b.dataset.k ? q : {}; ui.req[b.dataset.path] = { kind: b.dataset.k, reasons: (keep.reasons || []).slice(), memo: keep.memo || '', say: keep.say || '' }; render(true); },
+    reqclose: function (b) { delete ui.req[b.dataset.path]; render(true); },
+    reason: function (b) { var l = ui.req[b.dataset.path].reasons, t = REASONS[+b.dataset.i], i = l.indexOf(t); if (i < 0) l.push(t); else l.splice(i, 1); render(true); },
+    reqadd: function (b) {
+      var d = ui.req[b.dataset.path], q = d.kind === 'say' ? { kind: 'say', say: d.say.trim(), state: 'new' } : { kind: 'rewrite', reasons: d.reasons, memo: d.memo.trim(), state: 'new' };
+      if (!reqText(q) || (q.kind === 'say' && !q.say)) { H.toast(q.kind === 'say' ? '하고 싶은 말을 적어 주세요.' : '이유를 고르거나 메모를 적어 주세요.'); return; }
+      if (PERSONAL.test(reqText(q))) { H.toast('전화번호나 주민등록번호처럼 보이는 숫자가 있습니다. 지운 뒤 담아 주세요.'); return; }
+      at(b.dataset.path).request = q; delete ui.req[b.dataset.path];
+      touch(video(ui.vid)); render(true); H.toast('요청을 담았습니다. 다 담은 뒤 저장을 눌러 주세요.');
+    },
+    reqcancel: function (b) { delete at(b.dataset.path).request; touch(video(ui.vid), true); render(true); },
+    reqseen: function (b) { at(b.dataset.path).request.state = 'seen'; touch(video(ui.vid), true); render(true); },
+    reqcopy: function () { copyText('[' + st.month + ' 수정 요청]\n' + requests('new').map(function (x) { return x.v.id + ' Q' + x.it.qNo + ': ' + reqText(x.it.request); }).join('\n')); },
+    jump: function (b) { ui.vid = b.dataset.id; render(); var t = $(b.dataset.id + '-q' + b.dataset.q); if (t) t.scrollIntoView(); },
     add: function (b) { var it = at(b.dataset.path); it.answers.push({ en: '', ko: '' }); it.isCustomEdited = true; touch(video(ui.vid)); render(true); },
     del: function (b) { var it = at(b.dataset.path); it.answers.splice(+b.dataset.i, 1); it.isCustomEdited = true; touch(video(ui.vid)); render(true); },
     hear: function (b) { b.setAttribute('data-tts', at(b.dataset.path).en); if (b.classList.contains('playing')) H.tts.stop(); else H.tts.play([b]); },
@@ -293,6 +352,8 @@
     approve: function () {
       var v = video(ui.vid), bad = needsAnswers(v) ? blockers(v) : [];
       if (bad.length) { H.toast('답변이 비어 있어 승인할 수 없습니다: ' + bad.join(', ')); return; }
+      var wait = items(v).filter(function (it) { return it.request && it.request.state === 'new'; }).map(function (it) { return 'Q' + it.qNo; });
+      if (wait.length) { H.toast('아직 반영되지 않은 수정 요청이 있습니다: ' + wait.join(', ') + '. 반영을 기다리거나 요청을 취소해 주세요.'); return; }
       v.status = 'approved'; touch(v, true); render(true); H.toast(v.id + ' 승인했습니다. 저장을 눌러야 다른 기기에도 보입니다.');
     },
     unapprove: function () { var v = video(ui.vid); v.status = 'draft'; touch(v, true); render(true); },
@@ -373,6 +434,7 @@
   document.addEventListener('input', function (e) {
     var t = e.target, path = t.dataset.path;
     if (!path || !st) return;
+    if (t.dataset.req) { ui.req[path][t.dataset.req] = t.value; grow(t); return; }   // '요청 담기'를 눌러야 대본에 들어간다.
     // 예전 달 데이터에는 촬영방향 영어 칸이 없을 수 있어, 처음 적을 때 만든다.
     var made = /^(videos\.\d+)\.directionsEn\./.exec(path);
     if (made && !at(made[1]).directionsEn) at(made[1]).directionsEn = [];
