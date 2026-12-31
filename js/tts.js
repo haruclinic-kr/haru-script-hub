@@ -94,14 +94,14 @@
         b.classList.remove('playing');
         if (e && e.type === 'error') {
           stop();
-          H.toast('음성을 재생하지 못했습니다. 화면을 새로 고치거나 다른 음성을 골라 주세요.');
+          H.toast('음성을 재생하지 못했습니다. 화면을 새로 고치거나 음성 설정에서 다른 음성을 골라 주세요.');
           return;
         }
         next();
       }
       u.onend = done; u.onerror = done;
       b.classList.add('playing');
-      if (buttons.length > 1) b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (buttons.length > 1 && H.tts.reveal) H.tts.reveal(b);   // 화면 밖일 때만 따라간다(ui.js)
       current = u;
       synth.speak(u);
     }

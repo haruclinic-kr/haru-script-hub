@@ -8,7 +8,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f8faf8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://api.anthropic.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -17,42 +18,67 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <div class="hrow top">
-    <h1>촬영 대본</h1>
-    <select id="month" aria-label="월 선택"></select>
+<a class="skip" href="#main">본문 바로가기</a>
+<header id="top">
+  <div class="toolbar">
+    <span class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#075E56"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3" d="M11 9v20m16-20v20M11 23C14 12 24 26 27 15"/><circle cx="19" cy="11" r="2.4" fill="#aad8bd"/></svg><span>HARU</span><b>Script Hub</b></span>
+    <nav id="tabs" aria-label="화면 선택">
+      <button type="button" data-view="practice" data-icon="headphone" data-size="19">연습</button>
+      <button type="button" data-view="review" data-icon="edit" data-size="19">검수·수정</button>
+      <button type="button" data-view="prompter" data-icon="monitor" data-size="19">프롬프터</button>
+      <button type="button" data-view="manage" data-icon="gear" data-size="19">관리</button>
+    </nav>
+    <label class="month" data-icon="calendar" data-size="18"><select id="month" aria-label="월 선택"></select></label>
   </div>
-  <nav id="tabs" aria-label="화면 선택">
-    <button type="button" data-view="practice">연습</button>
-    <button type="button" data-view="review">검수·수정</button>
-    <button type="button" data-view="prompter">프롬프터</button>
-    <button type="button" data-view="manage">관리</button>
-  </nav>
-  <div id="chips" aria-label="영상 선택"></div>
+  <!-- 휴대폰에서 아래로 내리면 위 두 줄 대신 이 한 줄만 남는다. -->
+  <div class="mini" id="mini"></div>
 </header>
-<div id="audio" hidden>
-  <div class="hrow ctl">
-    <button id="stopBtn" type="button" class="primary">■ 정지</button>
-    <select id="rate" aria-label="재생 속도">
-      <option value="0.8">천천히 0.8</option><option value="1">보통 1.0</option><option value="1.15">빠르게 1.15</option>
-    </select>
-    <select id="pitch" aria-label="음높이">
-      <option value="0.7">중저음 0.7</option><option value="0.8">낮게 0.8</option><option value="0.9">약간 낮게 0.9</option><option value="1">보통 1.0</option>
-    </select>
-    <select id="voice" aria-label="음성 선택"></select>
+<div id="shell">
+  <aside id="chips" aria-label="영상 선택" hidden></aside>
+  <div id="content">
+    <div id="notice" aria-live="polite"></div>
+    <!-- 저장 영역은 화면 아래에 고정하지 않는다. 재생기·합본 바와 겹치지 않게 본문 안에 둔다. -->
+    <div id="savebar" hidden>
+      <div><strong id="saveText"></strong><small id="saveHint"></small></div>
+      <div class="row"><button id="discardBtn" type="button" class="btn">버리기</button><button id="saveBtn" type="button" class="btn primary">저장</button></div>
+    </div>
+    <main id="main" tabindex="-1"><p class="muted">대본을 불러오는 중입니다…</p></main>
   </div>
-  <div id="voiceName"></div>
 </div>
-<div id="notice" aria-live="polite"></div>
-<main id="main"><p class="empty">대본을 불러오는 중입니다…</p></main>
-<div id="savebar" hidden>
-  <span id="saveText"></span>
-  <button id="discardBtn" type="button">버리기</button>
-  <button id="saveBtn" type="button" class="primary">저장</button>
+<!-- 하단 고정 자리는 여기 하나뿐이다. 무엇을 보일지는 app.js의 renderBottom()만 정한다. -->
+<div id="bottomSlot" hidden>
+  <div id="audio" hidden>
+    <div class="playerBody">
+      <div class="progress"><i id="progress"></i></div>
+      <div class="track" data-icon="wave" data-size="24"><span><b id="trackName"></b><small id="trackNum"></small></span></div>
+      <div class="transport">
+        <button type="button" data-act="prev" id="prevBtn" data-icon="prev" aria-label="이전 문장"></button>
+        <button type="button" data-act="play" id="playBtn"></button>
+        <button type="button" data-act="next" id="nextBtn" data-icon="next" aria-label="다음 문장"></button>
+      </div>
+      <div class="extras"><button type="button" data-act="speed" id="speedBtn"></button><button type="button" data-act="settings" data-icon="settings" data-size="22" aria-label="음성 설정"></button></div>
+    </div>
+  </div>
+  <div id="mergeBar" hidden></div>
 </div>
 <div id="toast" role="status"></div>
-<dialog id="dialog"><p id="dialogText"></p><div class="row end"><button id="dialogNo" type="button">취소</button><button id="dialogYes" type="button" class="primary">확인</button></div></dialog>
+<dialog id="modal" aria-labelledby="sheetTitle">
+  <div class="dialogtop"><h2 id="sheetTitle"></h2><button type="button" class="plain" data-act="closesheet" data-icon="close" aria-label="닫기"></button></div>
+  <div class="dialogbody" id="sheetBody"></div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="dialogtop"><h2 id="settingsTitle">음성 설정</h2><button type="button" class="plain" data-act="closesheet" data-icon="close" aria-label="닫기"></button></div>
+  <div class="dialogbody settingsBody">
+    <label>재생 속도<select id="rate"><option value="0.8">천천히 0.8</option><option value="1">보통 1.0</option><option value="1.15">빠르게 1.15</option></select></label>
+    <label>음높이<select id="pitch"><option value="0.7">중저음 0.7</option><option value="0.8">낮게 0.8</option><option value="0.9">약간 낮게 0.9</option><option value="1">보통 1.0</option></select></label>
+    <label>영어 음성<select id="voice"></select></label>
+    <p id="voiceName"></p>
+    <div class="row"><button id="stopBtn" type="button" class="btn">재생 정지</button><button type="button" class="btn primary" data-act="closesheet">완료</button></div>
+  </div>
+</dialog>
+<dialog id="dialog"><p id="dialogText"></p><div class="row end"><button id="dialogNo" type="button" class="btn">취소</button><button id="dialogYes" type="button" class="btn primary">확인</button></div></dialog>
 <script src="js/tts.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/prompter.js"></script>
 <script src="js/importer.js"></script>
 <script src="js/rewrite.js"></script>
