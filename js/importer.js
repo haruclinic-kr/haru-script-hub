@@ -249,6 +249,9 @@
     '- 용어: thread lift 실리프팅 / threads 실 / filler 필러 / Botox 보톡스 / facelift 안면거상술 / collagen injections 콜라겐 주사 / smile lines 팔자주름 / downtime 회복 기간 / sagging 처짐 / volume loss 볼륨 감소 / Full Face Rejuvenation 풀페이스 리쥬버네이션 / Dr. Jeong 정 원장님(본인 소개는 "정 원장입니다") / Haru Clinic 하루클리닉'
   ];
 
+  var LINE_RULE = '- 한국어는 존댓말로 자연스러운 대사체, 영어는 미국식 구어체로 쓴다. 한 문장은 한 문장으로 옮기고, 촬영방향의 번호와 ※ 표시는 그대로 둔다.';
+  var GUIDE_RULE = '- summaryKo·prepKo 칸이 있으면(대본 없는 영상) summaryKo에 무엇을 어떻게 찍는 영상인지 2문장 이내로, prepKo에 준비물을 쉼표로 이어 적고, summaryEn·prepEn에 그 영어 번역을 적는다. 촬영방향과 참고에 있는 내용만 쓰고, 볼 수 없는 예시 영상의 내용은 추측하지 않는다.';
+
   // 여기서 AI를 직접 부르지 않는 이유: API비 0원 조건과, 공개 웹앱에 API 키를 둘 수 없기 때문이다.
   function prompt(videos) {
     var skeleton = {
@@ -279,7 +282,7 @@
       '',
       '[번역 규칙]',
       '- translate에는 [원본]의 번역할것과 같은 이름의 칸이 있다. 이름이 .ko로 끝나면 한국어로, .en으로 끝나면 영어로 번역해 채운다. 빠뜨리는 칸이 없어야 한다.',
-      '- 한국어는 존댓말로 자연스러운 대사체, 영어는 미국식 구어체로 쓴다. 한 문장은 한 문장으로 옮기고, 촬영방향의 번호와 ※ 표시는 그대로 둔다.',
+      LINE_RULE,
       STYLE_RULES[1],
       '- 원문은 어느 언어든 바꾸지 않는다. 고칠 점이 있어도 결과에 원문을 다시 쓰지 않는다.',
       '',
@@ -289,7 +292,7 @@
       '  "recommended": {"id":"A","reasonKo":"추천 이유 1~2문장"}',
       '- badge는 badge선택지 중 질문에 맞는 하나를 그대로 넣는다. 선택지가 없으면 badge를 쓰지 않는다.',
       '- 답변필요가 false이면 번역(과 badge)만 채운다.',
-      '- summaryKo·prepKo 칸이 있으면(대본 없는 영상) summaryKo에 무엇을 어떻게 찍는 영상인지 2문장 이내로, prepKo에 준비물을 쉼표로 이어 적고, summaryEn·prepEn에 그 영어 번역을 적는다. 촬영방향과 참고에 있는 내용만 쓰고, 볼 수 없는 예시 영상의 내용은 추측하지 않는다.',
+      GUIDE_RULE,
       '',
       JSON.stringify(skeleton),
       '',
@@ -314,7 +317,8 @@
    * AI 결과를 대본에 넣는다. 원문(en 질문·훅)은 절대 건드리지 않고 번역과 후보만 받는다.
    * 이미 사람이 고친 답변(isCustomEdited)은 덮어쓰지 않고 후보만 새로 바꾼다.
    */
-  function applyAi(data, ai) {
+  // partial: 일부 질문만 받은 결과(claude.js)일 때, 받지 않은 질문을 누락으로 알리지 않는다.
+  function applyAi(data, ai, partial) {
     var report = { videos: 0, items: 0, warnings: [] };
     ai.videos.forEach(function (a) {
       var v = data.videos.find(function (x) { return x.id === a.id; });
@@ -324,12 +328,13 @@
       var fill = a.translate && typeof a.translate === 'object' ? a.translate : {};
       // 빈칸만 채운다. 신메디컬 원문과 사람이 고친 번역은 AI 결과로 바뀌지 않는다.
       missing(v).forEach(function (m) {
-        if (str(fill[m.k])) m.set(str(fill[m.k])); else report.warnings.push(v.id + ' ' + m.label + ': ' + (m.lang === 'en' ? '영어' : '한국어') + '가 아직 비어 있습니다.');
+        if (str(fill[m.k])) m.set(str(fill[m.k])); else if (!partial) report.warnings.push(v.id + ' ' + m.label + ': ' + (m.lang === 'en' ? '영어' : '한국어') + '가 아직 비어 있습니다.');
       });
       if (!v.hasDialogue) ['summaryKo', 'summaryEn', 'prepKo', 'prepEn'].forEach(function (k) { if (!v[k] && str(a[k])) v[k] = str(a[k]); });
       var items = v.sections.reduce(function (x, s) { return x.concat(s.items); }, []);
       items.forEach(function (it) {
         var got = (Array.isArray(a.items) ? a.items : []).find(function (x) { return Number(x.qNo) === it.qNo; });
+        if (!got && partial) return;
         if (!got) { report.warnings.push(v.id + ' Q' + it.qNo + ': AI 결과에 없습니다.'); return; }
         report.items++;
         if (got.badge && str(got.badge.en) && !it.isCustomEdited) it.badge = { en: str(got.badge.en), ko: str(got.badge.ko) };
@@ -357,6 +362,6 @@
     return report;
   }
 
-  H.importer = { readFile: readFile, parseSheet: parseSheet, monthOf: monthOf, prompt: prompt, parseAi: parseAi, applyAi: applyAi, missing: missing, sentences: sentences, ANSWER_RULES: ANSWER_RULES, STYLE_RULES: STYLE_RULES };
+  H.importer = { readFile: readFile, parseSheet: parseSheet, monthOf: monthOf, prompt: prompt, parseAi: parseAi, applyAi: applyAi, missing: missing, sentences: sentences, ANSWER_RULES: ANSWER_RULES, LINE_RULE: LINE_RULE, GUIDE_RULE: GUIDE_RULE, STYLE_RULES: STYLE_RULES };
   if (typeof module !== 'undefined') module.exports = H.importer;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -5,7 +5,7 @@
  */
 'use strict';
 var SHELL = 'haru-shell', DATA = 'haru-data', WAIT = 5000;
-var FILES = ['./', 'css/style.css', 'js/tts.js', 'js/prompter.js', 'js/importer.js', 'js/rewrite.js', 'js/merge.js', 'js/claude.js', 'js/editor.js', 'js/app.js'];
+var FILES = ['./', 'css/style.css', 'js/tts.js', 'js/prompter.js', 'js/importer.js', 'js/rewrite.js', 'js/merge.js', 'js/update.js', 'js/claude.js', 'js/editor.js', 'js/app.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));

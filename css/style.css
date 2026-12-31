@@ -140,3 +140,5 @@ dialog{border:0;border-radius:var(--r);padding:20px;max-width:min(420px,calc(100
 .req.check{border-color:#e9a49c}.req.check.done{border-color:#86c79b}.tools{margin:0 0 12px!important}.tools button{padding:6px 12px}
 .reqs details+h2{margin-top:16px}.approve button+button{margin-top:8px}.old p{margin:6px 0 0;font-size:15px}
 .sect+textarea{margin-bottom:10px}
+.plan{border:1px solid var(--accent);border-radius:10px;padding:12px;margin-top:12px}.change{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}.change:first-of-type{margin-top:8px}.change>span{min-width:0;flex:1}
+.was,.new{display:block;white-space:pre-line;margin-top:4px}.was{color:var(--mute);text-decoration:line-through}.new{color:var(--ok)}.change small,.picklist small{display:block;color:var(--mute);font-size:14px}.picklist small.todo{color:var(--warn);font-weight:600}

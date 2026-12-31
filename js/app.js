@@ -7,7 +7,7 @@
   var H = root.Haru, S = H.store, $ = function (id) { return document.getElementById(id); };
   var st = null;                       // 지금 연 달: { month, data, base, … }
   var old = null;                      // 이전 버전을 보는 중이면 { sha, date, data }
-  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null, req: {}, busy: {}, fold: {}, only: false, stale: false };
+  var ui = { view: 'practice', vid: null, picked: {}, sheets: null, history: null, preview: null, month: null, req: {}, busy: {}, fold: {}, only: false, stale: false, plan: null, making: null };
 
   /* ---------- 공통 도구 ---------- */
   // 대본에 어떤 글자가 들어와도 태그로 해석되지 않게 모든 값을 거쳐 보낸다.
@@ -250,14 +250,33 @@
   }
 
   /* ---------- 관리 화면 ---------- */
+  // 이미 있는 달의 엑셀을 다시 고르면 달라진 원문만 보여 준다(update.js).
+  function planView() {
+    var p = ui.plan;
+    if (!p || p.month !== st.month) return '';
+    return '<div class="plan"><strong>' + esc(monthLabel(p.month)) + ': 바뀐 곳 ' + p.changes.length + '개</strong>' + p.changes.map(function (c, i) {
+      return '<label class="change"><input type="checkbox" data-change="' + i + '"' + (p.off[i] ? '' : ' checked') + '><span><b>' + esc(c.id) + ' ' + esc(c.label) + '</b><span class="was">' + esc(c.from) + '</span><span class="new">' + esc(c.to) + '</span>' + (c.note ? '<small>' + esc(c.note) + '</small>' : '') + '</span></label>';
+    }).join('') + (p.gone.length ? '<p class="hint">새 엑셀에 없는 영상: ' + esc(p.gone.join(', ')) + '. 지우지 않고 그대로 두었습니다.</p>' : '') +
+      (p.changes.length ? '<p class="hint">고른 것만 바뀝니다. 원문이 그대로인 번역과 답변은 남고, 원문이 바뀐 곳은 번역을 비워 다시 채우게 합니다.</p><div class="row"><button type="button" class="primary" data-act="planapply">고른 것 반영</button><button type="button" data-act="planclose">닫기</button></div>' : '<p class="hint">새로 반영할 내용이 없습니다.</p><button type="button" data-act="planclose">닫기</button>') + '</div>';
+  }
+  function needText(v) {
+    var n = H.claude.count(v), t = [n.items ? '답변 ' + n.items + '개' : '', n.gaps ? '빈칸 ' + n.gaps + '개' : ''].filter(Boolean).join(', ');
+    return t ? '<small class="todo">' + t + ' 필요</small>' : '<small>채워짐</small>';
+  }
+  function pickEmpty() { ui.ai = {}; st.data.videos.forEach(function (v) { var n = H.claude.count(v); if (n.items || n.gaps) ui.ai[v.id] = true; }); }
+  function makeView() {
+    if (ui.making) return '<div class="req"><strong>만드는 중… ' + ui.making.done + ' / ' + ui.making.total + '</strong><p>다 될 때까지 이 창을 닫지 마세요. 받은 것부터 차례로 대본에 들어갑니다.</p></div>';
+    return H.claude.key() ? '<div class="row"><button type="button" class="primary" data-act="make">고른 영상 바로 만들기</button></div><p class="hint">비어 있는 번역과 답변만 만들고, 이미 있는 내용은 바꾸지 않습니다. 한 달치에 몇 분 걸리고 API 크레딧을 씁니다.</p>' : '<p class="hint">아래 5번에서 Claude 키를 연결하면 복사하지 않고 바로 만들 수 있습니다.</p>';
+  }
   function manageView() {
     var talk = st.data.videos.filter(function (v) { return v.sections.length || v.hook.length || !v.hasDialogue; });
     var h = '<div class="card"><h2>1. 엑셀 가져오기</h2><p class="hint">신메디컬에서 받은 .xlsx를 고르면 월 탭을 찾아 초안을 만듭니다.</p><input type="file" id="xlsx" accept=".xlsx" aria-label="엑셀 파일">';
     if (ui.sheets) h += '<div class="row wrap">' + ui.sheets.map(function (s, i) { return '<button type="button" data-act="sheet" data-i="' + i + '">' + esc(monthLabel(H.importer.monthOf(s))) + ' 가져오기</button>'; }).join('') + '</div>';
+    h += planView();
     if (ui.log) h += '<ul class="log">' + ui.log.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
-    h += '</div><div class="card"><h2>2. AI로 번역과 답변 3안 받기</h2><p class="hint">영상을 고르고 프롬프트를 복사해 ChatGPT, 제미나이, Claude 중 편한 곳에 붙여 넣으세요. 받은 답변 전체를 아래 칸에 붙여 넣으면 대본에 들어갑니다. 롱폼은 길어서 한 편씩 받는 편이 안전합니다.</p>' +
-      (talk.length ? '<div class="picklist">' + talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '> ' + esc(v.id) + ' ' + esc(name(v)) + '</label>'; }).join('') + '</div><div class="row"><button type="button" class="primary" data-act="prompt">프롬프트 복사</button></div>' +
-      '<textarea id="aiText" rows="5" placeholder="AI가 준 답변을 여기에 붙여 넣기" aria-label="AI 답변"></textarea><div class="row"><button type="button" data-act="applyai">대본에 넣기</button></div>' : '<p class="empty">이 달에는 번역하거나 답변할 영상이 없습니다.</p>');
+    h += '</div><div class="card"><h2>2. AI로 번역과 답변 3안 받기</h2>' +
+      (talk.length ? '<div class="picklist">' + talk.map(function (v) { return '<label><input type="checkbox" data-ai="' + esc(v.id) + '"' + (ui.ai && ui.ai[v.id] ? ' checked' : '') + '> ' + '<span>' + esc(v.id) + ' ' + esc(name(v)) + needText(v) + '</span></label>'; }).join('') + '</div>' + makeView() + '<details class="dir" data-fold="copyai"' + (ui.fold.copyai || !H.claude.key() ? ' open' : '') + '><summary>복사해서 다른 AI에 맡기기</summary><p class="hint">프롬프트를 복사해 ChatGPT, 제미나이, Claude 중 편한 곳에 붙여 넣고, 받은 답변 전체를 아래 칸에 붙여 넣으세요. 롱폼은 한 편씩 받는 편이 안전합니다.</p><div class="row"><button type="button" data-act="prompt">프롬프트 복사</button></div>' +
+      '<textarea id="aiText" rows="5" placeholder="AI가 준 답변을 여기에 붙여 넣기" aria-label="AI 답변"></textarea><div class="row"><button type="button" data-act="applyai">대본에 넣기</button></div></details>' : '<p class="empty">이 달에는 번역하거나 답변할 영상이 없습니다.</p>');
     if (ui.aiLog) h += '<ul class="log">' + ui.aiLog.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
     h += '</div><div class="card"><h2>3. 이전 버전</h2><p class="hint">저장할 때마다 남은 기록입니다. 예전 대본을 열어 보고 그대로 연습하거나 되돌릴 수 있습니다.</p>';
     if (!ui.history) h += '<button type="button" data-act="history">기록 불러오기</button>';
@@ -325,7 +344,8 @@
   }
   function openMonth(m, vid, quiet) {
     return S.open(m).then(function (s) {
-      st = s; old = null; ui.vid = vid || null; ui.picked = {}; ui.ai = {}; ui.history = null; ui.preview = null; ui.aiLog = null; ui.req = {}; ui.stale = false;
+      st = s; old = null; ui.vid = vid || null; ui.picked = {}; ui.history = null; ui.preview = null; ui.req = {}; ui.stale = false;
+      if (!quiet) { ui.aiLog = null; ui.plan = null; pickEmpty(); }
       $('month').value = m;
       render();
       if (!quiet && S.changed(st).length) H.toast('저장하지 않은 수정을 이어서 불러왔습니다.');
@@ -419,11 +439,56 @@
     sheet: function (b) {
       var r; try { r = H.importer.parseSheet(ui.sheets[+b.dataset.i]); } catch (e) { fail(e); return; }
       var exists = Array.prototype.some.call($('month').options, function (o) { return o.value === r.data.month; });
-      // 이미 답변을 채운 달을 엑셀로 덮어쓰면 작업이 사라지므로 새 달만 만든다.
-      if (exists) { H.toast(monthLabel(r.data.month) + '은 이미 있습니다. 작업한 답변을 지키기 위해 덮어쓰지 않습니다.'); return; }
-      st = { month: r.data.month, data: r.data, base: {}, isNew: true }; old = null; ui.vid = null; ui.ai = {}; ui.picked = {}; ui.history = null; ui.aiLog = null;
+      // 이미 답변을 채운 달을 엑셀로 덮어쓰면 작업이 사라지므로, 달라진 곳만 골라 반영하게 한다.
+      if (exists) {
+        (st.month === r.data.month ? Promise.resolve() : openMonth(r.data.month)).then(function () {
+          var p = H.update.plan(st.data, r.data);
+          ui.log = null; ui.plan = { month: st.month, fresh: r.data, changes: p.changes, gone: p.gone, off: {} }; ui.view = 'manage'; render(true);
+          H.toast(p.changes.length ? '바뀐 곳 ' + p.changes.length + '개를 찾았습니다. 아래에서 확인해 주세요.' : '이미 가져온 내용과 같습니다.');
+        }).catch(fail);
+        return;
+      }
+      st = { month: r.data.month, data: r.data, base: {}, isNew: true }; old = null; ui.plan = null; ui.vid = null; pickEmpty(); ui.picked = {}; ui.history = null; ui.aiLog = null;
       ui.log = [monthLabel(st.month) + ' ' + r.data.videos.length + '편을 가져왔습니다. 아래 저장을 누르면 월 목록에 추가됩니다.'].concat(r.log);
       S.saveDraft(st); fillMonths(Array.prototype.map.call($('month').options, function (o) { return o.value; })); $('month').value = st.month; render(true);
+    },
+    planclose: function () { ui.plan = null; render(true); },
+    planapply: function () {
+      // 목록을 보는 동안 대본이 바뀌었을 수 있으니, 지금 대본과 다시 견줘 고른 것만 넣는다.
+      var id = function (c) { return c.id + '|' + c.label + '|' + c.to; }, on = ui.plan.changes.filter(function (c, i) { return !ui.plan.off[i]; }).map(id);
+      var now = H.update.plan(st.data, ui.plan.fresh).changes.filter(function (c) { return on.indexOf(id(c)) >= 0; });
+      if (!now.length) { H.toast('반영할 곳을 골라 주세요.'); return; }
+      H.update.apply(st.data, now);
+      ui.plan = null; pickEmpty(); ui.log = ['바뀐 곳 ' + now.length + '개를 반영했습니다. 비워진 번역은 아래 2번에서 채우고, 확인한 뒤 저장해 주세요.'];
+      S.saveDraft(st); render(true);
+    },
+    make: function () {
+      var from = st, list = [], logs = [], failed = {};
+      st.data.videos.forEach(function (v) { if (ui.ai[v.id]) H.claude.jobs(v).forEach(function (j) { list.push({ id: v.id, v: plain(v), j: j }); }); });
+      if (!list.length) { H.toast('고른 영상에 새로 만들 것이 없습니다.'); return; }
+      ui.making = { done: 0, total: list.length }; ui.busy.make = true; ui.aiLog = null; render(true);
+      var stop = null;
+      function next() {
+        var t = list.shift();
+        if (!t || stop) return Promise.resolve();
+        return H.claude.draft(t.v, t.j).then(function (r) {
+          var to = st.month === from.month ? st : from, copyData = plain(to.data);
+          logs = logs.concat(H.importer.applyAi(copyData, { videos: [r] }, true).warnings);
+          to.data = copyData; S.saveDraft(to);
+        }).catch(function (e) { failed[t.id] = e.message; if (e.stop) stop = e; }).then(function () {
+          ui.making.done++;
+          if (ui.view === 'manage' && !/TEXTAREA|INPUT/.test((document.activeElement || {}).tagName || '')) render(true); else renderSave();
+          return next();
+        });
+      }
+      // 두 개씩만 함께 보낸다. 더 많이 보내면 새 계정의 분당 한도에 걸리기 쉽다.
+      Promise.all([next(), next()]).then(function () {
+        var bad = Object.keys(failed);
+        ui.making = null; delete ui.busy.make;
+        if (st.month === from.month) pickEmpty();
+        ui.aiLog = [bad.length ? '일부를 만들지 못했습니다. 다시 누르면 빠진 것만 이어서 만듭니다.' : '모두 만들었습니다. 검수·수정 탭에서 확인하고 저장해 주세요.'].concat(bad.map(function (k) { return k + ': ' + failed[k]; }), logs);
+        if (ui.view === 'manage') render(true); H.toast(ui.aiLog[0]);
+      });
     },
     prompt: function () {
       var vs = st.data.videos.filter(function (v) { return ui.ai && ui.ai[v.id]; });
@@ -536,10 +601,13 @@
   document.addEventListener('toggle', function (e) { var k = e.target.dataset && e.target.dataset.fold; if (!k) return; ui.fold[k] = e.target.open; if (e.target.open) e.target.querySelectorAll('textarea').forEach(grow); }, true);
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.dataset.pick) { ui.picked[t.dataset.pick] = t.checked; render(true); }
+    if (t.dataset.change) ui.plan.off[t.dataset.change] = !t.checked;
+    else if (t.dataset.pick) { ui.picked[t.dataset.pick] = t.checked; render(true); }
     else if (t.dataset.ai) { ui.ai[t.dataset.ai] = t.checked; }
     else if (t.id === 'month') openMonth(t.value).catch(function (err) { fail(err); $('month').value = st.month; });
     else if (t.id === 'xlsx' && t.files[0]) {
+      // 새 파일을 읽는 동안 앞 파일의 단추가 남아 있으면 옛 내용을 가져올 수 있어 먼저 지운다.
+      ui.sheets = null; ui.plan = null; document.querySelectorAll('[data-act="sheet"]').forEach(function (b) { b.remove(); });
       H.importer.readFile(t.files[0]).then(function (s) { ui.sheets = s.reverse(); ui.log = s.length ? null : ['월 탭을 찾지 못했습니다.']; render(true); }).catch(fail);
     }
   });
