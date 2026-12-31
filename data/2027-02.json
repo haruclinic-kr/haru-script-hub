@@ -1,7 +1,7 @@
 {
   "month": "2027-02",
   "title": "2027년 2월 신메디컬 촬영 대본",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2026-12-31 17:42",
   "videos": [
     {
       "id": "SF01",
@@ -931,6 +931,56 @@
               },
               "candidates": [
                 {
+                  "id": "A2",
+                  "label": "간결·담백형",
+                  "lines": [
+                    {
+                      "en": "Yes, Botox can soften them, but deep lines may not fully go away.",
+                      "ko": "네, 보톡스로 부드러워질 수 있지만 깊은 주름은 완전히 없어지지 않을 수 있어요."
+                    }
+                  ],
+                  "badge": {
+                    "en": "O",
+                    "ko": "O"
+                  }
+                },
+                {
+                  "id": "B2",
+                  "label": "친절·안심형",
+                  "lines": [
+                    {
+                      "en": "Yes, Botox can help relax those frown lines.",
+                      "ko": "네, 보톡스가 미간 주름을 펴는 데 도움이 될 수 있어요."
+                    },
+                    {
+                      "en": "If they're deep, some lines may stay, and that's okay.",
+                      "ko": "깊은 주름은 조금 남을 수 있지만, 너무 걱정하지 않으셔도 돼요."
+                    }
+                  ],
+                  "badge": {
+                    "en": "O",
+                    "ko": "O"
+                  }
+                },
+                {
+                  "id": "C2",
+                  "label": "주의 강조형",
+                  "lines": [
+                    {
+                      "en": "Yes, but it depends on how deep they are.",
+                      "ko": "네, 하지만 주름의 깊이에 따라 달라요."
+                    },
+                    {
+                      "en": "Botox alone may not be enough.",
+                      "ko": "보톡스만으로는 부족할 수 있어요."
+                    }
+                  ],
+                  "badge": {
+                    "en": "O",
+                    "ko": "O"
+                  }
+                },
+                {
                   "id": "A",
                   "label": "간결·담백형",
                   "lines": [
@@ -942,7 +992,8 @@
                       "en": "Those lines come from frowning, and Botox can relax that muscle.",
                       "ko": "찡그릴 때 생기는 주름이라, 보톡스가 그 근육을 이완시킬 수 있어요."
                     }
-                  ]
+                  ],
+                  "old": true
                 },
                 {
                   "id": "B",
@@ -956,7 +1007,8 @@
                       "en": "It can soften the lines and make you look more relaxed.",
                       "ko": "주름이 부드러워지고 인상이 편안해 보일 수 있어요."
                     }
-                  ]
+                  ],
+                  "old": true
                 },
                 {
                   "id": "C",
@@ -970,12 +1022,13 @@
                       "en": "If you can see the line without frowning, you may need something more.",
                       "ko": "찡그리지 않아도 보이는 주름이라면 다른 시술이 더 필요할 수 있어요."
                     }
-                  ]
+                  ],
+                  "old": true
                 }
               ],
               "recommended": {
-                "id": "C",
-                "reasonKo": "질문이 '깊은' 주름이라 한계를 함께 말하는 편이 정확합니다."
+                "id": "A2",
+                "reasonKo": "한 문장으로 끝나 O/X 퀴즈의 빠른 흐름에 잘 맞고, 효과와 한계를 함께 담아 과장 없이 전달됩니다."
               },
               "selectedCandidateId": "C",
               "isCustomEdited": false,
@@ -988,7 +1041,16 @@
                   "en": "If you can see the line without frowning, you may need something more.",
                   "ko": "찡그리지 않아도 보이는 주름이라면 다른 시술이 더 필요할 수 있어요."
                 }
-              ]
+              ],
+              "request": {
+                "kind": "rewrite",
+                "reasons": [
+                  "너무 길다"
+                ],
+                "memo": "간결한 대답으로 가고싶어",
+                "state": "done",
+                "reply": "O 선택은 그대로 두고, 세 안 모두 1~2개의 짧은 문장으로 줄여 간결하게 다듬었습니다."
+              }
             },
             {
               "qNo": 3,
