@@ -7,6 +7,16 @@
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
   function text(x) { return typeof x === 'string' ? x.trim() : ''; }
 
+  // 추천 이유 속 "원장님 확인 필요: …"를 따로 떼어 it.check에 둔다. 추천이 바뀌어도 확인할 일이 사라지지 않게 하기 위해서다.
+  function note(it, reason) {
+    var m = /^([\s\S]*?)\s*원장님 확인 필요\s*:\s*([\s\S]+)$/.exec(text(reason));
+    if (!m) return text(reason);
+    var old = it.check, add = m[2].trim();
+    if (!old || old.done) it.check = { text: add, done: false };
+    else if (old.text.indexOf(add) < 0) old.text += ' / ' + add;
+    return m[1].trim();
+  }
+
   // r: { candidates: [{ label, lines: [{en, ko}], badge? }], recommended: 순번, reasonKo, reply }
   function add(it, request, r, badgeOptions) {
     var list = r && Array.isArray(r.candidates) ? r.candidates : [], say = request.kind === 'say', round = 2;
@@ -31,11 +41,12 @@
     it.candidates.forEach(function (c) { c.old = true; });
     it.candidates = fresh.concat(it.candidates);
     var pick = fresh[r.recommended] || fresh[0];
-    it.recommended = say ? null : { id: pick.id, reasonKo: text(r.reasonKo) };
+    var reason = note(it, say && text(r.reasonKo) && !/원장님 확인 필요/.test(r.reasonKo) ? '원장님 확인 필요: ' + r.reasonKo : r.reasonKo);
+    it.recommended = say ? null : { id: pick.id, reasonKo: reason };
     it.request = Object.assign(copy(request), { state: 'done', reply: text(r.reply) });
   }
 
-  var api = { add: add };
+  var api = { add: add, note: note };
   if (typeof module !== 'undefined') module.exports = api;
   else (root.Haru = root.Haru || {}).rewrite = api;
 })(typeof window !== 'undefined' ? window : this);

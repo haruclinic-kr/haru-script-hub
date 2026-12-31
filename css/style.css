@@ -130,3 +130,13 @@ dialog{border:0;border-radius:var(--r);padding:20px;max-width:min(420px,calc(100
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media print{header,#audio,#savebar,#toast,.play-all{display:none!important}body{background:#fff}.sec-head{background:#fff;color:#000;border:1px solid #000}.sec-head .type{color:#444}.sec-body{border:0}button.say{border:0;padding:2px 0;font-size:12pt}.qgroup{background:none;border:0;padding:0}}
 .card .row+.hint{margin-top:12px}
+.status.wait{background:#dbe6ff;color:#1e40af}
+#chips button.todo:not(.on){border-color:var(--q-line);background:var(--q-bg)}
+.fold>summary{list-style:none;cursor:pointer;display:grid;gap:6px;min-height:44px;position:relative;padding-right:56px}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"펼치기";position:absolute;right:0;top:2px;font-size:14px;color:var(--accent)}.fold[open]>summary::after{content:"접기"}
+.fold[open]>summary{margin-bottom:10px}.fold[open]>summary .now{display:none}.fold>summary .q{margin:0}
+.now{font-size:15px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.marks{display:flex;gap:6px;flex-wrap:wrap}.mark{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:#dbe6ff;color:#1e40af}.mark.warn{background:#fde2df;color:#b42318}.mark.ok{background:#d6f0de;color:var(--ok)}
+.req.check{border-color:#e9a49c}.req.check.done{border-color:#86c79b}.tools{margin:0 0 12px!important}.tools button{padding:6px 12px}
+.reqs details+h2{margin-top:16px}.approve button+button{margin-top:8px}.old p{margin:6px 0 0;font-size:15px}
+.sect+textarea{margin-bottom:10px}

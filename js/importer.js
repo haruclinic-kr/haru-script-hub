@@ -345,7 +345,7 @@
         if (!cands.length) return;
         it.candidates = cands;
         var rec = got.recommended && cands.find(function (c) { return c.id === got.recommended.id; });
-        it.recommended = rec ? { id: rec.id, reasonKo: str(got.recommended.reasonKo) } : null;
+        it.recommended = rec ? { id: rec.id, reasonKo: (H.rewrite || require('./rewrite.js')).note(it, got.recommended.reasonKo) } : null;
         if (!it.isCustomEdited) {
           // 추천안을 미리 골라 두면 원장님은 마음에 안 드는 것만 바꾸면 된다. 승인은 따로 받는다.
           var pick = rec || cands[0];

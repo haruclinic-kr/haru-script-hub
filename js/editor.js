@@ -60,12 +60,18 @@
    * API를 먼저 읽고, 안 되면(횟수 제한·연결 문제) Pages에 올라간 파일을 읽는다.
    */
   function read(path) {
-    return getFile(path, BRANCH, 6000).then(function (r) { return { data: r.data, live: true }; }, function () {
+    return getFile(path, BRANCH, 6000).then(function (r) { keep(path, r.data); return { data: r.data, sha: r.sha, live: true }; }, function () {
       return fetch(path + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error(path + ' 파일을 불러오지 못했습니다.');
         return r.json();
       }).then(function (d) { return { data: d, live: false }; });
     });
+  }
+
+  // 읽은 최신본을 이 기기에 보관한다. 인터넷이 없을 때 sw.js가 이것을 돌려준다.
+  function keep(path, data) {
+    if (!root.caches) return;
+    caches.open('haru-data').then(function (c) { return c.put(path, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })); }).catch(function () { /* 보관은 못 해도 보는 데는 지장이 없다 */ });
   }
 
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
@@ -110,7 +116,7 @@
       if (d && d.isNew) return { data: { month: month, title: d.title, updatedAt: '', videos: [] }, live: false, isNew: true };
       throw e;
     }).then(function (r) {
-      var st = { month: month, data: r.data, base: snapshot(r.data), isNew: !!r.isNew, live: r.live };
+      var st = { month: month, data: r.data, base: snapshot(r.data), isNew: !!r.isNew, live: r.live, sha: r.sha };
       if (d) {
         // 첫 버전에서는 훅·마무리 번역을 고치면 줄 전체가 글자로 바뀌었다. 그때 남은 임시 저장을 살린다.
         d.videos.forEach(function (v) {
@@ -118,9 +124,15 @@
             v[k] = v[k].map(function (l, i) { var b = d.base[v.id] && d.base[v.id][k][i]; return typeof l === 'string' && b ? Object.assign(copy(b), { ko: l }) : l; });
           });
         });
-        overlay(st.data, d.videos);
-        // 임시 저장이 시작된 시점의 원본을 기준으로 삼아야 저장할 때 충돌을 알아챈다.
-        d.videos.forEach(function (v) { if (d.base[v.id]) st.base[v.id] = d.base[v.id]; else delete st.base[v.id]; });
+        d.videos.forEach(function (v) {
+          var now = st.base[v.id];
+          if (!now) { overlay(st.data, [v]); return; }
+          var m = H.merge.video(d.base[v.id], v, now);
+          overlay(st.data, [m.video]);
+          // 같은 곳을 다르게 고쳤으면 예전 원본을 기준으로 남겨, 저장할 때 다시 물어보게 한다.
+          if (m.clash.length) { if (d.base[v.id]) st.base[v.id] = d.base[v.id]; else delete st.base[v.id]; }
+        });
+        saveDraft(st);
       }
       return st;
     });
@@ -129,34 +141,47 @@
   function nowKst() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' '); }
 
   /*
-   * 저장. 최신본을 다시 읽어 내가 고친 영상만 얹은 뒤 커밋한다.
-   * 같은 영상을 다른 기기에서도 고쳤다면 confirmOverwrite(목록)로 물어보고, 거절하면 저장하지 않는다.
+   * 저장. 최신본을 다시 읽어 내가 고친 질문만 합친 뒤 커밋한다.
+   * 같은 질문을 다른 기기에서도 다르게 고쳤을 때만 confirmOverwrite(목록)로 물어보고, 거절하면 저장하지 않는다.
    */
   function save(st, confirmOverwrite, message) {
     var ids = changed(st), path = 'data/' + st.month + '.json';
     var mine = copy(st.data.videos.filter(function (v) { return ids.indexOf(v.id) >= 0; }));
     if (!ids.length) return Promise.resolve(false);
     return getFile(path).catch(function (e) { if (e.status === 404) return null; throw e; }).then(function (remote) {
-      var clash = !remote ? [] : ids.filter(function (id) {
-        var rv = remote.data.videos.find(function (v) { return v.id === id; });
-        return rv ? !same(rv, st.base[id]) && !same(rv, mine.find(function (v) { return v.id === id; })) : false;
+      var clash = [], unapproved = [], sent = mine.map(function (v) {
+        var rv = remote && remote.data.videos.find(function (x) { return x.id === v.id; });
+        if (!rv) return v;
+        var m = H.merge.video(st.base[v.id], v, rv);
+        clash = clash.concat(m.clash); if (m.unapproved) unapproved.push(v.id);
+        return m.video;
       });
       return Promise.resolve(clash.length ? confirmOverwrite(clash) : true).then(function (ok) {
         if (!ok) return false;
-        var out = overlay(remote ? remote.data : { month: st.month, title: st.data.title, updatedAt: '', videos: [] }, mine);
+        var out = overlay(remote ? remote.data : { month: st.month, title: st.data.title, updatedAt: '', videos: [] }, sent);
         out.updatedAt = nowKst();
-        return putFile(path, out, message || st.month + ' ' + ids.join(', ') + ' 대본 수정', remote && remote.sha).then(function () {
+        return putFile(path, out, message || st.month + ' ' + ids.join(', ') + ' 대본 수정', remote && remote.sha).then(function (r) {
+          st.sha = r && r.content && r.content.sha; keep(path, out);
           return addMonth(st.month);
         }).then(function () {
           // 저장하는 동안 새로 고친 내용이 있으면 그대로 두고, 저장된 내용만 기준으로 바꾼다.
-          var later = st.data.videos.filter(function (v) { var m = mine.find(function (x) { return x.id === v.id; }); return m ? !same(m, v) : !same(v, st.base[v.id]); });
+          var later = st.data.videos.map(function (v) {
+            var m = mine.find(function (x) { return x.id === v.id; }) || st.base[v.id], o = out.videos.find(function (x) { return x.id === v.id; });
+            return m && same(m, v) ? null : m && o ? H.merge.video(m, v, o).video : v;
+          }).filter(Boolean);
           st.base = snapshot(out); st.isNew = false; st.live = true;
           st.data = overlay(copy(out), later);
           saveDraft(st);
-          return true;
+          return { unapproved: unapproved };
         });
       });
     });
+  }
+
+  // 다른 기기에서 저장했는지 본다. 읽지 못하면(끊김·횟수 제한) 조용히 넘어간다.
+  function isStale(st) {
+    if (st.isNew) return Promise.resolve(false);
+    return getFile('data/' + st.month + '.json', BRANCH, 6000).then(function (r) { return r.sha !== st.sha; }, function () { return false; });
   }
 
   // 새 달이면 월 목록에도 넣는다. 최근 달이 위로 오고 샘플은 맨 아래에 둔다.
@@ -175,7 +200,7 @@
   }
 
   H.store = {
-    repo: REPO, token: token, setToken: setToken, read: read, open: open, save: save, changed: changed, saveDraft: saveDraft, dropDraft: dropDraft, draftMonths: draftMonths,
+    repo: REPO, token: token, setToken: setToken, read: read, open: open, save: save, isStale: isStale, changed: changed, saveDraft: saveDraft, dropDraft: dropDraft, draftMonths: draftMonths,
     history: history, version: function (month, sha) { return getFile('data/' + month + '.json', sha).then(function (r) { return r.data; }); },
     check: function () { return api(''); }, copy: copy, snapshot: snapshot
   };

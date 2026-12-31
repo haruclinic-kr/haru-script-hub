@@ -48,6 +48,7 @@
       ['- reply에는 무엇을 어떻게 바꿨는지 한국어 한 문장으로 적는다.']).join('\n');
     var user = {
       영상: v.titleKo || v.titleEn, 유형: v.typeLabel, 촬영방향: v.directionsKo, 질문: it.question, 선택지: v.badgeOptions, '지금 선택': it.badge ? it.badge.en : undefined,
+      '원장님이 확인할 점': it.check ? it.check.text + (it.check.done ? ' (확인 완료)' : ' (확인 전)') : undefined,
       '지금 답변': it.answers, '지금 안': it.candidates.filter(function (c) { return !c.old; }).map(function (c) { return { label: c.label, lines: c.lines }; }),
       요청: say ? { '원장님이 하고 싶은 말': request.say } : { '아쉬운 점': request.reasons, 메모: request.memo }
     };
