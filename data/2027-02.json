@@ -1,7 +1,7 @@
 {
   "month": "2027-02",
   "title": "2027년 2월 신메디컬 촬영 대본",
-  "updatedAt": "2026-12-31 17:42",
+  "updatedAt": "2027-01-02 15:02",
   "videos": [
     {
       "id": "SF01",
@@ -267,7 +267,7 @@
               ],
               "check": {
                 "text": "비수술 입술 리프팅으로 치아 노출이 늘어난다고 설명해도 되는지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -439,8 +439,8 @@
                 "ko": "\"입꼬리가 처져서 피곤해 보여요.\""
               },
               "badge": {
-                "en": "LIP LIFT",
-                "ko": "입술 리프팅"
+                "en": "LIP FILLER",
+                "ko": "입술 필러"
               },
               "candidates": [
                 {
@@ -495,20 +495,16 @@
                 "reasonKo": "입꼬리 처짐은 원인이 여러 가지라 단정하지 않는 답이 안전합니다."
               },
               "selectedCandidateId": "C",
-              "isCustomEdited": false,
+              "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "Lift, but the cause matters.",
-                  "ko": "리프팅이에요, 하지만 원인이 중요합니다."
-                },
-                {
-                  "en": "Sometimes a muscle is pulling the corners down, and Botox can help with that.",
-                  "ko": "근육이 입꼬리를 끌어내릴 때도 있는데, 그럴 땐 보톡스가 도움이 될 수 있어요."
+                  "en": "Filler and Botox work well together to adjust the angle at the corners of your mouth.",
+                  "ko": "필러와 보톡스로 입꼬리의 방향을 바꿔주는 것이 효과적입니다."
                 }
               ],
               "check": {
                 "text": "이 경우 LIP LIFT를 고르는 것이 맞는지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -1444,7 +1440,7 @@
               ],
               "check": {
                 "text": "눈 밑에 필러·콜라겐 주사를 예로 들어도 되는지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -1598,7 +1594,7 @@
               ],
               "check": {
                 "text": "O와 X 중 어느 카드를 들지.",
-                "done": false
+                "done": true
               }
             }
           ]
@@ -1643,7 +1639,7 @@
       "titleKo": "빠른 질문: 주름 개선 그 이상의 보톡스 효과",
       "hasDialogue": true,
       "answerLang": "en",
-      "status": "draft",
+      "status": "approved",
       "directionsKo": [
         "1. 정 원장님께서 카메라를 바라보고 서 주세요.",
         "2. 먼저 후킹 멘트를 말씀해 주세요. 이후 직원분께서 카메라 밖에서 질문을 빠르게 이어갑니다.",
@@ -2032,20 +2028,16 @@
                 "reasonKo": "잦은 시술을 부추기지 않는 신뢰감 있는 답입니다."
               },
               "selectedCandidateId": "C",
-              "isCustomEdited": false,
+              "isCustomEdited": true,
               "answers": [
                 {
-                  "en": "Not too often.",
-                  "ko": "너무 자주는 아니에요."
-                },
-                {
-                  "en": "Leaving enough time between treatments matters, so don't rush it.",
-                  "ko": "시술 사이에 충분한 간격을 두는 게 중요하니 서두르지 마세요."
+                  "en": "It depends on the person and the area being treated, but I usually recommend getting treatments every 3 to 6 months.",
+                  "ko": "사람마다 부위마다 차이가 있지만 보통 3-6개월 간격으로 시술받으시라 권해드려요."
                 }
               ],
               "check": {
                 "text": "부위별 권장 간격을 숫자로 말할지.",
-                "done": false
+                "done": true
               }
             }
           ]
