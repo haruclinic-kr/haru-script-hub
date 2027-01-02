@@ -1,7 +1,7 @@
 {
   "month": "2027-02",
   "title": "2027년 2월 신메디컬 촬영 대본",
-  "updatedAt": "2027-01-02 15:02",
+  "updatedAt": "2027-01-02 15:03",
   "videos": [
     {
       "id": "SF01",
@@ -2229,7 +2229,7 @@
       "titleKo": "비수술 시술로 얼굴 비대칭을 개선할 수 있을까요?",
       "hasDialogue": true,
       "answerLang": "en",
-      "status": "draft",
+      "status": "approved",
       "directionsKo": [
         "1. 정 원장님께서 편안한 장소에 앉아 대본을 읽지 않고 자연스럽게 말씀해 주세요.",
         "2. 먼저 후킹 멘트를 말씀해 주세요. 이후 직원분께서 카메라 밖에서 질문을 해주세요.",
@@ -3327,7 +3327,7 @@
               ],
               "check": {
                 "text": "출국 전 사진 상담과 재방문 안내가 실제 운영과 같은지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -3411,7 +3411,7 @@
               ],
               "check": {
                 "text": "시술별 기간을 숫자로 말할지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -3495,7 +3495,7 @@
               ],
               "check": {
                 "text": "귀국 후 사진 상담을 실제로 제공하는지.",
-                "done": false
+                "done": true
               }
             }
           ]
