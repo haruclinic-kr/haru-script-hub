@@ -3534,7 +3534,7 @@
       "titleKo": "주름 개선 그 이상의 보톡스: 턱, 어깨, 땀, 스킨 보톡스",
       "hasDialogue": true,
       "answerLang": "en",
-      "status": "draft",
+      "status": "approved",
       "directionsKo": [
         "1. 정 원장님께서 편안한 장소에 앉아 대본을 읽지 않고 자연스럽게 말씀해 주세요.",
         "2. 먼저 후킹 멘트를 말씀해 주세요. 이후 직원분께서 카메라 밖에서 질문을 해주세요.",
@@ -3805,7 +3805,7 @@
               ],
               "check": {
                 "text": "실제 사용하는 제품과 선택 이유를 넣어 고쳐 주세요.",
-                "done": false
+                "done": true
               }
             }
           ]
@@ -3967,7 +3967,7 @@
               ],
               "check": {
                 "text": "몇 주, 몇 달인지 숫자로 말할지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -4297,7 +4297,7 @@
               ],
               "check": {
                 "text": "B안의 \"어깨가 가벼워졌다\"는 표현을 써도 되는지.",
-                "done": false
+                "done": true
               }
             },
             {
@@ -4457,7 +4457,7 @@
               ],
               "check": {
                 "text": "몇 달이라는 표현과 겨드랑이가 더 오래간다는 설명이 맞는지.",
-                "done": false
+                "done": true
               }
             }
           ]
@@ -4849,7 +4849,7 @@
               ],
               "check": {
                 "text": "며칠, 몇 주라는 표현이 맞는지.",
-                "done": false
+                "done": true
               }
             },
             {
